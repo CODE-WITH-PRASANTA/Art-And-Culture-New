@@ -15,9 +15,12 @@ import {
   FiList,
   FiFileText,
   FiX,
+  FiMessageCircle,
+  FiAward,
 } from "react-icons/fi";
 
 import "./Sidebar.css";
+import brandLogo from "../../assets/logo.png";
 
 const menuItems = [
   {
@@ -68,6 +71,27 @@ const menuItems = [
     icon: FiImage,
   },
   {
+    text: "Training & Course",
+    icon: FiAward,
+    children: [
+      {
+        text: "Course Posting",
+        path: "/training-course/posting",
+        icon: FiPlusSquare,
+      },
+      {
+        text: "Training Management",
+        path: "/training-course/management",
+        icon: FiList,
+      },
+      {
+        text: "Course Enquiries",
+        path: "/training-course/enquiries",
+        icon: FiClipboard,
+      },
+    ],
+  },
+  {
     text: "Order",
     path: "/orders",
     icon: FiShoppingBag,
@@ -92,6 +116,11 @@ const menuItems = [
     path: "/review-management",
     icon: FiMessageSquare,
   },
+  {
+    text: "Feedback",
+    path: "/feedback",
+    icon: FiMessageCircle,
+  },
 ];
 
 const Sidebar = ({
@@ -104,6 +133,7 @@ const Sidebar = ({
   const [openDropdowns, setOpenDropdowns] = useState({
     "Art Management": true,
     Blog: true,
+    "Training & Course": true,
   });
 
   const handleNavClick = () => {
@@ -132,12 +162,16 @@ const Sidebar = ({
       {/* Brand */}
       <div className="rp-brand">
         <div className="rp-brand__logo">
-          <FiFeather size={26} strokeWidth={1.6} />
+          <img
+            src={brandLogo}
+            alt="Art & Culture Logo"
+            className="rp-brand__img"
+          />
         </div>
 
         {(!isCollapsed || isMobileOpen) && (
           <div className="rp-brand__content">
-            <h2>Art Admin</h2>
+            <h2>Art &amp; Culture</h2>
             <span className="rp-brand__subtitle">
               MANAGEMENT PANEL
             </span>

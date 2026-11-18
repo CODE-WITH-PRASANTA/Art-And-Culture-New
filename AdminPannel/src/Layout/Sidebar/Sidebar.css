@@ -73,14 +73,22 @@
   height: 47px;
 
   color: #ffffff;
-  background: linear-gradient(145deg, #756044, #30251b);
+  background: #180d06;
 
-  border: 1px solid rgba(182, 139, 89, 0.65);
+  border: 1.5px solid #c99432;
   border-radius: 15px;
 
   box-shadow:
     0 6px 15px rgba(40, 31, 22, 0.13),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.rp-brand__img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
 }
 
 .rp-brand__content {
