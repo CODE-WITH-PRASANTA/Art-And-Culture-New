@@ -1,15 +1,20 @@
-
 /* =====================================================
-   SPECIAL US SECTION
+   SPECIAL US SECTION - DIY CERAMIC PAINTING KITS
 ===================================================== */
 
 .SpecialUs {
+  --SpecialUs-bg: #faf7f7;
+  --SpecialUs-text: #111111;
+  --SpecialUs-muted: #5d5d5d;
+  --SpecialUs-accent: #987044;
+  --SpecialUs-border: #eae6e6;
+
   width: 100%;
-  padding: 65px 0 55px;
+  padding: 65px 0 60px;
   overflow: hidden;
 
-  background: #faf7f7;
-  color: #111111;
+  background: var(--SpecialUs-bg);
+  color: var(--SpecialUs-text);
 
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   box-sizing: border-box;
@@ -27,7 +32,7 @@
 
 .SpecialUs-container {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
   align-items: center;
   gap: 55px;
 
@@ -56,7 +61,7 @@
   display: block;
 
   width: 100%;
-  max-width: 680px;
+  max-width: 660px;
   height: auto;
 
   object-fit: contain;
@@ -67,10 +72,8 @@
   transition: transform 0.5s ease;
 }
 
-/* Subtle artwork hover effect */
-
 .SpecialUs-visual:hover .SpecialUs-image {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 /* =====================================================
@@ -93,46 +96,76 @@
 
 .SpecialUs-heading {
   width: 100%;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .SpecialUs-title {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   padding: 0;
 
-  color: #111111;
+  color: var(--SpecialUs-text);
 
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(30px, 2.2vw, 39px);
+  font-size: clamp(30px, 2.25vw, 40px);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.22;
   letter-spacing: -0.4px;
 }
 
 .SpecialUs-subtitle {
-  max-width: 680px;
+  max-width: 720px;
+  margin: 0 0 12px;
+  padding: 0;
+
+  color: #242424;
+
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.2px;
+}
+
+.SpecialUs-subtitle strong {
+  color: #111111;
+  font-weight: 600;
+}
+
+.SpecialUs-subtext {
+  max-width: 720px;
   margin: 0;
   padding: 0;
 
-  color: #5d5d5d;
+  color: var(--SpecialUs-muted);
 
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.85;
-  letter-spacing: 0.25px;
+  line-height: 1.75;
+  letter-spacing: 0.2px;
 }
 
 /* =====================================================
-   DIVIDER
+   DIVIDER & GRID SUBHEADING
 ===================================================== */
 
 .SpecialUs-divider {
   width: 100%;
   height: 1px;
-  margin: 0 0 35px;
+  margin: 0 0 24px;
 
-  background: #eae6e6;
+  background: var(--SpecialUs-border);
   border: 0;
+}
+
+.SpecialUs-grid-label {
+  margin: 0 0 22px;
+  padding: 0;
+
+  color: var(--SpecialUs-text);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 /* =====================================================
@@ -142,10 +175,17 @@
 .SpecialUs-features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 35px;
-  row-gap: 43px;
+  column-gap: 32px;
+  row-gap: 28px;
 
   width: 100%;
+  margin-bottom: 30px;
+}
+
+/* Make the 5th item span gracefully or align cleanly */
+.SpecialUs-feature:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  max-width: 520px;
 }
 
 /* =====================================================
@@ -163,35 +203,31 @@
   padding: 0;
 }
 
-/* Icon and title row */
-
 .SpecialUs-feature-heading {
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 14px;
 
   width: 100%;
   min-width: 0;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
-
-/* Circular icon border */
 
 .SpecialUs-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
 
   color: #333333;
-  background: transparent;
-  border: 1px solid #444444;
+  background: #ffffff;
+  border: 1px solid #d8d2d2;
   border-radius: 50%;
 
-  font-size: 16px;
+  font-size: 15px;
 
   transition:
     color 0.25s ease,
@@ -205,33 +241,70 @@
   border-color: #171717;
 }
 
-/* Feature title */
-
 .SpecialUs-feature-title {
   margin: 0;
   padding: 0;
 
-  color: #111111;
+  color: var(--SpecialUs-text);
 
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(17px, 1.4vw, 23px);
+  font-size: clamp(16.5px, 1.3vw, 20px);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
 }
-
-/* Feature description */
 
 .SpecialUs-feature-description {
   width: 100%;
   margin: 0;
+  padding: 0 0 0 50px;
+
+  color: var(--SpecialUs-muted);
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.15px;
+}
+
+/* =====================================================
+   SAFETY & USAGE NOTE CALLOUT
+===================================================== */
+
+.SpecialUs-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  padding: 16px 20px;
+
+  background: #ffffff;
+  border: 1px solid var(--SpecialUs-border);
+  border-left: 3px solid var(--SpecialUs-accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.SpecialUs-note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+  margin-top: 3px;
+
+  color: var(--SpecialUs-accent);
+  font-size: 16px;
+}
+
+.SpecialUs-note-text {
+  margin: 0;
   padding: 0;
 
-  color: #5d5d5d;
+  color: var(--SpecialUs-muted);
 
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: 400;
-  line-height: 1.8;
-  letter-spacing: 0.15px;
+  line-height: 1.65;
 }
 
 /* =====================================================
@@ -248,16 +321,16 @@
   }
 
   .SpecialUs-image {
-    max-width: 700px;
+    max-width: 690px;
   }
 
   .SpecialUs-features {
-    column-gap: 40px;
-    row-gap: 46px;
+    column-gap: 38px;
+    row-gap: 32px;
   }
 
   .SpecialUs-feature-description {
-    font-size: 17px;
+    font-size: 15.5px;
   }
 }
 
@@ -271,7 +344,7 @@
   }
 
   .SpecialUs-container {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 35px;
     padding-right: 5%;
     padding-left: 5%;
@@ -282,47 +355,56 @@
   }
 
   .SpecialUs-title {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     font-size: 31px;
   }
 
   .SpecialUs-subtitle {
-    font-size: 15px;
-    line-height: 1.8;
+    font-size: 15.5px;
+  }
+
+  .SpecialUs-subtext {
+    font-size: 14.5px;
   }
 
   .SpecialUs-heading {
-    margin-bottom: 23px;
+    margin-bottom: 20px;
   }
 
   .SpecialUs-divider {
-    margin-bottom: 27px;
+    margin-bottom: 20px;
+  }
+
+  .SpecialUs-grid-label {
+    margin-bottom: 18px;
+    font-size: 18px;
   }
 
   .SpecialUs-features {
     column-gap: 22px;
-    row-gap: 32px;
+    row-gap: 24px;
+    margin-bottom: 24px;
   }
 
   .SpecialUs-feature-heading {
     gap: 11px;
-    margin-bottom: 13px;
+    margin-bottom: 8px;
   }
 
   .SpecialUs-icon {
-    flex-basis: 34px;
-    width: 34px;
-    height: 34px;
-    font-size: 14px;
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
   }
 
   .SpecialUs-feature-title {
-    font-size: 17px;
+    font-size: 16.5px;
   }
 
   .SpecialUs-feature-description {
+    padding-left: 43px;
     font-size: 14px;
-    line-height: 1.8;
   }
 }
 
@@ -332,56 +414,31 @@
 
 @media (max-width: 850px) {
   .SpecialUs {
-    padding: 40px 0;
+    padding: 45px 0;
   }
 
   .SpecialUs-container {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 24px;
-    padding-right: 28px;
-    padding-left: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-right: 32px;
+    padding-left: 32px;
   }
 
   .SpecialUs-visual {
-    min-height: 350px;
+    min-height: auto;
+  }
+
+  .SpecialUs-image {
+    max-width: 460px;
   }
 
   .SpecialUs-title {
-    font-size: 27px;
-  }
-
-  .SpecialUs-subtitle {
-    font-size: 14px;
-  }
-
-  .SpecialUs-divider {
-    margin-bottom: 23px;
+    font-size: 30px;
   }
 
   .SpecialUs-features {
-    column-gap: 17px;
-    row-gap: 27px;
-  }
-
-  .SpecialUs-feature-heading {
-    align-items: flex-start;
-    gap: 9px;
-  }
-
-  .SpecialUs-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-    font-size: 12px;
-  }
-
-  .SpecialUs-feature-title {
-    font-size: 15px;
-  }
-
-  .SpecialUs-feature-description {
-    font-size: 13px;
-    line-height: 1.75;
+    column-gap: 24px;
+    row-gap: 24px;
   }
 }
 
@@ -395,56 +452,54 @@
   }
 
   .SpecialUs-container {
-    grid-template-columns: minmax(0, 1fr);
     gap: 25px;
     padding-right: 20px;
     padding-left: 20px;
   }
 
-  .SpecialUs-visual {
-    min-height: 0;
-    width: 100%;
-  }
-
   .SpecialUs-image {
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-  }
-
-  .SpecialUs-content {
-    padding: 0;
+    max-width: 100%;
   }
 
   .SpecialUs-heading {
-    margin-bottom: 23px;
+    margin-bottom: 18px;
   }
 
   .SpecialUs-title {
-    margin-bottom: 16px;
-    font-size: clamp(27px, 6vw, 34px);
+    margin-bottom: 12px;
+    font-size: clamp(26px, 6.5vw, 32px);
   }
 
   .SpecialUs-subtitle {
-    max-width: 100%;
     font-size: 15px;
-    line-height: 1.8;
+  }
+
+  .SpecialUs-subtext {
+    font-size: 14px;
   }
 
   .SpecialUs-divider {
-    margin-bottom: 27px;
+    margin-bottom: 20px;
+  }
+
+  .SpecialUs-grid-label {
+    font-size: 17.5px;
+    margin-bottom: 16px;
   }
 
   .SpecialUs-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
-    row-gap: 30px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .SpecialUs-feature:last-child:nth-child(odd) {
+    max-width: 100%;
   }
 
   .SpecialUs-feature-heading {
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 6px;
   }
 
   .SpecialUs-icon {
@@ -455,12 +510,20 @@
   }
 
   .SpecialUs-feature-title {
-    font-size: 16px;
+    font-size: 16.5px;
   }
 
   .SpecialUs-feature-description {
+    padding-left: 44px;
+    font-size: 14px;
+  }
+
+  .SpecialUs-note {
+    padding: 14px 16px;
+  }
+
+  .SpecialUs-note-text {
     font-size: 13px;
-    line-height: 1.8;
   }
 }
 
@@ -480,37 +543,31 @@
   }
 
   .SpecialUs-title {
-    font-size: 26px;
+    font-size: 25px;
   }
 
   .SpecialUs-subtitle {
     font-size: 14px;
   }
 
-  .SpecialUs-features {
-    column-gap: 14px;
-    row-gap: 25px;
-  }
-
-  .SpecialUs-feature-heading {
-    align-items: flex-start;
-    gap: 8px;
+  .SpecialUs-subtext,
+  .SpecialUs-feature-description {
+    font-size: 13.5px;
   }
 
   .SpecialUs-icon {
     flex-basis: 28px;
     width: 28px;
     height: 28px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .SpecialUs-feature-title {
-    font-size: 14px;
+    font-size: 15.5px;
   }
 
   .SpecialUs-feature-description {
-    font-size: 12px;
-    line-height: 1.75;
+    padding-left: 40px;
   }
 }
 

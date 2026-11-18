@@ -15,29 +15,35 @@ const iconProps = {
   "aria-hidden": "true",
 };
 
-const HandshakeIcon = () => (
+const HeritageIcon = () => (
   <svg {...iconProps}>
-    <path d="m11 17 2 2a1 1 0 1 0 3-3" />
-    <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
-    <path d="m21 3 1 11h-2" />
-    <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
-    <path d="M3 4h8" />
+    <circle cx="12" cy="12" r="9" />
+    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
   </svg>
 );
 
-const ShieldIcon = () => (
+const SymmetryIcon = () => (
   <svg {...iconProps}>
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-    <path d="m9 12 2 2 4-4" />
+    <polygon points="12 2 22 12 12 22 2 12 12 2" />
+    <circle cx="12" cy="12" r="3" />
   </svg>
 );
 
-const UsersIcon = () => (
+const CraftIcon = () => (
   <svg {...iconProps}>
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
+  </svg>
+);
+
+const GiftDecorIcon = () => (
+  <svg {...iconProps}>
+    <polyline points="20 12 20 22 4 22 4 12" />
+    <rect x="2" y="7" width="20" height="5" />
+    <line x1="12" y1="22" x2="12" y2="7" />
+    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
   </svg>
 );
 
@@ -54,27 +60,33 @@ const SparkIcon = () => (
 const features = [
   {
     id: 1,
-    Icon: HandshakeIcon,
-    title: "Support Artists",
-    text: "Supporting their creative endeavors helps them continue to produce extraordinary works.",
+    Icon: HeritageIcon,
+    title: "Indian Craft Traditions",
+    text: "Creates an opportunity to discover Indian craft traditions.",
   },
   {
     id: 2,
-    Icon: ShieldIcon,
-    title: "Secure Transactions",
-    text: "Every bid and payment is protected, so artists and collectors can trade with confidence.",
+    Icon: SymmetryIcon,
+    title: "Patterns & Symmetry",
+    text: "Encourages creativity through patterns, symmetry, textures, and decoration.",
   },
   {
     id: 3,
-    Icon: UsersIcon,
-    title: "User-Friendly Platform",
-    text: "Our website is designed for ease of use.",
+    Icon: CraftIcon,
+    title: "Approachable Format",
+    text: "Introduces creators to traditional art-inspired designs in an approachable format.",
   },
   {
     id: 4,
+    Icon: GiftDecorIcon,
+    title: "Décor & Personalized Gifts",
+    text: "Can be used to make wall décor, festive decorations, and personalized gifts.",
+  },
+  {
+    id: 5,
     Icon: SparkIcon,
-    title: "Seamless Experience",
-    text: "We connect artists and collectors from around the world.",
+    title: "Modern Cultural Inspiration",
+    text: "Brings cultural inspiration into modern homes and creative activities.",
   },
 ];
 
@@ -99,7 +111,7 @@ const AboutSpecial = () => {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
 
     observer.observe(node);
@@ -118,32 +130,48 @@ const AboutSpecial = () => {
         {/* ---------------- Content ---------------- */}
         <div className="AboutSpecial-content">
           <h2 id="AboutSpecial-heading" className="AboutSpecial-title">
-            What Makes Us Special
+            MDF Lippon Art Kits
           </h2>
           <span className="AboutSpecial-titleLine" aria-hidden="true" />
 
           <p className="AboutSpecial-intro">
-            An unparalleled art auction experience where quality, integrity,
-            and passion for art come together.
+            Our <strong>MDF Lippon Art Kits</strong> introduce creators to the
+            beauty of Lippon-inspired art, known for its decorative patterns,
+            raised textures, and traditional visual appeal.
           </p>
+
+          <p className="AboutSpecial-subintro">
+            Inspired by the distinctive craft traditions of Kutch and Gujarat,
+            these kits can help children, beginners, and art enthusiasts explore
+            geometric designs, mirror-inspired details, and decorative motifs on
+            an MDF base.
+          </p>
+
+          <h3 className="AboutSpecial-listHeading">What makes it special:</h3>
 
           <ul className="AboutSpecial-list">
             {features.map(({ id, Icon, title, text }, index) => (
               <li
                 key={id}
                 className="AboutSpecial-item"
-                style={{ "--delay": `${0.5 + index * 0.13}s` }}
+                style={{ "--delay": `${0.4 + index * 0.1}s` }}
               >
                 <span className="AboutSpecial-icon">
                   <Icon />
                 </span>
                 <div className="AboutSpecial-itemBody">
-                  <h3 className="AboutSpecial-itemTitle">{title}</h3>
+                  <h4 className="AboutSpecial-itemTitle">{title}</h4>
                   <p className="AboutSpecial-itemText">{text}</p>
                 </div>
               </li>
             ))}
           </ul>
+
+          <p className="AboutSpecial-outro">
+            Our intention is to make traditional art-inspired experiences more
+            approachable while encouraging respect for the artists, communities,
+            and cultural heritage behind these craft forms.
+          </p>
         </div>
 
         {/* ---------------- Image ---------------- */}
@@ -154,7 +182,7 @@ const AboutSpecial = () => {
               <img
                 className="AboutSpecial-image"
                 src={aboutImage}
-                alt="A couple in a tender embrace, painted among soft flowers"
+                alt="Traditional Lippon-inspired raised texture and mirror work art on an MDF base"
                 loading="lazy"
               />
               <span className="AboutSpecial-shade" aria-hidden="true" />
@@ -162,9 +190,9 @@ const AboutSpecial = () => {
           </figure>
 
           <div className="AboutSpecial-badge">
-            <strong className="AboutSpecial-badgeNumber">65K</strong>
+            <strong className="AboutSpecial-badgeNumber">Kutch &amp; Gujarat</strong>
             <span className="AboutSpecial-badgeText">
-              collectors trust Art &amp; Culture
+              Inspired by traditional Indian craft heritage
             </span>
           </div>
         </div>

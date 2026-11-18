@@ -1,0 +1,23 @@
+
+/* =================================
+   HOME PAGE PREMIUM BACKGROUND
+================================= */
+
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+
+  /* New Premium Texture */
+  background-image: url("/bg-texture.png");
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: 650px auto;
+
+  isolation: isolate;
+}
+
+/* Keep the texture visible behind sections */
+.home-page > section {
+  background-color: transparent;
+}

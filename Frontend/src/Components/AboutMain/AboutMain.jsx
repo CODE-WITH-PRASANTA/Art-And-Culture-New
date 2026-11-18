@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./AboutMain.css";
 
-import imageOne from "../../assets/about-us-1.webp";
-import imageTwo from "../../assets/about-us-2.webp";
+import imageOne from "../../assets/WhatsApp Image 2026-11-18 at 3.51.21 PM.jpeg";
+import imageTwo from "../../assets/WhatsApp Image 2026-11-18 at 3.51.24 PM.jpeg";
 
 const values = ["Integrity", "Diversity", "Accessibility", "Support"];
 
@@ -111,12 +111,13 @@ const AboutMain = () => {
           <span className="AboutMain-titleLine" aria-hidden="true" />
 
           <p className="AboutMain-text">
-            At Art &amp; Culture, we are passionate art enthusiasts
-            dedicated to connecting artists and collectors through
-            dynamic and exciting auctions. Our platform celebrates
-            the creativity and diversity of artists from around the
-            world, providing a space where their works can be
-            appreciated and acquired by collectors who value them.
+          Our vision is to inspire a generation that values creativity,
+           appreciates cultural heritage, and finds joy in making things by hand.
+            We aspire to build Art & Cultures into a trusted destination for DIY art kits,
+            creative learning experiences, culturally inspired crafts, and thoughtful gifting.
+            We want children to discover their creative potential, families to spend meaningful time together,
+            and traditional art-inspired experiences to find a place in modern lifestyles
+
           </p>
 
           <ul className="AboutMain-values">

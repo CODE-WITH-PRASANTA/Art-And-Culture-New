@@ -1,11 +1,10 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Essence.css";
 
 // Import your artwork from the assets folder.
 // Replace this filename with your actual image filename.
-import essenceArtwork from "../../assets/home2-about-img.webp";
+import essenceArtwork from "../../assets/WhatsApp Image 2026-11-18 at 3.51.17 PM.jpeg";
 
 const Essence = () => {
   const sectionRef = useRef(null);
@@ -20,10 +19,12 @@ const Essence = () => {
   ];
 
   const features = [
-    "Integrity",
-    "Diversity",
-    "Accessibility",
-    "Support",
+    "Express their thoughts, ideas, and emotions creatively.",
+    "Improve concentration, patience, and fine motor skills.",
+    "Explore colours, patterns, shapes, and textures.",
+    "Build confidence by completing projects independently or with guidance.",
+    "Develop an appreciation for Indian art forms, traditions, and cultural creativity.",
+    "Create handmade gifts and decorative pieces that feel personal and meaningful.",
   ];
 
   // Animate statistics when the section enters the viewport.
@@ -98,7 +99,7 @@ const Essence = () => {
             <div className="Essence-image-wrapper">
               <img
                 src={essenceArtwork}
-                alt="Watercolor painting of a beautiful European village surrounded by mountains"
+                alt="Children exploring traditional Indian art and craft activities"
                 className="Essence-image"
                 loading="lazy"
               />
@@ -126,40 +127,52 @@ const Essence = () => {
           {/* RIGHT: CONTENT */}
           <div className="Essence-content">
             <h2 className="Essence-title" id="Essence-title">
-              Discover Our Essence
+              Nurturing Every Child’s Imagination
             </h2>
 
             <p className="Essence-description">
-              At Artmart, we are passionate art enthusiasts dedicated
-              to connecting artists and collectors through dynamic
-              and exciting auctions. Our platform celebrates the
-              creativity and diversity of artists from around the
-              world, providing a space where their works can be
-              appreciated and acquired by art lovers everywhere.
+              Every child has an imagination waiting to be explored.
+              Sometimes, all they need are the right materials, a
+              little guidance, and the freedom to create.{" "}
+              <strong>Art &amp; Cultures</strong> was envisioned to make
+              art and craft activities engaging, accessible, and
+              enjoyable at home, in schools, during holidays, and at
+              special occasions.
             </p>
 
-            <div className="Essence-bottom">
-              {/* FEATURES */}
-              <ul className="Essence-features">
-                {features.map((feature) => (
-                  <li className="Essence-feature" key={feature}>
-                    <span
-                      className="Essence-check"
-                      aria-hidden="true"
-                    >
-                      ✓
-                    </span>
+            <p className="Essence-list-heading">
+              Our products encourage children to:
+            </p>
 
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+            {/* FEATURES */}
+            <ul className="Essence-features">
+              {features.map((feature) => (
+                <li className="Essence-feature" key={feature}>
+                  <span
+                    className="Essence-check"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
+
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="Essence-bottom">
+              {/* CLOSING GOAL CALLOUT */}
+              <p className="Essence-goal">
+                Our goal is not to make every creation perfect. It is
+                to help every creator enjoy the process and feel proud
+                of what they make.
+              </p>
 
               {/* STARBURST BUTTON */}
               <Link
                 to="/about-us"
                 className="Essence-learn-more"
-                aria-label="Learn more about Artmart"
+                aria-label="Learn more about Art & Cultures"
               >
                 <span>
                   Learn

@@ -1,37 +1,36 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 
 import "./Endeavor.css";
 
-import endeavorImage from "../../assets/home2-artistic-img.webp";
-import endeavorBanner from "../../assets/home2-artistic-banner-img.webp";
+import endeavorImage from "../../assets/WhatsApp Image 2026-11-18 at 3.51.48 PM.jpeg";
+import endeavorBanner from "../../assets/77d40989-01fd-4c04-ac57-48e310aca577.png";
 
 const Endeavor = () => {
-  const missionPoints = [
-    "Empowering Artists",
-    "Connecting Collectors",
-    "Fostering Diversity",
-    "Ensuring Integrity",
-    "Building Community",
+  const specialPoints = [
+    "Encourages imagination and independent creativity.",
+    "Helps children explore colours, shapes, and simple design concepts.",
+    "Offers a screen-free activity for home, holidays, and playdates.",
+    "Makes thoughtful handmade gifts and personalized decorations.",
+    "Can be adapted to different age groups and levels of experience.",
   ];
 
   return (
-    <section className="Endeavor">
+    <section className="Endeavor" aria-labelledby="Endeavor-title">
       <div className="Endeavor-container">
-        {/* Top banner with three artworks */}
+        {/* Top banner */}
         <div className="Endeavor-banner">
           <img
             src={endeavorBanner}
-            alt="Three artistic illustrations celebrating creativity"
+            alt="Colorful handcrafted MDF DIY art and craft shapes"
             className="Endeavor-banner-image"
           />
 
           <div className="Endeavor-banner-overlay" />
 
-          <h2 className="Endeavor-banner-title">
-            Our Artistic Endeavor
+          <h2 className="Endeavor-banner-title" id="Endeavor-title">
+            MDF DIY Craft Kits
           </h2>
         </div>
 
@@ -42,22 +41,35 @@ const Endeavor = () => {
             <div className="Endeavor-image-wrapper">
               <img
                 src={endeavorImage}
-                alt="Illustration of a red-haired girl holding a rabbit among flowers"
+                alt="Hand-painted MDF wooden craft project created by a child"
                 className="Endeavor-image"
                 loading="lazy"
               />
             </div>
           </div>
 
-          {/* Mission statement */}
+          {/* Kit details */}
           <div className="Endeavor-details">
             <p className="Endeavor-intro">
-              At Artmart, our mission is to revolutionize the art
-              experience. We are committed to:
+              Our <strong>MDF DIY Kits</strong> introduce children to
+              the exciting world of hands-on creativity using MDF
+              (medium-density fibreboard) shapes and craft pieces.
             </p>
 
+            <p className="Endeavor-subintro">
+              These kits can feature animals, nature-inspired designs,
+              decorative objects, nameplates, room décor, festive
+              shapes, and other creative projects. Depending on the
+              kit, children can colour, paint, decorate, and
+              personalize their creations.
+            </p>
+
+            <h3 className="Endeavor-list-heading">
+              What makes it special:
+            </h3>
+
             <ul className="Endeavor-list">
-              {missionPoints.map((point) => (
+              {specialPoints.map((point) => (
                 <li className="Endeavor-list-item" key={point}>
                   <span className="Endeavor-arrow" aria-hidden="true">
                     <FaArrowRight />
@@ -69,15 +81,13 @@ const Endeavor = () => {
             </ul>
 
             <p className="Endeavor-description">
-              We believe that art has the power to inspire, transform,
-              and connect people. Our goal is to bring this power to life
-              by creating a vibrant platform where artists can share
-              their creativity and collectors can discover meaningful
-              works of art.
+              Our aim is to make every MDF kit an enjoyable experience
+              where children can transform a simple wooden shape into
+              something that reflects their own personality.
             </p>
 
             <Link to="/about-us" className="Endeavor-button">
-              Discover Our Story
+              Explore MDF Kits
               <FaArrowRight />
             </Link>
           </div>

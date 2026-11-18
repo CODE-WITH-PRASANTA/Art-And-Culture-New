@@ -1,15 +1,73 @@
+
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Basic Meta Tags -->
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Art &amp; Culture - Premium Handcrafted Collection</title>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <!-- Website Title -->
+    <title>Art &amp; Culture | Premium Handcrafted Collection</title>
+
+    <!-- Website Favicon / Logo -->
+    <link
+      rel="icon"
+      type="image/webp"
+      href="/Art%20and%20Culture%20logo.webp"
+    />
+
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="Explore Art & Culture, your destination for premium handcrafted collections, traditional artwork, and unique artistic creations."
+    />
+    <meta
+      name="keywords"
+      content="Art and Culture, Handcrafted Collection, Traditional Art, Handmade Products, Indian Art"
+    />
+    <meta name="author" content="Art & Culture" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Art & Culture | Premium Handcrafted Collection"
+    />
+    <meta
+      property="og:description"
+      content="Discover premium handcrafted collections and beautiful artistic creations."
+    />
+    <meta
+      property="og:image"
+      content="/Art%20and%20Culture%20logo.webp"
+    />
+
+    <!-- Razorpay Checkout -->
+    <script
+      src="https://checkout.razorpay.com/v1/checkout.js"
+    ></script>
+
+    <!-- Google Login -->
+    <script
+      src="https://accounts.google.com/gsi/client"
+      async
+      defer
+    ></script>
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://checkout.razorpay.com" />
+    <link rel="preconnect" href="https://accounts.google.com" />
   </head>
+
   <body>
+    <!-- React Root -->
     <div id="root"></div>
+
+    <!-- React Application -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

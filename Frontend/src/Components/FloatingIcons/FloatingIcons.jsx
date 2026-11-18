@@ -23,6 +23,16 @@ const CALL_HREF = `tel:${CONTACT.tel}`;
 
 const WHATSAPP_HREF = `https://wa.me/${CONTACT.wa}?text=${WHATSAPP_MESSAGE}`;
 
+/* =========================================
+   SOCIAL MEDIA LINKS
+========================================= */
+
+const INSTAGRAM_HREF =
+  "https://www.instagram.com/theartandculturehub?stkn=bjRzemdzN3hmcnJu";
+
+const FACEBOOK_HREF =
+  "https://www.facebook.com/profile.php?id=61583903331260&rdid=oXbdhInzY3XxHjIC&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19fpzCPwLG%2F#";
+
 const SHOW_AFTER = 300;
 
 const RING_RADIUS = 24;
@@ -55,6 +65,34 @@ const WhatsAppIcon = () => (
     aria-hidden="true"
   >
     <path d="M12.04 2C6.52 2 2.03 6.49 2.03 12c0 1.77.47 3.5 1.36 5.02L2 22l5.1-1.34A9.97 9.97 0 0 0 12.04 22C17.55 22 22 17.51 22 12s-4.45-10-9.96-10Zm0 18.2a8.17 8.17 0 0 1-4.17-1.15l-.3-.18-3.03.8.81-2.96-.2-.31a8.17 8.17 0 0 1-1.25-4.4c0-4.5 3.66-8.16 8.15-8.16a8.1 8.1 0 0 1 5.77 2.4A8.1 8.1 0 0 1 20.2 12c0 4.5-3.66 8.2-8.16 8.2Zm4.48-6.12c-.24-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.17.24-.63.8-.78.96-.15.16-.29.18-.54.06-.24-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.45-1.37-1.7-.15-.25-.02-.38.1-.5.11-.1.25-.28.37-.42.12-.14.16-.25.25-.41.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.23.25-.85.83-.85 2.02 0 1.2.87 2.36.99 2.52.12.17 1.72 2.63 4.17 3.68.58.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.45-.59 1.66-1.16.2-.58.2-1.07.14-1.17-.06-.11-.22-.18-.46-.3Z" />
+  </svg>
+);
+
+const InstagramIcon = () => (
+  <svg
+    className="FloatingIcons__svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.9"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="3" y="3" width="18" height="18" rx="5.2" />
+    <circle cx="12" cy="12" r="4.1" />
+    <circle cx="17.4" cy="6.6" r="0.7" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const FacebookIcon = () => (
+  <svg
+    className="FloatingIcons__svg FloatingIcons__svg--fb"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.24-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.3 4.3c-2.3 0-3.88 1.4-3.88 3.98v2.22H7.8v3h2.62V21h3.08Z" />
   </svg>
 );
 
@@ -352,7 +390,7 @@ const FloatingIcons = () => {
   return (
     <aside
       className="FloatingIcons"
-      aria-label="Art and Culture quick contact actions"
+      aria-label="Art and Culture quick contact and social actions"
     >
       {/* Scroll to Top */}
 
@@ -429,6 +467,42 @@ const FloatingIcons = () => {
           title="Chat with us on WhatsApp"
         >
           <WhatsAppIcon />
+        </a>
+      </div>
+
+      {/* Instagram */}
+
+      <div
+        className="FloatingIcons__item FloatingIcons__item--instagram"
+        style={{ "--enter": 3 }}
+      >
+        <a
+          href={INSTAGRAM_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="FloatingIcons__btn FloatingIcons__btn--instagram"
+          aria-label="Follow Art and Culture on Instagram"
+          title="Follow us on Instagram"
+        >
+          <InstagramIcon />
+        </a>
+      </div>
+
+      {/* Facebook */}
+
+      <div
+        className="FloatingIcons__item FloatingIcons__item--facebook"
+        style={{ "--enter": 4 }}
+      >
+        <a
+          href={FACEBOOK_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="FloatingIcons__btn FloatingIcons__btn--facebook"
+          aria-label="Follow Art and Culture on Facebook"
+          title="Follow us on Facebook"
+        >
+          <FacebookIcon />
         </a>
       </div>
     </aside>

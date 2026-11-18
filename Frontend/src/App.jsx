@@ -1,3 +1,4 @@
+
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -32,59 +33,73 @@ import OrderDetails from "./Pages/OrderDetails/OrderDetails";
 import { AuthProvider } from "./context/AuthContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { CartProvider } from "./context/CartContext";
+import ScrollToTop from "./Components/ScrollToTop/ScrollToTop";
 
 const App = () => {
   return (
     <BrowserRouter>
+      <ScrollToTop/>
       <Preloader />
+
       <AuthProvider>
         <WishlistProvider>
           <CartProvider>
+
             <Navbar />
 
-          <Routes>
-          {/* Main pages */}
-          <Route path="/" element={<Home />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/shop/:artName" element={<ShopDetails />} />
-          <Route path="/faq" element={<Faq />} />
-          <Route path="/shop-details" element={<ShopDetails />} />
-          <Route path="/shop-details/:artName" element={<ShopDetails />} />
-          <Route path="/wishlist" element={<Wishlist />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/my-account" element={<MyAccount />} />
-          <Route path="/order-details/:orderId" element={<OrderDetails />} />
-          <Route path="/order-details" element={<OrderDetails />} />
-          <Route path="/terms-and-conditions" element={<TermAndCondition />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/support" element={<SupportMain />} />
+            <Routes>
+              {/* Main Pages */}
+              <Route path="/" element={<Home />} />
+              <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/shop" element={<Shop />} />
+              <Route path="/shop/:artName" element={<ShopDetails />} />
+              <Route path="/faq" element={<Faq />} />
+              <Route path="/shop-details" element={<ShopDetails />} />
+              <Route path="/shop-details/:artName" element={<ShopDetails />} />
+              <Route path="/wishlist" element={<Wishlist />} />
+              <Route path="/cart" element={<Cart />} />
 
-          {/* Blog and collection pages */}
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogDetails />} />
-          <Route path="/blog-details" element={<BlogDetails />} />
-          <Route path="/blog-details/:slug" element={<BlogDetails />} />
-          <Route
-            path="/collection-details"
-            element={<CollectionDetails />}
-          />
-          <Route path="/gallary" element={<Gallary />} />
-          <Route path="/gallery" element={<Gallary />} />
-          <Route path="/training-and-course" element={<Training />} />
-          <Route path="/coupons" element={<Coupons />} />
-          <Route path="/class-details" element={<ClassDetails />} />
-          <Route path="/request-art-class" element={<RequestArtClass />} />
-        </Routes>
+              {/* Account Pages */}
+              <Route path="/my-account" element={<MyAccount />} />
+              <Route path="/order-details/:orderId" element={<OrderDetails />} />
+              <Route path="/order-details" element={<OrderDetails />} />
 
-        <FloatingIcons />
+              {/* Legal Pages */}
+              <Route
+                path="/terms-and-conditions"
+                element={<TermAndCondition />}
+              />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/support" element={<SupportMain />} />
 
-        <Footer />
-            </CartProvider>
-          </WishlistProvider>
-        </AuthProvider>
-      </BrowserRouter>
+              {/* Blog and Collection Pages */}
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogDetails />} />
+              <Route path="/blog-details" element={<BlogDetails />} />
+              <Route path="/blog-details/:slug" element={<BlogDetails />} />
+
+              <Route
+                path="/collection-details"
+                element={<CollectionDetails />}
+              />
+
+              {/* Gallery and Training Pages */}
+              <Route path="/gallary" element={<Gallary />} />
+              <Route path="/gallery" element={<Gallary />} />
+              <Route path="/training-and-course" element={<Training />} />
+              <Route path="/coupons" element={<Coupons />} />
+              <Route path="/class-details" element={<ClassDetails />} />
+              <Route path="/request-art-class" element={<RequestArtClass />} />
+            </Routes>
+
+            <FloatingIcons />
+            <Footer />
+
+          </CartProvider>
+        </WishlistProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 };
 

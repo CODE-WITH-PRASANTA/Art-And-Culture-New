@@ -90,6 +90,14 @@
   animation-delay: 1.3s;
 }
 
+.FloatingIcons__item--instagram::after {
+  animation-delay: 0.7s;
+}
+
+.FloatingIcons__item--facebook::after {
+  animation-delay: 2s;
+}
+
 /* =========================================
    BRAND COLORS
 ========================================= */
@@ -134,6 +142,35 @@
 
   --FloatingIcons-glow: #25d366;
   --FloatingIcons-glow-2: #b5ffd0;
+}
+
+/* Instagram signature gradient */
+
+.FloatingIcons__item--instagram {
+  --FloatingIcons-bg: linear-gradient(
+    45deg,
+    #f9a73b 0%,
+    #f0443f 30%,
+    #d6249f 60%,
+    #6a3fd0 100%
+  );
+
+  --FloatingIcons-glow: #e1306c;
+  --FloatingIcons-glow-2: #ffd1e3;
+}
+
+/* Facebook blue */
+
+.FloatingIcons__item--facebook {
+  --FloatingIcons-bg: linear-gradient(
+    145deg,
+    #4a9cff 0%,
+    #1877f2 55%,
+    #0b4fb3 100%
+  );
+
+  --FloatingIcons-glow: #1877f2;
+  --FloatingIcons-glow-2: #bcd9ff;
 }
 
 /* =========================================
@@ -242,6 +279,11 @@
   height: 26px;
 }
 
+.FloatingIcons__svg--fb {
+  width: 24px;
+  height: 24px;
+}
+
 /* Call icon movement */
 
 .FloatingIcons__btn--call .FloatingIcons__svg {
@@ -255,6 +297,16 @@
 
 .FloatingIcons__btn--whatsapp .FloatingIcons__svg {
   animation: FloatingIcons-breathe 3.5s ease-in-out infinite;
+}
+
+/* Instagram & Facebook gentle movement */
+
+.FloatingIcons__btn--instagram .FloatingIcons__svg {
+  animation: FloatingIcons-breathe 4s ease-in-out 0.6s infinite;
+}
+
+.FloatingIcons__btn--facebook .FloatingIcons__svg {
+  animation: FloatingIcons-breathe 4s ease-in-out 1.4s infinite;
 }
 
 /* =========================================
@@ -405,6 +457,34 @@
 }
 
 /* =========================================
+   SHORT SCREENS (keeps all 5 buttons visible)
+========================================= */
+
+@media (max-height: 640px) {
+  .FloatingIcons {
+    --FloatingIcons-size: 42px;
+
+    gap: 11px;
+    bottom: 14px;
+  }
+
+  .FloatingIcons__svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .FloatingIcons__svg--wa {
+    width: 22px;
+    height: 22px;
+  }
+
+  .FloatingIcons__svg--fb {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* =========================================
    TABLET
 ========================================= */
 
@@ -427,6 +507,11 @@
     height: 24px;
   }
 
+  .FloatingIcons__svg--fb {
+    width: 22px;
+    height: 22px;
+  }
+
   .FloatingIcons__item::before {
     filter: blur(6px);
     opacity: 0.38;
@@ -439,11 +524,11 @@
 
 @media (max-width: 480px) {
   .FloatingIcons {
-    --FloatingIcons-size: 43px;
+    --FloatingIcons-size: 42px;
 
     right: 12px;
     bottom: 15px;
-    gap: 12px;
+    gap: 11px;
   }
 
   .FloatingIcons__svg {
@@ -454,6 +539,11 @@
   .FloatingIcons__svg--wa {
     width: 22px;
     height: 22px;
+  }
+
+  .FloatingIcons__svg--fb {
+    width: 20px;
+    height: 20px;
   }
 
   .FloatingIcons__btn {

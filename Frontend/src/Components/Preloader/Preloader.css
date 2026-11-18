@@ -99,35 +99,6 @@
           drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
 }
 
-/* Slender Golden Progress Line Underneath */
-.preloader-gold-track {
-  position: relative;
-  width: 130px;
-  height: 2px;
-  background: rgba(212, 163, 89, 0.15);
-  border-radius: 4px;
-  margin-top: 26px;
-  overflow: hidden;
-  z-index: 2;
-}
-
-.preloader-gold-ray {
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    #d4a359 50%,
-    #fff2db 85%,
-    transparent 100%
-  );
-  box-shadow: 0 0 10px #d4a359;
-  animation: goldRayGlide 1.4s ease-in-out infinite;
-}
-
 /* =========================================================
    KEYFRAME ANIMATIONS
 ========================================================= */
@@ -183,15 +154,6 @@
   }
 }
 
-@keyframes goldRayGlide {
-  0% {
-    left: -60%;
-  }
-  100% {
-    left: 140%;
-  }
-}
-
 @media (max-width: 640px) {
   .preloader-orbit-ring.outer {
     width: 180px;
@@ -204,8 +166,5 @@
   .preloader-logo-frame {
     width: 115px;
     height: 115px;
-  }
-  .preloader-gold-track {
-    width: 105px;
   }
 }

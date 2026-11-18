@@ -71,19 +71,20 @@ const Navbar = () => {
     };
   }, [dropdownOpen]);
 
+  // Navbar order: Home, Shop, Blog, Training, About, Contact, FAQ, Gallery
   const navLinks = [
     { title: "Home", path: "/", dropdown: false },
-    { title: "About Us", path: "/about-us", dropdown: false },
     { title: "Shop", path: "/shop", dropdown: false },
     { title: "Blog", path: "/blog", dropdown: false },
-    { title: "Gallary", path: "/gallary", dropdown: false },
     {
       title: "Training & Course",
       path: "/training-and-course",
       dropdown: false,
     },
-    { title: "FAQ", path: "/faq", dropdown: false },
+    { title: "About Us", path: "/about-us", dropdown: false },
     { title: "Contact", path: "/contact", dropdown: false },
+    { title: "FAQ", path: "/faq", dropdown: false },
+    { title: "Gallery", path: "/gallary", dropdown: false },
   ];
 
   const closeMenu = () => {
@@ -104,14 +105,20 @@ const Navbar = () => {
   return (
     <header className={`Navbar ${scrolled ? "Navbar--scrolled" : ""}`}>
       <div className="Navbar-container">
-        {/* Logo */}
+        {/* Logo - circular emblem with premium orbit rings */}
         <Link
           to="/"
           className="Navbar-logo"
           onClick={closeMenu}
-          aria-label="Artmart Home"
+          aria-label="Art & Culture Home"
         >
-          <img src={logo} alt="Artmart" />
+          <span className="Navbar-logo-emblem">
+            <span className="Navbar-logo-ring Navbar-logo-ring--outer" />
+            <span className="Navbar-logo-ring Navbar-logo-ring--inner" />
+            <span className="Navbar-logo-circle">
+              <img src={logo} alt="Art & Culture" />
+            </span>
+          </span>
         </Link>
 
         {/* Navigation */}

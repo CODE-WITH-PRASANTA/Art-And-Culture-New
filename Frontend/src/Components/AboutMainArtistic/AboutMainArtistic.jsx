@@ -2,12 +2,37 @@ import React, { useEffect, useRef, useState } from "react";
 import aboutImage from "../../assets/about-us-3.webp";
 import "./AboutMainArtistic.css";
 
-const commitments = [
-  "Empowering Artists",
-  "Connecting Collectors",
-  "Fostering Diversity",
-  "Ensuring Integrity",
-  "Building Community",
+const settingsList = [
+  {
+    title: "At home",
+    description:
+      "Meaningful screen-free activities for children and families.",
+  },
+  {
+    title: "At school",
+    description:
+      "Art and craft activities that complement learning and creative exploration.",
+  },
+  {
+    title: "At birthdays and celebrations",
+    description:
+      "Memorable creative activities for children and guests.",
+  },
+  {
+    title: "During holidays and summer camps",
+    description:
+      "Hands-on projects that encourage discovery and imagination.",
+  },
+  {
+    title: "For gifting",
+    description:
+      "Personalizable DIY experiences that offer more than a ready-made gift.",
+  },
+  {
+    title: "At workshops and community events",
+    description:
+      "Opportunities for people to create, learn, and connect.",
+  },
 ];
 
 const AboutMainArtistic = () => {
@@ -81,7 +106,7 @@ const AboutMainArtistic = () => {
                 <img
                   className="AboutMainArtistic-image"
                   src={aboutImage}
-                  alt="Expressive starry-night-inspired paintings presented in an artistic gallery composition"
+                  alt="Creative DIY art kits and expressive paintings celebrating everyday artistry"
                   loading="lazy"
                   decoding="async"
                 />
@@ -97,11 +122,11 @@ const AboutMainArtistic = () => {
           <div className="AboutMainArtistic-mediaFooter">
             <span>01</span>
             <span className="AboutMainArtistic-footerDivider" />
-            <span>CREATIVITY WITHOUT BOUNDARIES</span>
+            <span>CREATIVITY IN EVERYDAY LIFE</span>
           </div>
         </div>
 
-        {/* Artistic mission */}
+        {/* Everyday creativity content */}
         <div className="AboutMainArtistic-content">
           <div className="AboutMainArtistic-eyebrow">
             <span className="AboutMainArtistic-eyebrowLine" />
@@ -124,18 +149,21 @@ const AboutMainArtistic = () => {
           />
 
           <p className="AboutMainArtistic-intro">
-            At Art &amp; Culture, our mission is to revolutionize the art
-            experience. We are committed to creating a space where
-            creativity thrives, artistic voices are celebrated, and
-            meaningful connections flourish.
+            At <strong>Art &amp; Cultures</strong>, we want to make
+            creativity a part of everyday life rather than an activity
+            reserved for special occasions.
           </p>
 
+          <h3 className="AboutMainArtistic-listHeading">
+            Our kits can be enjoyed in a variety of settings:
+          </h3>
+
           <ul className="AboutMainArtistic-list">
-            {commitments.map((item, index) => (
+            {settingsList.map((item, index) => (
               <li
-                key={item}
+                key={item.title}
                 className="AboutMainArtistic-listItem"
-                style={{ "--delay": `${0.45 + index * 0.1}s` }}
+                style={{ "--delay": `${0.4 + index * 0.08}s` }}
               >
                 <span
                   className="AboutMainArtistic-arrow"
@@ -152,17 +180,22 @@ const AboutMainArtistic = () => {
                   </svg>
                 </span>
 
-                <span className="AboutMainArtistic-listText">
-                  {item}
-                </span>
+                <div className="AboutMainArtistic-listBody">
+                  <span className="AboutMainArtistic-listText">
+                    {item.title}
+                  </span>
+                  <p className="AboutMainArtistic-listDesc">
+                    {item.description}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
 
           <p className="AboutMainArtistic-outro">
-            We believe that art has the power to inspire, transform,
-            and connect people. Our goal is to bring this power to life
-            by creating an inclusive and inspiring artistic community.
+            We aim to develop workshops, guided activities, seasonal
+            collections, and customized kits to bring people together
+            through art.
           </p>
 
           <div className="AboutMainArtistic-signature">

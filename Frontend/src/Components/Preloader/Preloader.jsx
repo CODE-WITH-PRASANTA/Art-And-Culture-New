@@ -42,11 +42,6 @@ const Preloader = () => {
             className="preloader-luxury-logo"
           />
         </div>
-
-        {/* Slender Gold Progress Ray */}
-        <div className="preloader-gold-track">
-          <div className="preloader-gold-ray" />
-        </div>
       </div>
     </div>
   );

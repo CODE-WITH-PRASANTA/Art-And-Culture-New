@@ -1,22 +1,27 @@
-
 /* =========================================
    TRAINING ONE - ART CLASSES PAGE
+   (Warm Cream, Forest Green & Antique Gold Theme)
 ========================================= */
 
 .TrainingOne {
-  --TrainingOne-navy: #112d48;
-  --TrainingOne-blue: #49647e;
-  --TrainingOne-muted: #687c90;
-  --TrainingOne-border: #dce6ec;
-  --TrainingOne-teal: #008b98;
-  --TrainingOne-gold: #b57908;
+  --TrainingOne-charcoal: #1e242b;
+  --TrainingOne-slate: #4f5963;
+  --TrainingOne-muted: #6e7882;
+  --TrainingOne-border: #eae2d3;
+  --TrainingOne-green: #166846;
+  --TrainingOne-green-dark: #105035;
+  --TrainingOne-green-soft: #eaf5ef;
+  --TrainingOne-gold: #c5923e;
+  --TrainingOne-gold-dark: #9e7126;
+  --TrainingOne-gold-soft: #f7f0e2;
+  --TrainingOne-cream: #fbf8f3;
   --TrainingOne-white: #ffffff;
 
   width: 100%;
   min-height: 100vh;
   margin: 0;
   background: #ffffff;
-  color: var(--TrainingOne-navy);
+  color: var(--TrainingOne-charcoal);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -53,18 +58,23 @@
   width: 100%;
   padding: 32px 0 44px;
   overflow: hidden;
-  border-top: 1px solid #dce7e9;
-  border-bottom: 1px solid #dce5eb;
+  border-top: 1px solid #ede6d8;
+  border-bottom: 1px solid #eae2d3;
   background:
     radial-gradient(
       ellipse at 12% 0%,
-      rgba(191, 226, 229, 0.3),
+      rgba(197, 146, 62, 0.14),
       transparent 54%
+    ),
+    radial-gradient(
+      ellipse at 88% 10%,
+      rgba(22, 104, 70, 0.08),
+      transparent 50%
     ),
     linear-gradient(
       180deg,
-      #eaf6f7 0%,
-      #f4fafa 58%,
+      #fbf7ef 0%,
+      #fdfbf7 60%,
       #ffffff 100%
     );
 }
@@ -78,7 +88,7 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(212, 232, 229, 0.28),
+    rgba(22, 104, 70, 0.12),
     transparent 72%
   );
   content: "";
@@ -98,7 +108,7 @@
   flex-wrap: wrap;
   gap: 11px;
   margin: 0 0 25px;
-  color: #637e98;
+  color: #6c757d;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -108,17 +118,17 @@
 }
 
 .TrainingOne-breadcrumb a:hover {
-  color: var(--TrainingOne-teal);
+  color: var(--TrainingOne-green);
 }
 
 .TrainingOne-breadcrumbSeparator {
-  color: #c1d0dc;
+  color: #d0c5b1;
   font-size: 20px;
   font-weight: 300;
 }
 
 .TrainingOne-breadcrumbCurrent {
-  color: var(--TrainingOne-navy);
+  color: var(--TrainingOne-gold-dark);
   font-weight: 700;
 }
 
@@ -133,7 +143,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
-  color: var(--TrainingOne-teal);
+  color: var(--TrainingOne-green);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -142,7 +152,7 @@
 
 .TrainingOne-title {
   margin: 0;
-  color: var(--TrainingOne-navy);
+  color: var(--TrainingOne-charcoal);
   font-size: clamp(38px, 3.25vw, 58px);
   font-weight: 800;
   letter-spacing: -1.8px;
@@ -152,7 +162,7 @@
 .TrainingOne-description {
   max-width: 1000px;
   margin: 12px 0 0;
-  color: #405c78;
+  color: var(--TrainingOne-slate);
   font-size: 21px;
   line-height: 1.75;
 }
@@ -169,12 +179,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #496b76;
+  color: #4f5d57;
   font-size: 13px;
 }
 
 .TrainingOne-heroHighlights svg {
-  color: var(--TrainingOne-teal);
+  color: var(--TrainingOne-green);
 }
 
 /* =========================================
@@ -210,13 +220,13 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: #fff5df;
-  color: #b57908;
+  background: var(--TrainingOne-gold-soft);
+  color: var(--TrainingOne-gold);
 }
 
 .TrainingOne-sectionTitle {
   margin: 0;
-  color: #12304d;
+  color: var(--TrainingOne-charcoal);
   font-size: 22px;
   font-weight: 750;
   letter-spacing: -0.45px;
@@ -225,7 +235,7 @@
 
 .TrainingOne-sectionSubtitle {
   margin: 5px 0 0;
-  color: #73869a;
+  color: var(--TrainingOne-muted);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -238,10 +248,10 @@
   gap: 9px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid #d9e5ed;
+  border: 1px solid #e5dccb;
   border-radius: 30px;
   background: #ffffff;
-  color: #008391;
+  color: var(--TrainingOne-green);
   font-size: 14px;
   font-weight: 700;
   transition: all 0.25s ease;
@@ -249,9 +259,9 @@
 
 .TrainingOne-allFeatured:hover {
   transform: translateY(-2px);
-  border-color: #008b98;
-  background: #f1fbfb;
-  color: #006e79;
+  border-color: var(--TrainingOne-green);
+  background: var(--TrainingOne-green-soft);
+  color: var(--TrainingOne-green-dark);
 }
 
 /* =========================================
@@ -275,10 +285,10 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #dce6ec;
+  border: 1px solid #eae2d3;
   border-radius: 17px;
   background: #ffffff;
-  box-shadow: 0 3px 12px rgba(20, 53, 78, 0.045);
+  box-shadow: 0 3px 12px rgba(45, 38, 25, 0.045);
   transition:
     transform 0.28s ease,
     border-color 0.28s ease,
@@ -287,8 +297,8 @@
 
 .TrainingOne-card:hover {
   transform: translateY(-5px);
-  border-color: #bfd7dc;
-  box-shadow: 0 15px 35px rgba(20, 53, 78, 0.11);
+  border-color: #d6c4a3;
+  box-shadow: 0 15px 35px rgba(45, 38, 25, 0.1);
 }
 
 /* =========================================
@@ -300,7 +310,7 @@
   width: 100%;
   height: 215px;
   overflow: hidden;
-  background: #edf2f4;
+  background: #f5f0e6;
 }
 
 .TrainingOne-cardImage {
@@ -327,13 +337,13 @@
   gap: 5px;
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid rgba(245, 218, 153, 0.5);
+  border: 1px solid rgba(197, 146, 62, 0.4);
   border-radius: 7px;
-  background: #fff7e5;
-  color: #956000;
+  background: #fdf6e7;
+  color: #9b6c1e;
   font-size: 11px;
   font-weight: 700;
-  box-shadow: 0 2px 7px rgba(48, 38, 17, 0.05);
+  box-shadow: 0 2px 7px rgba(48, 38, 17, 0.08);
 }
 
 /* Online / Offline Badge */
@@ -355,13 +365,13 @@
 }
 
 .TrainingOne-formatBadge--online {
-  background: rgba(231, 250, 248, 0.96);
-  color: #007f83;
+  background: rgba(234, 246, 239, 0.96);
+  color: var(--TrainingOne-green);
 }
 
 .TrainingOne-formatBadge--offline {
-  background: rgba(255, 247, 229, 0.96);
-  color: #956000;
+  background: rgba(251, 245, 232, 0.96);
+  color: var(--TrainingOne-gold-dark);
 }
 
 /* Discount Badge */
@@ -376,11 +386,11 @@
   min-height: 29px;
   padding: 0 11px;
   border-radius: 7px;
-  background: #008b98;
+  background: var(--TrainingOne-gold);
   color: #ffffff;
   font-size: 12px;
   font-weight: 800;
-  box-shadow: 0 3px 10px rgba(0, 80, 90, 0.2);
+  box-shadow: 0 3px 10px rgba(120, 82, 20, 0.25);
 }
 
 /* =========================================
@@ -400,7 +410,7 @@
   min-height: 48px;
   margin: 0 0 9px;
   overflow: hidden;
-  color: #12304d;
+  color: var(--TrainingOne-charcoal);
   font-size: 18px;
   font-weight: 750;
   letter-spacing: -0.3px;
@@ -415,7 +425,7 @@
   min-height: 88px;
   margin: 0 0 17px;
   overflow: hidden;
-  color: #687c90;
+  color: var(--TrainingOne-muted);
   font-size: 13px;
   font-weight: 400;
   line-height: 1.7;
@@ -434,9 +444,9 @@
   min-height: 62px;
   margin-bottom: 15px;
   padding: 10px 11px;
-  border: 1px solid #e5edef;
+  border: 1px solid #ede5d6;
   border-radius: 10px;
-  background: #f7fbfb;
+  background: var(--TrainingOne-cream);
 }
 
 .TrainingOne-locationIcon {
@@ -447,8 +457,8 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: #e3f3f3;
-  color: #008b98;
+  background: var(--TrainingOne-gold-soft);
+  color: var(--TrainingOne-gold);
 }
 
 .TrainingOne-locationDetails {
@@ -460,7 +470,7 @@
 }
 
 .TrainingOne-locationLabel {
-  color: #8495a4;
+  color: #8c8273;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.4px;
@@ -469,7 +479,7 @@
 
 .TrainingOne-locationDetails strong {
   overflow: hidden;
-  color: #304e66;
+  color: #2f373f;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
@@ -483,17 +493,17 @@
   flex-wrap: wrap;
   gap: 6px;
   font-size: 0.8rem;
-  color: #52637a;
+  color: var(--TrainingOne-slate);
   margin: 3px 0 2px;
 }
 
 .TrainingOne-modalMetaItem strong {
-  color: #1e293b;
+  color: var(--TrainingOne-charcoal);
   font-weight: 600;
 }
 
 .TrainingOne-metaDot {
-  color: #cbd5e1;
+  color: #d0c5b1;
   font-size: 10px;
 }
 
@@ -507,7 +517,7 @@
   gap: 11px;
   margin-bottom: 17px;
   padding: 13px 12px;
-  border: 1px solid #e7edef;
+  border: 1px solid #ede5d6;
   border-radius: 11px;
   background: #ffffff;
 }
@@ -520,13 +530,13 @@
 }
 
 .TrainingOne-priceLabel {
-  color: #788b9b;
+  color: #7d858d;
   font-size: 12px;
   font-weight: 500;
 }
 
 .TrainingOne-originalPrice {
-  color: #8795a2;
+  color: #9299a1;
   font-size: 14px;
   font-weight: 600;
   text-decoration: line-through;
@@ -535,16 +545,16 @@
 
 .TrainingOne-priceItem--discount {
   padding-top: 10px;
-  border-top: 1px dashed #dce6ec;
+  border-top: 1px dashed #e6dcc8;
 }
 
 .TrainingOne-priceItem--discount .TrainingOne-priceLabel {
-  color: #34586c;
+  color: #36413b;
   font-weight: 700;
 }
 
 .TrainingOne-discountPrice {
-  color: #008b76;
+  color: var(--TrainingOne-green);
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.4px;
@@ -563,9 +573,9 @@
   min-height: 46px;
   margin-top: auto;
   padding: 0 15px;
-  border: 1px solid #008b98;
+  border: 1px solid var(--TrainingOne-green);
   border-radius: 9px;
-  background: #008b98;
+  background: var(--TrainingOne-green);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
@@ -579,9 +589,9 @@
 
 .TrainingOne-enquiryButton:hover {
   transform: translateY(-2px);
-  border-color: #006d79;
-  background: #006d79;
-  box-shadow: 0 6px 15px rgba(0, 139, 152, 0.2);
+  border-color: var(--TrainingOne-green-dark);
+  background: var(--TrainingOne-green-dark);
+  box-shadow: 0 6px 15px rgba(22, 104, 70, 0.22);
 }
 
 .TrainingOne-enquiryButton:hover svg {
@@ -598,9 +608,9 @@
   gap: 15px;
   margin-top: 30px;
   padding: 18px 22px;
-  border: 1px solid #e1ecef;
+  border: 1px solid #eae0ce;
   border-radius: 14px;
-  background: linear-gradient(110deg, #f0f9fa, #fffdf8);
+  background: linear-gradient(110deg, #fbf7ef, #f3f9f5);
 }
 
 .TrainingOne-bottomIcon {
@@ -611,8 +621,8 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #dff3f2;
-  color: #008b98;
+  background: var(--TrainingOne-green-soft);
+  color: var(--TrainingOne-green);
 }
 
 .TrainingOne-bottomText {
@@ -621,7 +631,7 @@
 
 .TrainingOne-bottomText h3 {
   margin: 0 0 4px;
-  color: var(--TrainingOne-navy);
+  color: var(--TrainingOne-charcoal);
   font-size: 15px;
   font-weight: 750;
 }
@@ -635,7 +645,7 @@
 
 .TrainingOne-bottomSparkle {
   flex-shrink: 0;
-  color: #b57908;
+  color: var(--TrainingOne-gold);
 }
 
 /* =========================================
@@ -651,7 +661,7 @@
   justify-content: center;
   overflow-y: auto;
   padding: 20px;
-  background: rgba(8, 25, 43, 0.65);
+  background: rgba(24, 28, 32, 0.65);
   backdrop-filter: blur(5px);
   animation: TrainingOne-fadeIn 0.2s ease;
 }
@@ -663,7 +673,7 @@
   max-height: calc(100vh - 40px);
   overflow-y: auto;
   padding: 30px;
-  border: 1px solid #e4edef;
+  border: 1px solid #eae2d3;
   border-radius: 18px;
   background: #ffffff;
   box-shadow: 0 20px 65px rgba(0, 0, 0, 0.2);
@@ -679,18 +689,18 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: 1px solid #e5edef;
+  border: 1px solid #eae2d3;
   border-radius: 50%;
-  background: #f7fafa;
-  color: #49647e;
+  background: var(--TrainingOne-cream);
+  color: var(--TrainingOne-slate);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .TrainingOne-modalClose:hover {
   transform: rotate(90deg);
-  background: #e9f5f5;
-  color: #008b98;
+  background: var(--TrainingOne-gold-soft);
+  color: var(--TrainingOne-gold-dark);
 }
 
 .TrainingOne-modalHeader {
@@ -709,20 +719,20 @@
   width: 45px;
   height: 45px;
   border-radius: 12px;
-  background: #e7f5f5;
-  color: #008b98;
+  background: var(--TrainingOne-green-soft);
+  color: var(--TrainingOne-green);
 }
 
 .TrainingOne-modalHeader h2 {
   margin: 0 0 5px;
-  color: #12304d;
+  color: var(--TrainingOne-charcoal);
   font-size: 22px;
   font-weight: 800;
 }
 
 .TrainingOne-modalHeader p {
   margin: 0;
-  color: #71869a;
+  color: var(--TrainingOne-muted);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -735,9 +745,9 @@
   gap: 13px;
   margin-bottom: 23px;
   padding: 12px;
-  border: 1px solid #e1ecef;
+  border: 1px solid #eae0ce;
   border-radius: 11px;
-  background: #f6fbfb;
+  background: var(--TrainingOne-cream);
 }
 
 .TrainingOne-selectedCourse img {
@@ -754,14 +764,14 @@
 
 .TrainingOne-selectedCourse h3 {
   margin: 0 0 6px;
-  color: #183a53;
+  color: var(--TrainingOne-charcoal);
   font-size: 15px;
   font-weight: 750;
   line-height: 1.4;
 }
 
 .TrainingOne-selectedCourse span {
-  color: #008b76;
+  color: var(--TrainingOne-green);
   font-size: 13px;
   font-weight: 700;
 }
@@ -788,45 +798,81 @@
 }
 
 .TrainingOne-formGroup label {
-  color: #294960;
+  color: var(--TrainingOne-charcoal);
   font-size: 13px;
   font-weight: 700;
 }
 
+.TrainingOne-formGroup label span {
+  color: #d94343;
+  margin-left: 2px;
+}
+
 .TrainingOne-formGroup input,
-.TrainingOne-formGroup textarea {
+.TrainingOne-formGroup textarea,
+.TrainingOne-formGroup select {
   width: 100%;
   min-width: 0;
   padding: 12px 13px;
-  border: 1px solid #dce6ec;
+  border: 1px solid #e3dac8;
   border-radius: 8px;
   outline: none;
   background: #ffffff;
-  color: #183a53;
+  color: var(--TrainingOne-charcoal);
   font-size: 13px;
   transition:
     border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
-.TrainingOne-formGroup input {
-  height: 45px;
+.TrainingOne-formGroup input,
+.TrainingOne-formGroup select {
+  height: 46px;
+}
+
+.TrainingOne-formGroup select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e7882' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  padding-right: 38px;
+}
+
+.TrainingOne-formGroup select:invalid {
+  color: #a39b8e;
+}
+
+.TrainingOne-formGroup select option {
+  color: var(--TrainingOne-charcoal);
 }
 
 .TrainingOne-formGroup textarea {
-  min-height: 90px;
+  min-height: 105px;
   resize: vertical;
+  line-height: 1.6;
 }
 
 .TrainingOne-formGroup input::placeholder,
 .TrainingOne-formGroup textarea::placeholder {
-  color: #a1afba;
+  color: #a39b8e;
+  opacity: 1;
 }
 
 .TrainingOne-formGroup input:focus,
-.TrainingOne-formGroup textarea:focus {
-  border-color: #008b98;
-  box-shadow: 0 0 0 3px rgba(0, 139, 152, 0.09);
+.TrainingOne-formGroup textarea:focus,
+.TrainingOne-formGroup select:focus {
+  border-color: var(--TrainingOne-green);
+  background: #fdfefc;
+  box-shadow: 0 0 0 3px rgba(22, 104, 70, 0.1);
+}
+
+.TrainingOne-formGroup input:focus-visible,
+.TrainingOne-formGroup textarea:focus-visible,
+.TrainingOne-formGroup select:focus-visible {
+  outline: 2px solid rgba(22, 104, 70, 0.18);
+  outline-offset: 2px;
 }
 
 .TrainingOne-submitButton {
@@ -836,11 +882,11 @@
   gap: 10px;
   width: 100%;
   min-height: 48px;
-  margin-top: 3px;
+  margin-top: 5px;
   padding: 0 18px;
   border: 0;
   border-radius: 9px;
-  background: #008b98;
+  background: var(--TrainingOne-green);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
@@ -849,8 +895,8 @@
 }
 
 .TrainingOne-submitButton:hover {
-  background: #006d79;
-  box-shadow: 0 5px 14px rgba(0, 139, 152, 0.2);
+  background: var(--TrainingOne-green-dark);
+  box-shadow: 0 5px 14px rgba(22, 104, 70, 0.22);
 }
 
 /* Success State */
@@ -871,26 +917,26 @@
   height: 68px;
   margin-bottom: 19px;
   border-radius: 50%;
-  background: #e4f7ed;
-  color: #15945b;
+  background: var(--TrainingOne-green-soft);
+  color: var(--TrainingOne-green);
 }
 
 .TrainingOne-success h2 {
   margin: 0 0 10px;
-  color: #12304d;
+  color: var(--TrainingOne-charcoal);
   font-size: 24px;
 }
 
 .TrainingOne-success p {
   max-width: 390px;
   margin: 0 0 24px;
-  color: #71869a;
+  color: var(--TrainingOne-muted);
   font-size: 14px;
   line-height: 1.7;
 }
 
 .TrainingOne-success p strong {
-  color: #294960;
+  color: var(--TrainingOne-charcoal);
 }
 
 .TrainingOne-success .TrainingOne-submitButton {
@@ -920,131 +966,6 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-/* =========================================
-   UPDATED ENQUIRY FORM FIELDS
-========================================= */
-
-.TrainingOne-formGroup label span {
-  color: #e04b4b;
-  margin-left: 2px;
-}
-
-.TrainingOne-formGroup input,
-.TrainingOne-formGroup textarea,
-.TrainingOne-formGroup select {
-  width: 100%;
-  min-width: 0;
-  padding: 12px 13px;
-  border: 1px solid #dce6ec;
-  border-radius: 8px;
-  outline: none;
-  background: #ffffff;
-  color: #183a53;
-  font-size: 13px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.TrainingOne-formGroup input,
-.TrainingOne-formGroup select {
-  height: 46px;
-}
-
-.TrainingOne-formGroup select {
-  appearance: none;
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23687c90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 13px center;
-  padding-right: 38px;
-}
-
-.TrainingOne-formGroup select:invalid {
-  color: #a1afba;
-}
-
-.TrainingOne-formGroup select option {
-  color: #183a53;
-}
-
-.TrainingOne-formGroup textarea {
-  min-height: 105px;
-  resize: vertical;
-  line-height: 1.6;
-}
-
-.TrainingOne-formGroup input::placeholder,
-.TrainingOne-formGroup textarea::placeholder {
-  color: #a1afba;
-  opacity: 1;
-}
-
-.TrainingOne-formGroup input:focus,
-.TrainingOne-formGroup textarea:focus,
-.TrainingOne-formGroup select:focus {
-  border-color: #008b98;
-  background: #fcffff;
-  box-shadow: 0 0 0 3px rgba(0, 139, 152, 0.09);
-}
-
-.TrainingOne-formGroup input:focus-visible,
-.TrainingOne-formGroup textarea:focus-visible,
-.TrainingOne-formGroup select:focus-visible {
-  outline: 2px solid rgba(0, 139, 152, 0.18);
-  outline-offset: 2px;
-}
-
-.TrainingOne-enquiryForm {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-}
-
-.TrainingOne-formRow {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.TrainingOne-submitButton {
-  margin-top: 5px;
-}
-
-/* Mobile Form */
-
-@media (max-width: 600px) {
-  .TrainingOne-formRow {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .TrainingOne-enquiryForm {
-    gap: 15px;
-  }
-
-  .TrainingOne-formGroup input,
-  .TrainingOne-formGroup select {
-    height: 44px;
-  }
-
-  .TrainingOne-formGroup input,
-  .TrainingOne-formGroup textarea,
-  .TrainingOne-formGroup select {
-    font-size: 12px;
-  }
-
-  .TrainingOne-formGroup textarea {
-    min-height: 90px;
-  }
-
-  .TrainingOne-submitButton {
-    min-height: 46px;
-    font-size: 13px;
   }
 }
 
@@ -1412,7 +1333,7 @@
     height: 19px;
   }
 
-  /* Mobile Modal */
+  /* Mobile Modal & Form */
 
   .TrainingOne-modalOverlay {
     align-items: center;
@@ -1468,17 +1389,32 @@
     gap: 14px;
   }
 
+  .TrainingOne-enquiryForm {
+    gap: 15px;
+  }
+
   .TrainingOne-formGroup label {
     font-size: 12px;
   }
 
-  .TrainingOne-formGroup input {
-    height: 43px;
+  .TrainingOne-formGroup input,
+  .TrainingOne-formGroup select {
+    height: 44px;
   }
 
   .TrainingOne-formGroup input,
-  .TrainingOne-formGroup textarea {
+  .TrainingOne-formGroup textarea,
+  .TrainingOne-formGroup select {
     font-size: 12px;
+  }
+
+  .TrainingOne-formGroup textarea {
+    min-height: 90px;
+  }
+
+  .TrainingOne-submitButton {
+    min-height: 46px;
+    font-size: 13px;
   }
 }
 

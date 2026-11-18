@@ -1,9 +1,13 @@
-
 /* =====================================================
    HOME BLOG SECTION
 ===================================================== */
 
 .HomeBlog {
+  --HomeBlog-accent: #987044;
+  --HomeBlog-green: #00c982;
+  --HomeBlog-surface: #faf7f7;
+  --HomeBlog-border: #ece7e4;
+
   width: 100%;
   padding: 70px 0 65px;
   overflow: hidden;
@@ -32,54 +36,188 @@
 
 .HomeBlog-header {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr);
+  align-items: end;
   gap: 40px;
-  margin-bottom: 60px;
+  margin-bottom: 34px;
 }
 
-.HomeBlog-heading {
-  padding-top: 31px;
+.HomeBlog-header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.HomeBlog-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--HomeBlog-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.HomeBlog-eyebrow-spark {
+  font-size: 13px;
 }
 
 .HomeBlog-title {
   margin: 0;
   color: #171717;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(32px, 2.25vw, 40px);
+  font-size: clamp(32px, 2.35vw, 42px);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.5px;
 }
 
-.HomeBlog-header-content {
+.HomeBlog-title-accent {
+  color: var(--HomeBlog-accent);
+  font-style: italic;
+}
+
+.HomeBlog-header-right {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
 .HomeBlog-subtitle {
-  max-width: 600px;
-  margin: 0 0 22px;
-  color: #666666;
-  font-size: 18px;
+  max-width: 640px;
+  margin: 0 0 18px;
+  color: #5d5b5a;
+  font-size: 17px;
   font-weight: 400;
-  line-height: 1.9;
+  line-height: 1.75;
   letter-spacing: 0.2px;
 }
 
-.HomeBlog-view-all {
-  color: #171717;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.5;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.3s ease;
+.HomeBlog-header-actions {
+  display: flex;
+  align-items: center;
 }
 
-.HomeBlog-view-all:hover {
-  color: #987044;
+.HomeBlog-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #171717;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.HomeBlog-view-all-btn:hover {
+  color: var(--HomeBlog-accent);
+  transform: translateX(3px);
+}
+
+.HomeBlog-view-all-icon {
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
+.HomeBlog-view-all-btn:hover .HomeBlog-view-all-icon {
+  transform: translateX(3px);
+}
+
+/* =====================================================
+   CREATIVE SKILL LEVELS
+===================================================== */
+
+.HomeBlog-levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.HomeBlog-level-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 26px;
+  background: var(--HomeBlog-surface);
+  border: 1px solid var(--HomeBlog-border);
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.HomeBlog-level-card:hover {
+  transform: translateY(-3px);
+  border-color: #dcd3cc;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+}
+
+.HomeBlog-level-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(152, 112, 68, 0.12);
+  color: var(--HomeBlog-accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.HomeBlog-level-title {
+  margin: 0 0 8px;
+  color: #171717;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.HomeBlog-level-desc {
+  margin: 0;
+  color: #5d5b5a;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* =====================================================
+   PRODUCT GUIDANCE NOTE
+===================================================== */
+
+.HomeBlog-guidance {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 44px;
+  padding: 16px 22px;
+  background: var(--HomeBlog-surface);
+  border-left: 3px solid var(--HomeBlog-green);
+  border-radius: 0 10px 10px 0;
+}
+
+.HomeBlog-guidance-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: #009e66;
+  font-size: 16px;
+}
+
+.HomeBlog-guidance-text {
+  margin: 0;
+  color: #3a3837;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.65;
 }
 
 /* =====================================================
@@ -104,7 +242,6 @@
   gap: 28px;
   width: 100%;
 
-  /* Smooth movement controlled by React */
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
@@ -225,7 +362,7 @@
 }
 
 .HomeBlog-card-title a:hover {
-  color: #987044;
+  color: var(--HomeBlog-accent);
 }
 
 /* =====================================================
@@ -253,7 +390,9 @@
 ===================================================== */
 
 .HomeBlog-read-more {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   margin-top: auto;
   color: #111111;
   font-size: 15px;
@@ -265,9 +404,18 @@
     transform 0.3s ease;
 }
 
+.HomeBlog-read-more-arrow {
+  font-size: 12px;
+  transition: transform 0.25s ease;
+}
+
 .HomeBlog-read-more:hover {
-  color: #987044;
+  color: var(--HomeBlog-accent);
   transform: translateY(-2px);
+}
+
+.HomeBlog-read-more:hover .HomeBlog-read-more-arrow {
+  transform: translateX(3px);
 }
 
 /* =====================================================
@@ -324,10 +472,10 @@
 }
 
 .HomeBlog-arrow:focus-visible,
-.HomeBlog-view-all:focus-visible,
+.HomeBlog-view-all-btn:focus-visible,
 .HomeBlog-read-more:focus-visible,
 .HomeBlog-card-title a:focus-visible {
-  outline: 2px solid #987044;
+  outline: 2px solid var(--HomeBlog-accent);
   outline-offset: 4px;
 }
 
@@ -343,15 +491,23 @@
 
   .HomeBlog-header {
     gap: 28px;
-    margin-bottom: 45px;
-  }
-
-  .HomeBlog-heading {
-    padding-top: 20px;
+    margin-bottom: 28px;
   }
 
   .HomeBlog-subtitle {
     font-size: 16px;
+  }
+
+  .HomeBlog-levels {
+    gap: 18px;
+  }
+
+  .HomeBlog-level-card {
+    padding: 20px;
+  }
+
+  .HomeBlog-guidance {
+    margin-bottom: 36px;
   }
 
   .HomeBlog-track {
@@ -398,13 +554,9 @@
   }
 
   .HomeBlog-header {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 24px;
-    margin-bottom: 35px;
-  }
-
-  .HomeBlog-heading {
-    padding-top: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 26px;
   }
 
   .HomeBlog-title {
@@ -412,8 +564,19 @@
   }
 
   .HomeBlog-subtitle {
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+
+  .HomeBlog-levels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .HomeBlog-guidance {
+    margin-bottom: 32px;
   }
 
   .HomeBlog-track {
@@ -469,23 +632,34 @@
     padding-left: 20px;
   }
 
-  .HomeBlog-header {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    margin-bottom: 28px;
-  }
-
-  .HomeBlog-heading {
-    padding-top: 0;
-  }
-
   .HomeBlog-title {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .HomeBlog-subtitle {
     margin-bottom: 12px;
+    font-size: 14.5px;
+  }
+
+  .HomeBlog-level-card {
+    padding: 18px;
+  }
+
+  .HomeBlog-level-title {
+    font-size: 18px;
+  }
+
+  .HomeBlog-level-desc {
     font-size: 14px;
+  }
+
+  .HomeBlog-guidance {
+    padding: 14px 16px;
+    margin-bottom: 26px;
+  }
+
+  .HomeBlog-guidance-text {
+    font-size: 13.5px;
   }
 
   .HomeBlog-track {
@@ -541,7 +715,7 @@
   }
 
   .HomeBlog-title {
-    font-size: 27px;
+    font-size: 26px;
   }
 
   .HomeBlog-image-link {

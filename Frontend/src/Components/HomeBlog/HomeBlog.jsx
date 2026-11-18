@@ -1,6 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaChevronLeft, FaChevronRight, FaArrowRight } from "react-icons/fa";
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaArrowRight,
+  FaInfoCircle,
+} from "react-icons/fa";
 import { BLOGS_API_URL, formatImageUrl } from "../../config/api";
 import "./HomeBlog.css";
 
@@ -73,6 +78,27 @@ const defaultBlogArticles = [
   },
 ];
 
+const skillLevels = [
+  {
+    step: "Level 01",
+    title: "Beginner",
+    description:
+      "Simple designs and guided activities for first-time creators.",
+  },
+  {
+    step: "Level 02",
+    title: "Creative Explorer",
+    description:
+      "More opportunities to experiment with colours, patterns, textures, and personalization.",
+  },
+  {
+    step: "Level 03",
+    title: "Creative Master",
+    description:
+      "Detailed projects for creators who want to explore more intricate designs and techniques.",
+  },
+];
+
 const stripHtml = (html) => {
   if (!html) return "";
   return html
@@ -106,7 +132,12 @@ const HomeBlog = () => {
         const res = await fetch(`${BLOGS_API_URL}?status=Published`);
         const data = await res.json();
 
-        if (isMounted && data.success && Array.isArray(data.blogs) && data.blogs.length > 0) {
+        if (
+          isMounted &&
+          data.success &&
+          Array.isArray(data.blogs) &&
+          data.blogs.length > 0
+        ) {
           const mapped = data.blogs.map((b, idx) => {
             const rawDate = b.publishDate || b.createdAt;
             let formattedDate = "Recent";
@@ -122,7 +153,8 @@ const HomeBlog = () => {
             }
 
             const imgUrl = formatImageUrl(b.mainImage || b.image);
-            const fallbackImg = defaultBlogArticles[idx % defaultBlogArticles.length]?.image;
+            const fallbackImg =
+              defaultBlogArticles[idx % defaultBlogArticles.length]?.image;
 
             const rawDescription =
               (b.excerpt && stripHtml(b.excerpt)) ||
@@ -134,14 +166,16 @@ const HomeBlog = () => {
               rawDescription.length > 115
                 ? rawDescription.slice(0, 115).trim() + "..."
                 : rawDescription ||
-                  defaultBlogArticles[idx % defaultBlogArticles.length]?.description ||
+                  defaultBlogArticles[idx % defaultBlogArticles.length]
+                    ?.description ||
                   "Discover the authentic artistry, craftsmanship, and cultural heritage behind this piece.";
 
             return {
               id: b._id || b.slug || `blog-${idx}`,
               image: imgUrl || fallbackImg,
               date: formattedDate,
-              comments: typeof b.commentsCount === "number" ? b.commentsCount : 0,
+              comments:
+                typeof b.commentsCount === "number" ? b.commentsCount : 0,
               title: b.title || "Untitled Article",
               description: cleanDescription,
               slug: `/blog/${b.slug || b._id}`,
@@ -181,10 +215,7 @@ const HomeBlog = () => {
       Math.floor((viewportWidth + gap + 0.5) / (cardWidth + gap))
     );
 
-    const nextMaxIndex = Math.max(
-      0,
-      articles.length - visibleCount
-    );
+    const nextMaxIndex = Math.max(0, articles.length - visibleCount);
 
     setSlideDistance(cardWidth + gap);
     setMaxIndex(nextMaxIndex);
@@ -215,24 +246,18 @@ const HomeBlog = () => {
   }, [measureCarousel, articles]);
 
   const showNext = useCallback(() => {
-    setActiveIndex((current) =>
-      current >= maxIndex ? 0 : current + 1
-    );
+    setActiveIndex((current) => (current >= maxIndex ? 0 : current + 1));
   }, [maxIndex]);
 
   const showPrevious = useCallback(() => {
-    setActiveIndex((current) =>
-      current <= 0 ? maxIndex : current - 1
-    );
+    setActiveIndex((current) => (current <= 0 ? maxIndex : current - 1));
   }, [maxIndex]);
 
   useEffect(() => {
     if (isPaused || maxIndex === 0) return undefined;
 
     autoplayRef.current = window.setInterval(() => {
-      setActiveIndex((current) =>
-        current >= maxIndex ? 0 : current + 1
-      );
+      setActiveIndex((current) => (current >= maxIndex ? 0 : current + 1));
     }, 5000);
 
     return () => window.clearInterval(autoplayRef.current);
@@ -246,16 +271,19 @@ const HomeBlog = () => {
           <div className="HomeBlog-header-left">
             <div className="HomeBlog-eyebrow">
               <span className="HomeBlog-eyebrow-spark">✦</span>
-              <span>CURATED EDITORIAL & JOURNAL</span>
+              <span>CURATED KITS &amp; CREATIVE JOURNAL</span>
             </div>
             <h2 className="HomeBlog-title" id="HomeBlog-title">
-              Latest Articles <span className="HomeBlog-title-accent">& Heritage Stories</span>
+              Kits for Every{" "}
+              <span className="HomeBlog-title-accent">Creative Level</span>
             </h2>
           </div>
 
           <div className="HomeBlog-header-right">
             <p className="HomeBlog-subtitle">
-              Explore in-depth cultural chronicles, master artisan dialogues, and timeless reflections celebrating India's living art traditions.
+              We want art to be approachable for beginners and rewarding for
+              experienced creators. As our collection develops, we aim to offer
+              kits across different levels.
             </p>
 
             <div className="HomeBlog-header-actions">
@@ -265,6 +293,30 @@ const HomeBlog = () => {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* Skill Level Cards */}
+        <div className="HomeBlog-levels">
+          {skillLevels.map((level) => (
+            <div className="HomeBlog-level-card" key={level.title}>
+              <span className="HomeBlog-level-badge">{level.step}</span>
+              <h3 className="HomeBlog-level-title">{level.title}</h3>
+              <p className="HomeBlog-level-desc">{level.description}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Guidance Note */}
+        <div className="HomeBlog-guidance" role="note">
+          <span className="HomeBlog-guidance-icon" aria-hidden="true">
+            <FaInfoCircle />
+          </span>
+          <p className="HomeBlog-guidance-text">
+            The recommended age, difficulty level, materials, and instructions
+            will be specified for each product wherever applicable. Our goal is
+            to help customers select a kit that suits their interests,
+            abilities, and experience.
+          </p>
         </div>
 
         {/* Article carousel */}
@@ -294,7 +346,9 @@ const HomeBlog = () => {
               className="HomeBlog-track"
               ref={trackRef}
               style={{
-                transform: `translate3d(-${activeIndex * slideDistance}px, 0, 0)`,
+                transform: `translate3d(-${
+                  activeIndex * slideDistance
+                }px, 0, 0)`,
               }}
             >
               {articles.map((article, index) => (
@@ -317,7 +371,9 @@ const HomeBlog = () => {
                       loading={index < 4 ? "eager" : "lazy"}
                       onError={(e) => {
                         const fallback =
-                          defaultBlogArticles[index % defaultBlogArticles.length]?.image ||
+                          defaultBlogArticles[
+                            index % defaultBlogArticles.length
+                          ]?.image ||
                           "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=900&q=85";
                         if (e.target.src !== fallback) {
                           e.target.src = fallback;
@@ -337,9 +393,7 @@ const HomeBlog = () => {
                     </div>
 
                     <h3 className="HomeBlog-card-title">
-                      <Link to={article.slug}>
-                        {article.title}
-                      </Link>
+                      <Link to={article.slug}>{article.title}</Link>
                     </h3>
 
                     {article.description && (
@@ -348,10 +402,7 @@ const HomeBlog = () => {
                       </p>
                     )}
 
-                    <Link
-                      to={article.slug}
-                      className="HomeBlog-read-more"
-                    >
+                    <Link to={article.slug} className="HomeBlog-read-more">
                       <span>Read Article</span>
                       <FaArrowRight className="HomeBlog-read-more-arrow" />
                     </Link>

@@ -245,8 +245,6 @@ const TrainingOne = () => {
                 </p>
               </div>
             </div>
-
-
           </div>
 
           <div className="TrainingOne-grid">
@@ -442,7 +440,7 @@ const TrainingOne = () => {
                 </div>
 
                 {enquiryError && (
-                  <div style={{ padding: "10px 14px", background: "#fef2f2", color: "#dc2626", borderRadius: "8px", fontSize: "0.85rem", marginBottom: "12px" }}>
+                  <div style={{ padding: "10px 14px", background: "#fef2f2", color: "#b91c1c", border: "1px solid #fecaca", borderRadius: "8px", fontSize: "0.85rem", marginBottom: "12px" }}>
                     {enquiryError}
                   </div>
                 )}

@@ -1,10 +1,11 @@
-
 import React from "react";
 import {
-  FaHandshake,
-  FaShieldAlt,
+  FaBrush,
   FaPalette,
   FaUsers,
+  FaHome,
+  FaGift,
+  FaInfoCircle,
 } from "react-icons/fa";
 
 import "./SpecialUs.css";
@@ -14,61 +15,77 @@ const SpecialUs = () => {
   const features = [
     {
       id: 1,
-      title: "Support Artists",
+      title: "New Surface Exploration",
       description:
-        "Supporting their creative endeavors, helping them continue to produce extraordinary works.",
-      icon: FaHandshake,
+        "Introduces children and beginners to painting on a different surface.",
+      icon: FaBrush,
     },
     {
       id: 2,
-      title: "Secure Transactions",
+      title: "Focus & Colour Mastery",
       description:
-        "Supporting their creative endeavors, helping them continue to produce extraordinary works.",
-      icon: FaShieldAlt,
-    },
-    {
-      id: 3,
-      title: "Seamless Experience",
-      description:
-        "Supporting their creative endeavors, helping them continue to produce extraordinary works.",
+        "Encourages attention to detail, colour coordination, and patience.",
       icon: FaPalette,
     },
     {
-      id: 4,
-      title: "User-Friendly Platform",
+      id: 3,
+      title: "Shared Creative Moments",
       description:
-        "Supporting their creative endeavors, helping them continue to produce extraordinary works.",
+        "Offers an enjoyable activity for families, birthdays, and creative gatherings.",
       icon: FaUsers,
+    },
+    {
+      id: 4,
+      title: "Personalized Home Décor",
+      description:
+        "Helps transform selected ceramic items into personalized decorative pieces.",
+      icon: FaHome,
+    },
+    {
+      id: 5,
+      title: "Memorable Handmade Gifts",
+      description:
+        "Can make handmade gifts more memorable and meaningful.",
+      icon: FaGift,
     },
   ];
 
   return (
-    <section className="SpecialUs">
+    <section className="SpecialUs" aria-labelledby="SpecialUs-title">
       <div className="SpecialUs-container">
         {/* Left: Overlapping Artwork */}
         <div className="SpecialUs-visual">
           <img
             src={specialUsImage}
-            alt="A collection of colorful folk art and a traditional portrait"
+            alt="Hand-painted DIY ceramic keepsakes and colorful craft items"
             className="SpecialUs-image"
             loading="lazy"
           />
         </div>
 
-        {/* Right: Heading and Features */}
+        {/* Right: Heading, Features, and Safety Note */}
         <div className="SpecialUs-content">
           <div className="SpecialUs-heading">
-            <h2 className="SpecialUs-title">
-              What Makes Us Special
+            <h2 className="SpecialUs-title" id="SpecialUs-title">
+              DIY Ceramic Painting Kits
             </h2>
 
             <p className="SpecialUs-subtitle">
-              An unparalleled art auction experience where quality,
-              integrity, and passion for art come together.
+              Our <strong>DIY Ceramic Painting Kits</strong> bring the joy of
+              painting to ceramic surfaces, allowing creators to add their own
+              colours, patterns, and personal touches to selected ceramic items.
+            </p>
+
+            <p className="SpecialUs-subtext">
+              Whether creating a decorative keepsake, a colourful gift, or a
+              personalized piece for the home, ceramic painting offers a
+              wonderful way to combine creativity with everyday objects.
             </p>
           </div>
 
           <div className="SpecialUs-divider" />
+
+          <h3 className="SpecialUs-grid-label">What makes it special:</h3>
 
           <div className="SpecialUs-features">
             {features.map((feature) => {
@@ -87,9 +104,9 @@ const SpecialUs = () => {
                       <Icon />
                     </span>
 
-                    <h3 className="SpecialUs-feature-title">
+                    <h4 className="SpecialUs-feature-title">
                       {feature.title}
-                    </h3>
+                    </h4>
                   </div>
 
                   <p className="SpecialUs-feature-description">
@@ -98,6 +115,19 @@ const SpecialUs = () => {
                 </article>
               );
             })}
+          </div>
+
+          <div className="SpecialUs-note" role="note">
+            <span className="SpecialUs-note-icon" aria-hidden="true">
+              <FaInfoCircle />
+            </span>
+            <p className="SpecialUs-note-text">
+              Each kit should clearly explain the recommended paints, surface
+              preparation, drying time, and whether the finished item is
+              decorative or suitable for food contact. Food safety and
+              dishwasher resistance should only be claimed when confirmed for
+              the specific materials and process.
+            </p>
           </div>
         </div>
       </div>
