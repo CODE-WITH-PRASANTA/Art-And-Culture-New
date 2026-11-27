@@ -55,8 +55,6 @@ const App = () => {
               <Route path="/shop" element={<Shop />} />
               <Route path="/shop/:artName" element={<ShopDetails />} />
               <Route path="/faq" element={<Faq />} />
-              <Route path="/shop-details" element={<ShopDetails />} />
-              <Route path="/shop-details/:artName" element={<ShopDetails />} />
               <Route path="/wishlist" element={<Wishlist />} />
               <Route path="/cart" element={<Cart />} />
 
