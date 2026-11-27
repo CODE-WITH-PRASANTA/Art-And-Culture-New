@@ -41,7 +41,7 @@ const ShopDetailsSimilar = ({ onAddToCart, onQuickView }) => {
   const currentIdentifier = artName || searchParams.get("id");
 
   const [productsList, setProductsList] = useState([]);
-  const { isInWishlist, toggleWishlist } = useWishlist();
+  const { wishlist = [], isInWishlist, toggleWishlist } = useWishlist();
   const [cart, setCart] = useState([]);
   const [activeProduct, setActiveProduct] = useState(null);
   const [paused, setPaused] = useState(false);

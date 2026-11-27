@@ -390,7 +390,7 @@ const ShopDetailsMain = ({
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState("idle"); // idle | adding | added
   const [message, setMessage] = useState("");
-  const { isInWishlist, toggleWishlist } = useWishlist();
+  const { wishlist = [], isInWishlist, toggleWishlist } = useWishlist();
   const { addToCart: addItemToCart } = useCart();
 
   /* ---------- Fetch live artwork details from database ---------- */
