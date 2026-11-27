@@ -11,7 +11,6 @@ import AboutUs from "./Pages/AboutUs/AboutUs";
 import Contact from "./Pages/Contact/Contact";
 import Shop from "./Pages/Shop/Shop";
 import Faq from "./Pages/Faq/Faq";
-import ShopDetails from "./Pages/ShopDetails/ShopDetails";
 import Wishlist from "./Pages/Wishlist/Wishlist";
 import Cart from "./Pages/Cart/Cart";
 
@@ -34,6 +33,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { CartProvider } from "./context/CartContext";
 import ScrollToTop from "./Components/ScrollToTop/ScrollToTop";
+import ShopDetails from "./Pages/ShopDetails/ShopDetails"
 
 const App = () => {
   return (
