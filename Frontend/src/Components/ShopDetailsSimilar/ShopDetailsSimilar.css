@@ -58,7 +58,7 @@
 .ShopDetailsSimilar__title {
   margin: 0;
   color: var(--sds-ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(27px, 2.3vw, 35px);
   font-weight: 500;
   letter-spacing: -0.7px;
@@ -350,7 +350,7 @@
   margin: 0 0 9px;
   overflow: hidden;
   color: var(--sds-ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(16px, 1.25vw, 19px);
   font-weight: 500;
   line-height: 1.4;
@@ -484,7 +484,7 @@
 .ShopDetailsSimilar__footer p {
   margin: 0;
   color: var(--sds-muted);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: 12px;
   font-style: italic;
   line-height: 1.6;
@@ -542,7 +542,7 @@
 
 .ShopDetailsSimilar__modalContent h3 {
   margin: 5px 0 12px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: 23px;
   font-weight: 500;
   line-height: 1.4;

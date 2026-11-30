@@ -25,7 +25,7 @@
     ),
     var(--Blog-background);
   color: var(--Blog-text);
-  font-family: "Georgia", "Times New Roman", serif;
+  font-family: var(--font-family-primary);
 }
 
 /* =====================================================
@@ -104,7 +104,7 @@
   gap: 17px;
   margin-bottom: 9px;
   color: var(--Blog-primary-dark);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-primary);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 7px;
@@ -121,7 +121,7 @@
 .Blog-title {
   margin: 0;
   color: #11100f;
-  font-family: "Times New Roman", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(44px, 5.1vw, 76px);
   font-weight: 500;
   letter-spacing: -3.2px;
@@ -136,7 +136,7 @@
   max-width: 880px;
   margin: 12px auto 0;
   color: var(--Blog-muted);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-primary);
   font-size: 19px;
   font-weight: 400;
   line-height: 1.65;
@@ -188,7 +188,7 @@
   border-radius: 50px;
   background: #f6f2ed;
   color: #24211f;
-  font-family: "Times New Roman", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 16px;
   white-space: nowrap;
   cursor: pointer;
@@ -325,7 +325,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 30px;
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-primary);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.15px;
@@ -363,7 +363,7 @@
   min-height: 22px;
   margin-bottom: 19px;
   color: #4e4b4a;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-primary);
   font-size: 12px;
   line-height: 1.5;
   white-space: nowrap;
@@ -396,7 +396,7 @@
   margin: 0 0 12px;
   overflow: hidden;
   color: #171513;
-  font-family: "Times New Roman", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 23px;
   font-weight: 700;
   line-height: 1.35;
@@ -410,7 +410,7 @@
   margin: 0 0 17px;
   overflow: hidden;
   color: #737180;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-primary);
   font-size: 16px;
   font-weight: 400;
   line-height: 1.62;
@@ -429,7 +429,7 @@
 
 .Blog-readTime {
   color: #8b8178;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-primary);
   font-size: 11px;
 }
 
@@ -441,7 +441,7 @@
   border: 0;
   background: transparent;
   color: #a64709;
-  font-family: "Times New Roman", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
@@ -526,14 +526,14 @@
 .Blog-empty h3 {
   margin: 14px 0 8px;
   color: var(--Blog-text);
-  font-family: "Times New Roman", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 25px;
 }
 
 .Blog-empty p {
   margin: 0;
   color: var(--Blog-muted);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-primary);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -560,7 +560,7 @@
   border-radius: 40px;
   background: linear-gradient(135deg, #b96b20, #96490e);
   color: #fff;
-  font-family: "Times New Roman", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 17px;
   font-weight: 700;
   box-shadow: 0 5px 15px rgba(149, 74, 13, 0.12);

@@ -1,5 +1,4 @@
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap");
 
 /* =========================================
    FAQ MAIN — ART & CULTURE
@@ -23,7 +22,7 @@
   overflow: hidden;
   background: var(--FaqMain-bg);
   color: var(--FaqMain-ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-family-primary);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -87,7 +86,7 @@
 .FaqMain-title {
   margin: 0;
   color: var(--FaqMain-ink);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(2.35rem, 3.4vw, 3.35rem);
   font-weight: 600;
   line-height: 1.12;
@@ -185,7 +184,7 @@
 .FaqMain-contactTitle {
   margin: 1px 0 8px;
   color: var(--FaqMain-ink);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 1.22rem;
   font-weight: 600;
   line-height: 1.4;
@@ -295,7 +294,7 @@
 
 .FaqMain-questionText {
   color: var(--FaqMain-ink);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(0.98rem, 1.15vw, 1.12rem);
   font-weight: 600;
   line-height: 1.5;

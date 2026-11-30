@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { FiLayers } from "react-icons/fi";
 import {
   FiPlus,
   FiTag,
@@ -17,6 +19,7 @@ import "./ArtCatagory.css";
 import { CATEGORIES_API_URL as API_URL } from "../../config/api";
 
 const ArtCatagory = () => {
+  const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -222,6 +225,21 @@ const ArtCatagory = () => {
           </p>
         </div>
 
+        <div className="ArtCatagory-tabs-nav">
+          <button
+            type="button"
+            className="ArtCatagory-tab-btn ArtCatagory-tab-btn--active"
+          >
+            <FiFolder size={16} /> Categories
+          </button>
+          <button
+            type="button"
+            className="ArtCatagory-tab-btn"
+            onClick={() => navigate("/art-management/subcategory-manage")}
+          >
+            <FiLayers size={16} /> Subcategories
+          </button>
+        </div>
       </header>
 
       {/* =====================================

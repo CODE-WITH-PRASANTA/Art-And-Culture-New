@@ -82,6 +82,9 @@ const createEnquiry = async (req, res) => {
   try {
     const {
       name,
+      firstName,
+      lastName,
+      enquiryType,
       email,
       phone,
       subject,
@@ -94,7 +97,12 @@ const createEnquiry = async (req, res) => {
       notes,
     } = req.body;
 
-    if (!name || !name.trim()) {
+    const fullName = (
+      name ||
+      `${(firstName || "").trim()} ${(lastName || "").trim()}`.trim()
+    ).trim();
+
+    if (!fullName) {
       return res.status(400).json({
         success: false,
         message: "Please enter your name.",
@@ -108,13 +116,6 @@ const createEnquiry = async (req, res) => {
       });
     }
 
-    if (!subject || !subject.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a subject.",
-      });
-    }
-
     if (!message || !message.trim()) {
       return res.status(400).json({
         success: false,
@@ -122,12 +123,35 @@ const createEnquiry = async (req, res) => {
       });
     }
 
+    const role = ["Artiste", "Customer", "Wholesaler", "General"].includes(
+      enquiryType
+    )
+      ? enquiryType
+      : "Customer";
+
+    const computedSubject =
+      subject && subject.trim()
+        ? subject.trim()
+        : `${role} ${role === "Artiste" ? "Application" : "Enquiry"} — ${fullName}`;
+
+    const computedCategory =
+      category && category.trim()
+        ? category.trim()
+        : role === "Artiste"
+        ? "Artiste Application"
+        : role === "Wholesaler"
+        ? "Wholesaler Enquiry"
+        : "Customer Enquiry";
+
     const enquiry = await Enquiry.create({
-      name: name.trim(),
+      name: fullName,
+      firstName: (firstName || "").trim(),
+      lastName: (lastName || "").trim(),
+      enquiryType: role,
       email: email.trim().toLowerCase(),
       phone: (phone || "").trim(),
-      subject: subject.trim(),
-      category: category ? category.trim() : "General Inquiry",
+      subject: computedSubject,
+      category: computedCategory,
       message: message.trim(),
       status: "New",
       priority: priority || "Medium",

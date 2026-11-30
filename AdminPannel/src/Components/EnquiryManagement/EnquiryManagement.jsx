@@ -871,6 +871,9 @@ const EnquiryManagement = () => {
                 aria-label="Filter by category"
               >
                 <option value="All">All Categories</option>
+                <option value="Artiste Application">Artiste Application</option>
+                <option value="Customer Enquiry">Customer Enquiry</option>
+                <option value="Wholesaler Enquiry">Wholesaler Enquiry</option>
                 <option value="General Inquiry">General Inquiry</option>
                 <option value="Artwork">Artwork</option>
                 <option value="Product Inquiry">Product Inquiry</option>
@@ -983,9 +986,16 @@ const EnquiryManagement = () => {
                     </td>
 
                     <td>
-                      <span className="EnquiryManagement-category">
-                        {item.category}
-                      </span>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                        {item.enquiryType && (
+                          <span style={{ fontSize: "11px", fontWeight: 700, color: "#7c3213", textTransform: "uppercase" }}>
+                            {item.enquiryType}
+                          </span>
+                        )}
+                        <span className="EnquiryManagement-category">
+                          {item.category}
+                        </span>
+                      </div>
                     </td>
 
                     <td>
@@ -1150,6 +1160,13 @@ const EnquiryManagement = () => {
                 <span>Phone Number</span>
                 <strong>{selectedEnquiry.phone}</strong>
               </div>
+
+              {selectedEnquiry.enquiryType && (
+                <div>
+                  <span>Applicant / Role Type</span>
+                  <strong style={{ color: "#7c3213" }}>{selectedEnquiry.enquiryType}</strong>
+                </div>
+              )}
 
               <div>
                 <span>Category</span>

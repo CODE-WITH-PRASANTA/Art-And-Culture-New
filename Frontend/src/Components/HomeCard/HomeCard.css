@@ -1,5 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 /* ==========================================
    HomeCard Section Container
@@ -17,7 +16,7 @@
   justify-content: center;
   box-sizing: border-box;
 
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-family-primary);
   color: #333333;
 }
 
@@ -58,7 +57,7 @@
 ========================================== */
 
 .HomeCard-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(2.4rem, 4.5vw, 3.8rem);
   font-weight: 400;
   color: #222222;
@@ -74,7 +73,7 @@
 }
 
 .HomeCard-description {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-family-primary);
   font-style: italic;
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   line-height: 1.65;

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { formatImageUrl, COUPONS_API_URL } from "../config/api";
+import { formatImageUrl, COUPONS_API_URL, SHIPPING_API_URL } from "../config/api";
 import { useAuth } from "./AuthContext";
 
 const getUserCartKey = (user) => {
@@ -7,6 +7,31 @@ const getUserCartKey = (user) => {
     return `art_culture_cart_${user.email.toLowerCase().trim()}`;
   }
   return "art_culture_cart_guest";
+};
+
+export const getBulkDiscountPercent = (bulkDiscounts, quantity) => {
+  if (!Array.isArray(bulkDiscounts) || bulkDiscounts.length === 0) return 0;
+  const qty = Number(quantity) || 1;
+  const match = bulkDiscounts.find(
+    (t) =>
+      qty >= Number(t.minQty) &&
+      (t.maxQty === null || t.maxQty === undefined || t.maxQty === "" || qty <= Number(t.maxQty))
+  );
+  return match ? Number(match.discountPercent) || 0 : 0;
+};
+
+const applyBulkPricing = (item, nextQty) => {
+  const unitPrice = Number(item.unitPrice !== undefined ? item.unitPrice : item.price) || 0;
+  const bulkPct = getBulkDiscountPercent(item.bulkDiscounts, nextQty);
+  const effectivePrice =
+    bulkPct > 0 ? Math.round(unitPrice * (1 - bulkPct / 100)) : unitPrice;
+  return {
+    ...item,
+    quantity: nextQty,
+    unitPrice,
+    bulkDiscountPercent: bulkPct,
+    price: effectivePrice,
+  };
 };
 
 const CartContext = createContext(null);
@@ -31,6 +56,23 @@ export const CartProvider = ({ children }) => {
       return [];
     }
   });
+
+  const [shippingConfig, setShippingConfig] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetch(SHIPPING_API_URL)
+      .then((r) => r.json())
+      .then((json) => {
+        if (isMounted && json.success && json.data) {
+          setShippingConfig(json.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const [appliedCoupon, setAppliedCoupon] = useState(() => {
     try {
@@ -152,10 +194,20 @@ export const CartProvider = ({ children }) => {
   }, [storageKey]);
 
   const normalizeItem = (item, quantity = 1) => {
-    const itemId = String(item.id || item._id || "");
+    const rawId = String(item.id || item._id || "");
+    const baseArtId = String(item.artId || (rawId.includes("__") ? rawId.split("__")[0] : rawId));
+    const sizeLabel = String(item.sizeLabel || item.selectedSize || "").trim();
+    const itemId = sizeLabel && !rawId.includes("__") ? `${baseArtId}__${sizeLabel}` : rawId;
     const title = item.title || item.name || "Untitled Artwork";
     const artist = item.artist || item.artistName || "Art & Culture Collection";
-    const price = Number(item.price) || 0;
+    const unitPrice = Number(item.unitPrice !== undefined ? item.unitPrice : item.price) || 0;
+    const bulkDiscounts = Array.isArray(item.bulkDiscounts) ? item.bulkDiscounts : [];
+    const qty = Math.max(1, Number(quantity) || 1);
+    const bulkDiscountPercent = getBulkDiscountPercent(bulkDiscounts, qty);
+    const price =
+      bulkDiscountPercent > 0
+        ? Math.round(unitPrice * (1 - bulkDiscountPercent / 100))
+        : unitPrice;
 
     let image = item.image;
     if (!image && Array.isArray(item.photos) && item.photos.length > 0) {
@@ -185,14 +237,19 @@ export const CartProvider = ({ children }) => {
 
     return {
       id: itemId,
-      _id: item._id || itemId,
-      name: title,
+      _id: item._id || baseArtId,
+      artId: baseArtId,
+      sizeLabel,
+      name: sizeLabel ? `${title} (${sizeLabel})` : title,
       title,
       artist,
+      unitPrice,
       price,
-      originalPrice: Number(item.originalPrice || price) || price,
+      bulkDiscounts,
+      bulkDiscountPercent,
+      originalPrice: Number(item.originalPrice || unitPrice) || unitPrice,
       image,
-      quantity: Math.max(1, Number(quantity) || 1),
+      quantity: qty,
       selected: item.selected !== undefined ? Boolean(item.selected) : true,
       inStock,
       tags,
@@ -233,9 +290,16 @@ export const CartProvider = ({ children }) => {
       if (existingIndex > -1) {
         const updated = [...prev];
         const existing = updated[existingIndex];
+        const mergedQty = existing.quantity + normalized.quantity;
         updated[existingIndex] = {
-          ...existing,
-          quantity: existing.quantity + normalized.quantity,
+          ...applyBulkPricing(
+            {
+              ...existing,
+              bulkDiscounts: normalized.bulkDiscounts.length ? normalized.bulkDiscounts : existing.bulkDiscounts,
+              unitPrice: normalized.unitPrice || existing.unitPrice || existing.price,
+            },
+            mergedQty
+          ),
           selected: true,
         };
         return updated;
@@ -265,7 +329,7 @@ export const CartProvider = ({ children }) => {
     setCart((prev) =>
       prev.map((item) =>
         String(item.id) === strId || (item._id && String(item._id) === strId)
-          ? { ...item, quantity: qty }
+          ? applyBulkPricing(item, qty)
           : item
       )
     );
@@ -279,7 +343,7 @@ export const CartProvider = ({ children }) => {
       prev.map((item) => {
         if (String(item.id) === strId || (item._id && String(item._id) === strId)) {
           const nextQty = Math.max(1, item.quantity + delta);
-          return { ...item, quantity: nextQty };
+          return applyBulkPricing(item, nextQty);
         }
         return item;
       })
@@ -350,10 +414,51 @@ export const CartProvider = ({ children }) => {
     }
   }
 
-  // Free shipping and inclusive tax policy
-  const shipping = 0;
+  // Dynamic shipping calculation from Admin ShippingConfig
+  const netSubtotal = Math.max(0, subtotal - discount);
+  let shipping = 0;
+  let shippingLabel = "Free Shipping";
+
+  if (netSubtotal > 0 && shippingConfig && shippingConfig.isActive !== false) {
+    if (
+      shippingConfig.freeShippingAbove !== null &&
+      shippingConfig.freeShippingAbove !== undefined &&
+      netSubtotal >= Number(shippingConfig.freeShippingAbove)
+    ) {
+      shipping = 0;
+      shippingLabel = "Free Shipping";
+    } else if (
+      shippingConfig.enableTieredShipping &&
+      Array.isArray(shippingConfig.tiers) &&
+      shippingConfig.tiers.length > 0
+    ) {
+      const matched = shippingConfig.tiers.find((t) => {
+        const min = Number(t.minAmount) || 0;
+        const max =
+          t.maxAmount !== null && t.maxAmount !== undefined
+            ? Number(t.maxAmount)
+            : Infinity;
+        return netSubtotal >= min && netSubtotal <= max;
+      });
+      if (matched) {
+        shipping = Number(matched.charge) || 0;
+        shippingLabel =
+          matched.label ||
+          (matched.maxAmount !== null && matched.maxAmount !== undefined
+            ? `₹${matched.minAmount}–₹${matched.maxAmount} Slab`
+            : `₹${matched.minAmount}+ Slab`);
+      } else {
+        shipping = Number(shippingConfig.defaultShippingCharge) || 0;
+        shippingLabel = shipping === 0 ? "Free Shipping" : "Standard Shipping";
+      }
+    } else {
+      shipping = Number(shippingConfig.defaultShippingCharge) || 0;
+      shippingLabel = shipping === 0 ? "Free Shipping" : "Standard Shipping";
+    }
+  }
+
   const tax = 0;
-  const total = Math.max(0, subtotal - discount + shipping + tax);
+  const total = Math.max(0, netSubtotal + shipping + tax);
 
   const applyCoupon = async (codeToApply, currentSubtotal = subtotal) => {
     const code = (codeToApply || "").trim().toUpperCase();
@@ -401,6 +506,8 @@ export const CartProvider = ({ children }) => {
         applyCoupon,
         removeCoupon,
         shipping,
+        shippingLabel,
+        shippingConfig,
         tax,
         total,
         isInCart,

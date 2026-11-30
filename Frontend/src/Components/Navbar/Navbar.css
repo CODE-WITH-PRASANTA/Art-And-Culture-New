@@ -20,7 +20,7 @@
   background: var(--navbar-background);
   border-bottom: 1px solid var(--navbar-border);
 
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-family-primary);
   box-sizing: border-box;
 
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -47,6 +47,7 @@
 ===================================================== */
 
 .Navbar-container {
+  position: relative;
   width: 100%;
   max-width: 1440px;
   min-height: 92px;
@@ -774,6 +775,7 @@
     top: 100%;
     left: 0;
     right: 0;
+    z-index: 1001;
 
     display: none;
     width: 100%;

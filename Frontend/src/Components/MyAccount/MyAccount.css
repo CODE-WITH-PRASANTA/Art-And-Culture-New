@@ -3,7 +3,6 @@
    Split-panel premium authentication
 ========================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap");
 
 .MyAccount {
   --MA-brown: #7a4a1d;
@@ -24,7 +23,7 @@
   overflow-x: hidden;
   box-sizing: border-box;
   color: var(--MA-text);
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-family-primary);
   background: var(--MA-cream);
 }
 
@@ -257,7 +256,7 @@
 }
 
 .MyAccount .MyAccount-brand-text strong {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 21px;
   font-weight: 700;
   line-height: 1.15;
@@ -295,7 +294,7 @@
 
 .MyAccount .MyAccount-aside-content h2 {
   margin: 16px 0 10px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 38px;
   font-weight: 700;
   line-height: 1.12;
@@ -563,7 +562,7 @@
   display: inline-block;
   margin: 0 0 12px;
   padding-bottom: 12px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 36px;
   font-weight: 700;
   line-height: 1.15;
@@ -1033,7 +1032,7 @@
   position: relative;
   margin: 0 0 16px;
   padding-bottom: 12px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 32px;
   font-weight: 700;
   line-height: 1.15;
@@ -1615,7 +1614,7 @@
 }
 
 .MyAccount-avatar-upload-info h4 {
-  font-family: var(--MA-font-display, Georgia, serif);
+  font-family: var(--font-family-primary);
   font-size: 16.5px;
   font-weight: 700;
   color: #2e261e;
@@ -1711,7 +1710,7 @@
   font-weight: 700;
   color: #2e261e;
   margin: 0;
-  font-family: var(--MA-font-display, Georgia, serif);
+  font-family: var(--font-family-primary);
   word-break: break-word;
   line-height: 1.25;
 }
@@ -1898,7 +1897,7 @@
   font-weight: 700;
   color: #2e261e;
   margin: 0 0 6px;
-  font-family: var(--MA-font-display, Georgia, serif);
+  font-family: var(--font-family-primary);
 }
 
 .MyAccount-profile-details p {

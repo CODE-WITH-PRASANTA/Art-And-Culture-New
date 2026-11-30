@@ -21,7 +21,7 @@
   padding: 30px;
   color: var(--EnquiryManagement-text);
   background: var(--EnquiryManagement-background);
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", Arial;
   box-sizing: border-box;
 }
 

@@ -155,6 +155,7 @@ const CartMain = () => {
     applyCoupon,
     removeCoupon,
     shipping,
+    shippingLabel,
     tax,
     total,
     removeFromCart,
@@ -804,8 +805,12 @@ const CartMain = () => {
                 </div>
               )}
               <div className="CartMain-summaryRow">
-                <span>Shipping</span>
-                <span className="CartMain-freeTag">FREE</span>
+                <span>Shipping {shipping > 0 && shippingLabel ? `(${shippingLabel})` : ""}</span>
+                {shipping > 0 ? (
+                  <span>{formatINR(shipping)}</span>
+                ) : (
+                  <span className="CartMain-freeTag">FREE</span>
+                )}
               </div>
               <div className="CartMain-summaryRow">
                 <span>Estimated Tax</span>
@@ -815,7 +820,11 @@ const CartMain = () => {
 
             <div className="CartMain-freeShippingPromo">
               <CartMainIcon name="truck" size={17} />
-              <span>Free Express Shipping &amp; All Taxes Included</span>
+              <span>
+                {shipping > 0
+                  ? `Shipping: ${formatINR(shipping)} (${shippingLabel || "Standard"}) • All Taxes Included`
+                  : "Free Express Shipping & All Taxes Included"}
+              </span>
             </div>
 
             <div className="CartMain-summaryTotal">
@@ -1270,8 +1279,12 @@ const CartMain = () => {
                       </div>
                     )}
                     <div className="CartMain-breakdownRow">
-                      <span>Shipping</span>
-                      <span className="CartMain-freeTag">Free Express Delivery</span>
+                      <span>Shipping {shipping > 0 && shippingLabel ? `(${shippingLabel})` : ""}</span>
+                      {shipping > 0 ? (
+                        <strong>{formatINR(shipping)}</strong>
+                      ) : (
+                        <span className="CartMain-freeTag">Free Express Delivery</span>
+                      )}
                     </div>
                     <div className="CartMain-breakdownRow">
                       <span>Tax (GST)</span>

@@ -710,7 +710,7 @@ const ArtManage = ({
                 <div className="ArtManage-card__body">
                   <div className="ArtManage-card__meta-badges">
                     <span className="ArtManage-card__category">
-                      {art.category}
+                      {art.category}{art.subCategory ? ` · ${art.subCategory}` : ""}
                     </span>
                   </div>
 
@@ -887,7 +887,7 @@ const ArtManage = ({
 
                     <td>
                       <span className="ArtManage-table__category">
-                        {art.category}
+                        {art.category}{art.subCategory ? ` · ${art.subCategory}` : ""}
                       </span>
                     </td>
 
@@ -1074,7 +1074,7 @@ const ArtManage = ({
                     {selectedArt.artNo}
                   </span>
                   <span className="ArtManage-preview__category-pill">
-                    {selectedArt.category}
+                    {selectedArt.category}{selectedArt.subCategory ? ` · ${selectedArt.subCategory}` : ""}
                   </span>
                 </div>
 
@@ -1152,6 +1152,12 @@ const ArtManage = ({
                   <span>Category</span>
                   <strong>{selectedArt.category}</strong>
                 </div>
+                {selectedArt.subCategory && (
+                  <div className="ArtManage-preview__field">
+                    <span>Subcategory</span>
+                    <strong>{selectedArt.subCategory}</strong>
+                  </div>
+                )}
 
                 <div className="ArtManage-preview__field">
                   <span>Price</span>

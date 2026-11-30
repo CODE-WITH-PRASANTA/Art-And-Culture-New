@@ -23,17 +23,23 @@ import {
 
 import "./ArtPosting.css";
 
-import { API_BASE_URL, ARTS_API_URL, CATEGORIES_API_URL } from "../../config/api";
+import { API_BASE_URL, ARTS_API_URL, CATEGORIES_API_URL, SUBCATEGORIES_API_URL } from "../../config/api";
 
 const emptyForm = {
   artNo: "",
   title: "",
   description: "",
   category: "",
+  subCategory: "",
   artistName: "",
   price: "",
   discount: "0",
   stockQuantity: "",
+  hasMultipleSizes: false,
+  sizeVariants: [
+    { sizeLabel: "", price: "", discount: "0", stockQuantity: "1", sku: "" },
+  ],
+  bulkDiscounts: [],
   tags: [],
   tagsInput: "",
   artistAbout: "",
@@ -131,6 +137,42 @@ const ArtPosting = () => {
 
   const [categories, setCategories] = useState([]);
   const [loadingCategories, setLoadingCategories] = useState(true);
+  const [subcategories, setSubcategories] = useState([]);
+  const [loadingSubcategories, setLoadingSubcategories] = useState(true);
+
+  // Fetch live subcategories from database
+  const fetchSubcategories = async () => {
+    try {
+      setLoadingSubcategories(true);
+      const res = await fetch(SUBCATEGORIES_API_URL);
+      const json = await res.json();
+      if (json.success && Array.isArray(json.data)) {
+        setSubcategories(json.data);
+      } else {
+        setSubcategories([]);
+      }
+    } catch (err) {
+      console.error("Failed to load subcategories in ArtPosting:", err);
+    } finally {
+      setLoadingSubcategories(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSubcategories();
+  }, []);
+
+  const availableSubcategories = useMemo(() => {
+    if (!form.category) return [];
+    return subcategories.filter((sub) => {
+      const parentName = sub.categoryName || (sub.category && sub.category.name);
+      return (
+        parentName &&
+        parentName.trim().toLowerCase() === form.category.trim().toLowerCase() &&
+        sub.status !== "Inactive"
+      );
+    });
+  }, [subcategories, form.category]);
 
   // Fetch live arts from database
   const fetchArts = async () => {
@@ -223,6 +265,59 @@ const ArtPosting = () => {
     setForm((prev) => ({
       ...prev,
       [field]: value,
+    }));
+  };
+
+  const addSizeVariant = () => {
+    setForm((prev) => ({
+      ...prev,
+      sizeVariants: [
+        ...(prev.sizeVariants || []),
+        { sizeLabel: "", price: "", discount: "0", stockQuantity: "1", sku: "" },
+      ],
+    }));
+  };
+
+  const updateSizeVariant = (index, key, value) => {
+    setForm((prev) => {
+      const updated = [...(prev.sizeVariants || [])];
+      updated[index] = { ...updated[index], [key]: value };
+      return { ...prev, sizeVariants: updated };
+    });
+  };
+
+  const removeSizeVariant = (index) => {
+    setForm((prev) => {
+      const updated = (prev.sizeVariants || []).filter((_, i) => i !== index);
+      return {
+        ...prev,
+        sizeVariants: updated.length > 0 ? updated : [{ sizeLabel: "", price: "", discount: "0", stockQuantity: "1", sku: "" }],
+      };
+    });
+  };
+
+  const addBulkTier = () => {
+    setForm((prev) => ({
+      ...prev,
+      bulkDiscounts: [
+        ...(prev.bulkDiscounts || []),
+        { minQty: "", maxQty: "", discountPercent: "" },
+      ],
+    }));
+  };
+
+  const updateBulkTier = (index, key, value) => {
+    setForm((prev) => {
+      const updated = [...(prev.bulkDiscounts || [])];
+      updated[index] = { ...updated[index], [key]: value };
+      return { ...prev, bulkDiscounts: updated };
+    });
+  };
+
+  const removeBulkTier = (index) => {
+    setForm((prev) => ({
+      ...prev,
+      bulkDiscounts: (prev.bulkDiscounts || []).filter((_, i) => i !== index),
     }));
   };
 
@@ -405,18 +500,76 @@ const ArtPosting = () => {
     if (photoPreviews.length === 0) {
       return "Please upload at least one artwork photo.";
     }
-    if (form.price === "" || Number(form.price) <= 0) {
-      return "Please enter a price greater than zero.";
+    if (form.hasMultipleSizes) {
+      if (!Array.isArray(form.sizeVariants) || form.sizeVariants.length === 0) {
+        return "Please add at least one size variant.";
+      }
+      const seenSizes = new Set();
+      for (let i = 0; i < form.sizeVariants.length; i++) {
+        const v = form.sizeVariants[i];
+        const label = String(v.sizeLabel || "").trim();
+        if (!label) return `Please enter a size label for variant #${i + 1}.`;
+        if (seenSizes.has(label.toLowerCase())) {
+          return `Duplicate size "${label}" is not allowed.`;
+        }
+        seenSizes.add(label.toLowerCase());
+        if (v.price === "" || Number(v.price) <= 0) {
+          return `Please enter a price > 0 for size "${label}".`;
+        }
+        if (Number(v.discount || 0) < 0 || Number(v.discount || 0) > 100) {
+          return `Discount must be between 0 and 100 for size "${label}".`;
+        }
+        if (
+          v.stockQuantity === "" ||
+          !Number.isInteger(Number(v.stockQuantity)) ||
+          Number(v.stockQuantity) < 0
+        ) {
+          return `Please enter a valid stock quantity for size "${label}".`;
+        }
+      }
+    } else {
+      if (form.price === "" || Number(form.price) <= 0) {
+        return "Please enter a price greater than zero.";
+      }
+      if (Number(form.discount) < 0 || Number(form.discount) > 100) {
+        return "Discount must be between 0 and 100.";
+      }
+      if (
+        form.stockQuantity === "" ||
+        !Number.isInteger(Number(form.stockQuantity)) ||
+        Number(form.stockQuantity) < 0
+      ) {
+        return "Please enter a valid, non-negative stock quantity.";
+      }
     }
-    if (Number(form.discount) < 0 || Number(form.discount) > 100) {
-      return "Discount must be between 0 and 100.";
-    }
-    if (
-      form.stockQuantity === "" ||
-      !Number.isInteger(Number(form.stockQuantity)) ||
-      Number(form.stockQuantity) < 0
-    ) {
-      return "Please enter a valid, non-negative stock quantity.";
+
+    if (Array.isArray(form.bulkDiscounts) && form.bulkDiscounts.length > 0) {
+      const sortedTiers = [];
+      for (let i = 0; i < form.bulkDiscounts.length; i++) {
+        const t = form.bulkDiscounts[i];
+        const minQ = Number(t.minQty);
+        const hasMax = t.maxQty !== "" && t.maxQty !== null && t.maxQty !== undefined;
+        const maxQ = hasMax ? Number(t.maxQty) : null;
+        const pct = Number(t.discountPercent);
+        if (!Number.isInteger(minQ) || minQ < 2) {
+          return `Bulk Discount Tier #${i + 1}: Min quantity must be at least 2.`;
+        }
+        if (maxQ !== null && (!Number.isInteger(maxQ) || maxQ < minQ)) {
+          return `Bulk Discount Tier #${i + 1}: Max quantity must be >= Min quantity.`;
+        }
+        if (isNaN(pct) || pct <= 0 || pct > 95) {
+          return `Bulk Discount Tier #${i + 1}: Discount % must be between 1 and 95.`;
+        }
+        sortedTiers.push({ minQ, maxQ });
+      }
+      sortedTiers.sort((a, b) => a.minQ - b.minQ);
+      for (let i = 1; i < sortedTiers.length; i++) {
+        const prev = sortedTiers[i - 1];
+        const curr = sortedTiers[i];
+        if (prev.maxQ === null || prev.maxQ >= curr.minQ) {
+          return `Bulk Discount ranges (${prev.minQ}-${prev.maxQ ?? "+"}) and (${curr.minQ}-${curr.maxQ ?? "+"}) cannot overlap.`;
+        }
+      }
     }
     if (!form.sizeOverview.trim()) return "Please enter the size overview.";
     if (form.tags.length === 0 && !form.tagsInput.trim()) {
@@ -455,9 +608,33 @@ const ArtPosting = () => {
       tags: finalTags,
       tagsInput: "",
       artNo: editingId ? form.artNo : nextArtNo,
-      price: Number(form.price),
-      discount: Number(form.discount || 0),
-      stockQuantity: Number(form.stockQuantity),
+      hasMultipleSizes: Boolean(form.hasMultipleSizes),
+      sizeVariants: form.hasMultipleSizes
+        ? form.sizeVariants.map((v) => ({
+            sizeLabel: String(v.sizeLabel).trim(),
+            price: Number(v.price),
+            discount: Number(v.discount || 0),
+            stockQuantity: Number(v.stockQuantity),
+            sku: String(v.sku || "").trim(),
+          }))
+        : [],
+      bulkDiscounts: (form.bulkDiscounts || []).map((t) => ({
+        minQty: Number(t.minQty),
+        maxQty:
+          t.maxQty !== "" && t.maxQty !== null && t.maxQty !== undefined
+            ? Number(t.maxQty)
+            : null,
+        discountPercent: Number(t.discountPercent),
+      })),
+      price: form.hasMultipleSizes
+        ? Math.min(...form.sizeVariants.map((v) => Number(v.price)))
+        : Number(form.price),
+      discount: form.hasMultipleSizes
+        ? Number(form.sizeVariants[0]?.discount || 0)
+        : Number(form.discount || 0),
+      stockQuantity: form.hasMultipleSizes
+        ? form.sizeVariants.reduce((sum, v) => sum + Number(v.stockQuantity || 0), 0)
+        : Number(form.stockQuantity),
       isPublished: Boolean(form.isPublished),
       isGeneralArtwork: Boolean(form.isGeneralArtwork),
       isStreamingCollection: Boolean(form.isStreamingCollection),
@@ -528,11 +705,30 @@ const ArtPosting = () => {
       title: art.title,
       description: art.description || "",
       category: art.category,
+      subCategory: art.subCategory || "",
       artistName: art.artistName,
       price: art.price,
       discount: art.discount !== undefined ? String(art.discount) : "0",
       stockQuantity:
         art.stockQuantity !== undefined ? String(art.stockQuantity) : "",
+      hasMultipleSizes: Boolean(art.hasMultipleSizes && Array.isArray(art.sizeVariants) && art.sizeVariants.length > 0),
+      sizeVariants:
+        Array.isArray(art.sizeVariants) && art.sizeVariants.length > 0
+          ? art.sizeVariants.map((v) => ({
+              sizeLabel: v.sizeLabel || "",
+              price: String(v.price ?? ""),
+              discount: String(v.discount ?? "0"),
+              stockQuantity: String(v.stockQuantity ?? "0"),
+              sku: v.sku || "",
+            }))
+          : [{ sizeLabel: "", price: "", discount: "0", stockQuantity: "1", sku: "" }],
+      bulkDiscounts: Array.isArray(art.bulkDiscounts)
+        ? art.bulkDiscounts.map((t) => ({
+            minQty: String(t.minQty ?? ""),
+            maxQty: t.maxQty !== null && t.maxQty !== undefined ? String(t.maxQty) : "",
+            discountPercent: String(t.discountPercent ?? ""),
+          }))
+        : [],
       artistAbout: art.artistAbout || "",
       sizeOverview: art.sizeOverview || "",
       framing: art.framing || "No",
@@ -688,7 +884,7 @@ const ArtPosting = () => {
       "forecolor backcolor | alignleft aligncenter alignright | " +
       "bullist numlist | link table | removeformat | code",
     content_style:
-      "body { font-family: Arial, sans-serif; font-size: 14px; color: #40372e; line-height: 1.7; }",
+      "body { font-family: Arial; font-size: 14px; color: #40372e; line-height: 1.7; }",
     branding: false,
     promotion: false,
     resize: true,
@@ -959,9 +1155,14 @@ const ArtPosting = () => {
                     <select
                       id="ArtPosting-category"
                       value={form.category}
-                      onChange={(e) =>
-                        updateField("category", e.target.value)
-                      }
+                      onChange={(e) => {
+                        const newCat = e.target.value;
+                        setForm((prev) => ({
+                          ...prev,
+                          category: newCat,
+                          subCategory: "",
+                        }));
+                      }}
                       required
                     >
                       <option value="">
@@ -974,6 +1175,35 @@ const ArtPosting = () => {
                       {categories.map((category) => (
                         <option key={category} value={category}>
                           {category}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="ArtPosting-field">
+                    <label htmlFor="ArtPosting-subcategory">
+                      Subcategory <span style={{ fontWeight: "normal", color: "#6b7280" }}>(Optional)</span>
+                    </label>
+                    <select
+                      id="ArtPosting-subcategory"
+                      value={form.subCategory || ""}
+                      onChange={(e) =>
+                        updateField("subCategory", e.target.value)
+                      }
+                      disabled={!form.category || availableSubcategories.length === 0}
+                    >
+                      <option value="">
+                        {!form.category
+                          ? "-- Select a category first --"
+                          : loadingSubcategories
+                          ? "Loading subcategories..."
+                          : availableSubcategories.length === 0
+                          ? "-- No subcategories under this category --"
+                          : "-- Select Subcategory --"}
+                      </option>
+                      {availableSubcategories.map((sub) => (
+                        <option key={sub._id || sub.name} value={sub.name}>
+                          {sub.name}
                         </option>
                       ))}
                     </select>
@@ -1030,90 +1260,252 @@ const ArtPosting = () => {
                 <div className="ArtPosting-section__heading">
                   <div className="ArtPosting-section__number">03</div>
                   <div>
-                    <h3>Pricing & Inventory</h3>
-                    <p>Set the selling price and stock availability.</p>
+                    <h3>Pricing, Size Variants &amp; Bulk Discounts</h3>
+                    <p>Configure single or multi-size pricing (6 inch, 8 inch, 10 inch) and quantity-based bulk discounts.</p>
                   </div>
                 </div>
 
-                <div className="ArtPosting-grid ArtPosting-grid--four">
-                  <div className="ArtPosting-field">
-                    <label htmlFor="ArtPosting-price">
-                      Price (₹) <span>*</span>
-                    </label>
-                    <div className="ArtPosting-input-prefix">
-                      <span>₹</span>
+                {/* Multi-size Toggle */}
+                <div className="ArtPosting-variant-toggle">
+                  <label className="ArtPosting-checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(form.hasMultipleSizes)}
+                      onChange={(e) => updateField("hasMultipleSizes", e.target.checked)}
+                    />
+                    <span>This artwork has multiple size variants (e.g. 6 inch, 8 inch, 10 inch)</span>
+                  </label>
+                </div>
+
+                {!form.hasMultipleSizes ? (
+                  <div className="ArtPosting-grid ArtPosting-grid--four">
+                    <div className="ArtPosting-field">
+                      <label htmlFor="ArtPosting-price">
+                        Price (₹) <span>*</span>
+                      </label>
+                      <div className="ArtPosting-input-prefix">
+                        <span>₹</span>
+                        <input
+                          id="ArtPosting-price"
+                          type="number"
+                          min="0.01"
+                          step="0.01"
+                          placeholder="0.00"
+                          value={form.price}
+                          onChange={(e) =>
+                            updateField("price", e.target.value)
+                          }
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="ArtPosting-field">
+                      <label htmlFor="ArtPosting-discount">
+                        Discount (%)
+                      </label>
+                      <div className="ArtPosting-input-prefix">
+                        <input
+                          id="ArtPosting-discount"
+                          type="number"
+                          min="0"
+                          max="100"
+                          step="0.01"
+                          placeholder="0"
+                          value={form.discount}
+                          onChange={(e) =>
+                            updateField("discount", e.target.value)
+                          }
+                        />
+                        <span>%</span>
+                      </div>
+                    </div>
+
+                    <div className="ArtPosting-field">
+                      <label htmlFor="ArtPosting-stock">
+                        Stock Quantity <span>*</span>
+                      </label>
                       <input
-                        id="ArtPosting-price"
+                        id="ArtPosting-stock"
                         type="number"
-                        min="0.01"
-                        step="0.01"
-                        placeholder="0.00"
-                        value={form.price}
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                        value={form.stockQuantity}
                         onChange={(e) =>
-                          updateField("price", e.target.value)
+                          updateField("stockQuantity", e.target.value)
                         }
                         required
                       />
                     </div>
-                  </div>
 
-                  <div className="ArtPosting-field">
-                    <label htmlFor="ArtPosting-discount">
-                      Discount (%)
-                    </label>
-                    <div className="ArtPosting-input-prefix">
-                      <input
-                        id="ArtPosting-discount"
-                        type="number"
-                        min="0"
-                        max="100"
-                        step="0.01"
-                        placeholder="0"
-                        value={form.discount}
-                        onChange={(e) =>
-                          updateField("discount", e.target.value)
-                        }
-                      />
-                      <span>%</span>
-                    </div>
-                  </div>
-
-                  <div className="ArtPosting-field">
-                    <label htmlFor="ArtPosting-stock">
-                      Stock Quantity <span>*</span>
-                    </label>
-                    <input
-                      id="ArtPosting-stock"
-                      type="number"
-                      min="0"
-                      step="1"
-                      placeholder="0"
-                      value={form.stockQuantity}
-                      onChange={(e) =>
-                        updateField("stockQuantity", e.target.value)
-                      }
-                      required
-                    />
-                  </div>
-
-                  <div className="ArtPosting-field">
-                    <label>Final Price</label>
-                    <div className="ArtPosting-price-preview">
-                      <strong>
-                        {formatCurrency(
-                          getDiscountedPrice(
-                            form.price,
-                            form.discount
-                          )
+                    <div className="ArtPosting-field">
+                      <label>Final Price</label>
+                      <div className="ArtPosting-price-preview">
+                        <strong>
+                          {formatCurrency(
+                            getDiscountedPrice(
+                              form.price,
+                              form.discount
+                            )
+                          )}
+                        </strong>
+                        {Number(form.discount) > 0 && (
+                          <small>
+                            {form.discount}% discount applied
+                          </small>
                         )}
-                      </strong>
-                      {Number(form.discount) > 0 && (
-                        <small>
-                          {form.discount}% discount applied
-                        </small>
-                      )}
+                      </div>
                     </div>
                   </div>
+                ) : (
+                  <div className="ArtPosting-variants-box">
+                    <div className="ArtPosting-variants-header">
+                      <span>Size Variants (each size has its own price &amp; stock)</span>
+                      <button
+                        type="button"
+                        className="ArtPosting-add-row-btn"
+                        onClick={addSizeVariant}
+                      >
+                        <FiPlus size={15} /> Add Size Variant
+                      </button>
+                    </div>
+
+                    <div className="ArtPosting-variants-list">
+                      {(form.sizeVariants || []).map((variant, idx) => (
+                        <div className="ArtPosting-variant-row" key={idx}>
+                          <div className="ArtPosting-field">
+                            <label>Size Label *</label>
+                            <input
+                              type="text"
+                              placeholder="e.g. 6 inch"
+                              value={variant.sizeLabel}
+                              onChange={(e) => updateSizeVariant(idx, "sizeLabel", e.target.value)}
+                            />
+                          </div>
+                          <div className="ArtPosting-field">
+                            <label>Price (₹) *</label>
+                            <input
+                              type="number"
+                              min="1"
+                              step="0.01"
+                              placeholder="0.00"
+                              value={variant.price}
+                              onChange={(e) => updateSizeVariant(idx, "price", e.target.value)}
+                            />
+                          </div>
+                          <div className="ArtPosting-field">
+                            <label>Discount (%)</label>
+                            <input
+                              type="number"
+                              min="0"
+                              max="100"
+                              step="0.01"
+                              placeholder="0"
+                              value={variant.discount}
+                              onChange={(e) => updateSizeVariant(idx, "discount", e.target.value)}
+                            />
+                          </div>
+                          <div className="ArtPosting-field">
+                            <label>Stock Qty *</label>
+                            <input
+                              type="number"
+                              min="0"
+                              step="1"
+                              placeholder="1"
+                              value={variant.stockQuantity}
+                              onChange={(e) => updateSizeVariant(idx, "stockQuantity", e.target.value)}
+                            />
+                          </div>
+                          <div className="ArtPosting-field">
+                            <label>Final</label>
+                            <div className="ArtPosting-variant-final">
+                              {formatCurrency(getDiscountedPrice(variant.price, variant.discount))}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            className="ArtPosting-remove-row-btn"
+                            onClick={() => removeSizeVariant(idx)}
+                            title="Remove size variant"
+                            disabled={form.sizeVariants.length <= 1}
+                          >
+                            <FiTrash2 size={15} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Bulk / Quantity Tiered Discounts */}
+                <div className="ArtPosting-bulk-box">
+                  <div className="ArtPosting-variants-header">
+                    <div>
+                      <strong>Quantity / Bulk Discount Tiers (Optional)</strong>
+                      <p className="ArtPosting-bulk-hint">
+                        e.g. Buy 5–9 pcs → 5% extra OFF, Buy 10–50 pcs → 10% extra OFF
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      className="ArtPosting-add-row-btn"
+                      onClick={addBulkTier}
+                    >
+                      <FiPlus size={15} /> Add Discount Tier
+                    </button>
+                  </div>
+
+                  {Array.isArray(form.bulkDiscounts) && form.bulkDiscounts.length > 0 && (
+                    <div className="ArtPosting-variants-list">
+                      {form.bulkDiscounts.map((tier, idx) => (
+                        <div className="ArtPosting-bulk-row" key={idx}>
+                          <div className="ArtPosting-field">
+                            <label>Min Qty *</label>
+                            <input
+                              type="number"
+                              min="2"
+                              step="1"
+                              placeholder="e.g. 5"
+                              value={tier.minQty}
+                              onChange={(e) => updateBulkTier(idx, "minQty", e.target.value)}
+                            />
+                          </div>
+                          <div className="ArtPosting-field">
+                            <label>Max Qty (blank = +)</label>
+                            <input
+                              type="number"
+                              min="2"
+                              step="1"
+                              placeholder="e.g. 9 or blank"
+                              value={tier.maxQty}
+                              onChange={(e) => updateBulkTier(idx, "maxQty", e.target.value)}
+                            />
+                          </div>
+                          <div className="ArtPosting-field">
+                            <label>Extra Discount (%) *</label>
+                            <input
+                              type="number"
+                              min="1"
+                              max="95"
+                              step="0.5"
+                              placeholder="e.g. 5"
+                              value={tier.discountPercent}
+                              onChange={(e) => updateBulkTier(idx, "discountPercent", e.target.value)}
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            className="ArtPosting-remove-row-btn"
+                            onClick={() => removeBulkTier(idx)}
+                            title="Remove bulk tier"
+                          >
+                            <FiTrash2 size={15} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </section>
 
@@ -1787,7 +2179,7 @@ const ArtPosting = () => {
                   <strong>Artist:</strong> {previewArt.artistName}
                 </p>
                 <p>
-                  <strong>Category:</strong> {previewArt.category}
+                  <strong>Category:</strong> {previewArt.category}{previewArt.subCategory ? ` · Subcategory: ${previewArt.subCategory}` : ""}{previewArt.subCategory ? ` · Subcategory: ${previewArt.subCategory}` : ""}
                 </p>
                 <p>
                   <strong>Collections:</strong>{" "}

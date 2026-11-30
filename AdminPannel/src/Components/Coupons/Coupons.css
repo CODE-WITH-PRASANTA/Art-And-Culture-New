@@ -21,7 +21,7 @@
   padding: 30px;
   color: var(--Coupons-text);
   background: var(--Coupons-background);
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", Arial;
   box-sizing: border-box;
 }
 

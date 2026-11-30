@@ -5,7 +5,6 @@ import "./Home.css";
 import HeroSection from "../../Components/HeroSection/HeroSection";
 import Collection from "../../Components/Collection/Collection";
 import Essence from "../../Components/Essence/Essence";
-import Artwork from "../../Components/Artwork/Artwork";
 import Endeavor from "../../Components/Endeavor/Endeavor";
 import ArtworkCategory from "../../Components/ArtworkCategory/ArtworkCategory";
 import SpecialUs from "../../Components/SpecialUs/SpecialUs";
@@ -21,7 +20,6 @@ const Home = () => {
       <Collection />
       <HomeCard/>
       <Essence />
-      <Artwork />
       <Endeavor />
       <ArtworkCategory />
       <SpecialUs />

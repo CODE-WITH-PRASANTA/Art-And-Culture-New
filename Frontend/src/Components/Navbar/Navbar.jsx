@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 
 import "./Navbar.css";
+import DiscountMarquee from "./DiscountMarquee";
 import logo from "../../assets/Art and Culture logo.webp";
 import { useWishlist } from "../../context/WishlistContext";
 import { useCart } from "../../context/CartContext";
@@ -365,6 +366,9 @@ const Navbar = () => {
           {menuOpen ? <FaTimes /> : <FaBars />}
         </button>
       </div>
+
+      {/* Discount Marquee Ticker directly below Navbar */}
+      <DiscountMarquee />
     </header>
   );
 };

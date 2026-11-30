@@ -19,7 +19,7 @@
   padding: 26px;
   color: var(--BlogManagement-text);
   background: var(--BlogManagement-cream);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, "Segoe UI", Arial;
   box-sizing: border-box;
 }
 
@@ -1608,6 +1608,87 @@
 
 .BlogManagement-listActions .BlogManagement-listDelete:hover {
   background: #fff0ef;
+}
+
+.BlogManagement-status--clickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.BlogManagement-status--clickable:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.95);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.BlogManagement-listStatusBtn {
+  min-width: 86px;
+  height: 30px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: all 0.2s ease !important;
+}
+
+.BlogManagement-listStatusBtn--publish {
+  background: #eff8ef !important;
+  border-color: #bbf0c1 !important;
+  color: #1b7a3e !important;
+}
+
+.BlogManagement-listStatusBtn--publish:hover {
+  background: #dcf5df !important;
+}
+
+.BlogManagement-listStatusBtn--unpublish {
+  background: #fdf2e9 !important;
+  border-color: #fad7b5 !important;
+  color: #b45309 !important;
+}
+
+.BlogManagement-listStatusBtn--unpublish:hover {
+  background: #fae4cf !important;
+}
+
+.BlogManagement-modalPublishBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.BlogManagement-modalPublishBtn--publish {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #166534;
+}
+
+.BlogManagement-modalPublishBtn--publish:hover {
+  background: #166534;
+}
+
+.BlogManagement-modalPublishBtn--unpublish {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.BlogManagement-modalPublishBtn--unpublish:hover {
+  background: #fde68a;
 }
 
 /* =====================================================

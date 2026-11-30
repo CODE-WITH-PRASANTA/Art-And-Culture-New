@@ -12,6 +12,8 @@ const orderItemSchema = new mongoose.Schema(
     artist: { type: String, default: "Art Collector Series" },
     price: { type: Number, required: true },
     quantity: { type: Number, default: 1, min: 1 },
+    sizeLabel: { type: String, default: "" },
+    bulkDiscountPercent: { type: Number, default: 0 },
     image: { type: String, default: "" },
     slug: { type: String, default: "" },
   },

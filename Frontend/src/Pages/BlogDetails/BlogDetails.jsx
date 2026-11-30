@@ -257,19 +257,26 @@ const BlogDetails = () => {
         .then((res) => res.json())
         .then((data) => {
           if (data.success && data.blog) {
-            setCurrentBlog(data.blog);
+            if (data.blog.status && data.blog.status !== "Published") {
+              setCurrentBlog(null);
+            } else {
+              setCurrentBlog(data.blog);
+            }
           } else {
             // Check in loaded allBlogs
             const match = allBlogs.find(
               (b) => b.slug === slug || b._id === slug
             );
-            if (match) {
+            if (match && match.status === "Published") {
               setCurrentBlog(match);
+            } else {
+              setCurrentBlog(null);
             }
           }
         })
         .catch((err) => {
           console.error("Error fetching blog details:", err);
+          setCurrentBlog(null);
         })
         .finally(() => setLoading(false));
     } else {
@@ -468,6 +475,33 @@ const BlogDetails = () => {
       setSubmittingComment(false);
     }
   };
+
+  if (!loading && slug && !currentBlog) {
+    return (
+      <div className="BlogDetails-page" style={{ padding: "80px 20px", textAlign: "center", minHeight: "60vh" }}>
+        <h2 style={{ fontSize: "28px", color: "#333", marginBottom: "12px" }}>Article Not Available</h2>
+        <p style={{ color: "#666", maxWidth: "480px", margin: "0 auto 24px" }}>
+          This article is currently not published or does not exist.
+        </p>
+        <Link
+          to="/blog"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            padding: "10px 20px",
+            background: "#8b5e3c",
+            color: "#fff",
+            textDecoration: "none",
+            borderRadius: "6px",
+            fontWeight: "bold",
+          }}
+        >
+          <ArrowLeft size={16} /> Back to All Published Articles
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="BlogDetails-page">

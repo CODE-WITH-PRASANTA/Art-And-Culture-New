@@ -349,7 +349,7 @@ const BlogManagement = () => {
   };
 
   const handleStatusChange = async (blog) => {
-    const blogId = blog._id || (blog._id || blog.id);
+    const blogId = blog._id || blog.id;
     const nextStatus =
       blog.status === "Published" ? "Draft" : "Published";
 
@@ -368,6 +368,12 @@ const BlogManagement = () => {
               : item
           )
         );
+        setSelectedBlog((prev) => {
+          if (prev && (prev._id || prev.id) === blogId) {
+            return { ...prev, status: nextStatus };
+          }
+          return prev;
+        });
         showNotice(`Blog status changed to ${nextStatus}.`);
       } else {
         showNotice(data.message || "Failed to update status.");
@@ -378,14 +384,34 @@ const BlogManagement = () => {
     }
   };
 
-  const renderStatus = (status) => (
-    <span
-      className={`BlogManagement-status BlogManagement-status--${status.toLowerCase()}`}
-    >
-      <span className="BlogManagement-statusDot" />
-      {status}
-    </span>
-  );
+  const renderStatus = (status, blog = null) => {
+    const statusClass = (status || "draft").toLowerCase();
+    if (!blog) {
+      return (
+        <span
+          className={`BlogManagement-status BlogManagement-status--${statusClass}`}
+        >
+          <span className="BlogManagement-statusDot" />
+          {status}
+        </span>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        className={`BlogManagement-status BlogManagement-status--${statusClass} BlogManagement-status--clickable`}
+        onClick={(e) => {
+          e.stopPropagation();
+          handleStatusChange(blog);
+        }}
+        title={`Status: ${status}. Click to ${status === "Published" ? "Unpublish (Move to Draft)" : "Publish Blog"}`}
+      >
+        <span className="BlogManagement-statusDot" />
+        {status}
+      </button>
+    );
+  };
 
   const renderActions = (blog) => (
     <div className="BlogManagement-cardMenu">
@@ -718,7 +744,7 @@ const BlogManagement = () => {
                   {renderActions(blog)}
 
                   <div className="BlogManagement-imageStatus">
-                    {renderStatus(blog.status)}
+                    {renderStatus(blog.status, blog)}
                   </div>
                 </div>
 
@@ -815,7 +841,7 @@ const BlogManagement = () => {
                       </span>
                     </td>
 
-                    <td>{renderStatus(blog.status)}</td>
+                    <td>{renderStatus(blog.status, blog)}</td>
 
                     <td>{blog.views.toLocaleString("en-IN")}</td>
 
@@ -825,8 +851,23 @@ const BlogManagement = () => {
                       <div className="BlogManagement-listActions">
                         <button
                           type="button"
+                          className={`BlogManagement-listStatusBtn ${
+                            blog.status === "Published"
+                              ? "BlogManagement-listStatusBtn--unpublish"
+                              : "BlogManagement-listStatusBtn--publish"
+                          }`}
+                          aria-label={blog.status === "Published" ? `Unpublish ${blog.title}` : `Publish ${blog.title}`}
+                          title={blog.status === "Published" ? "Click to Move to Draft (Unpublish)" : "Click to Publish Blog"}
+                          onClick={() => handleStatusChange(blog)}
+                        >
+                          {blog.status === "Published" ? <FiClock /> : <FiCheckCircle />}
+                          <span>{blog.status === "Published" ? "Unpublish" : "Publish"}</span>
+                        </button>
+
+                        <button
+                          type="button"
                           aria-label={`View ${blog.title}`}
-                          title="View"
+                          title="View Details"
                           onClick={() => setSelectedBlog(blog)}
                         >
                           <FiEye />
@@ -835,7 +876,7 @@ const BlogManagement = () => {
                         <button
                           type="button"
                           aria-label={`Edit ${blog.title}`}
-                          title="Edit"
+                          title="Edit Blog"
                           onClick={() => handleEdit(blog)}
                         >
                           <FiEdit2 />
@@ -845,7 +886,7 @@ const BlogManagement = () => {
                           type="button"
                           className="BlogManagement-listDelete"
                           aria-label={`Delete ${blog.title}`}
-                          title="Delete"
+                          title="Delete Blog"
                           onClick={() => setDeleteId((blog._id || blog.id))}
                         >
                           <FiTrash2 />
@@ -1006,6 +1047,26 @@ const BlogManagement = () => {
                 onClick={() => setSelectedBlog(null)}
               >
                 Close
+              </button>
+
+              <button
+                type="button"
+                className={`BlogManagement-modalPublishBtn ${
+                  selectedBlog.status === "Published"
+                    ? "BlogManagement-modalPublishBtn--unpublish"
+                    : "BlogManagement-modalPublishBtn--publish"
+                }`}
+                onClick={() => handleStatusChange(selectedBlog)}
+              >
+                {selectedBlog.status === "Published" ? (
+                  <>
+                    <FiClock /> Move to Draft (Unpublish)
+                  </>
+                ) : (
+                  <>
+                    <FiCheckCircle /> Publish Post
+                  </>
+                )}
               </button>
 
               <button

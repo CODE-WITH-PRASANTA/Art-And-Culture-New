@@ -624,12 +624,29 @@ const NewBlogPosting = () => {
         setNotice("Selected blog posts deleted.");
       };
     
-      const changeStatus = (blog, status) => {
-        setBlogs((previous) =>
-          previous.map((item) =>
-            item.id === (blog._id || blog.id) ? { ...item, status } : item
-          )
-        );
+      const changeStatus = async (blog, status) => {
+        const blogId = blog._id || blog.id;
+        try {
+          const res = await fetch(`${BLOGS_API_URL}/${blogId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            setBlogs((previous) =>
+              previous.map((item) =>
+                (item._id || item.id) === blogId ? { ...item, status } : item
+              )
+            );
+            setNotice(`Blog status updated to ${status}.`);
+          } else {
+            setNotice(data.message || "Failed to update status.");
+          }
+        } catch (err) {
+          console.error("Error updating status:", err);
+          setNotice("Failed to update status.");
+        }
       };
     
       const renderStatus = (status) => (
@@ -966,7 +983,7 @@ const NewBlogPosting = () => {
                       promotion: false,
                       resize: true,
                       content_style:
-                        "body { font-family: Arial, sans-serif; font-size: 15px; line-height: 1.7; color: #40382f; padding: 12px; }",
+                        "body { font-family: Arial; font-size: 15px; line-height: 1.7; color: #40382f; padding: 12px; }",
                     }}
                   />
                 </div>

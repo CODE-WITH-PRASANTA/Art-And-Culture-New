@@ -5,7 +5,6 @@
    Theme: Espresso Brown + Amber Gold + Warm Ivory
 ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap");
 
 /* ================= THEME ================= */
 
@@ -35,7 +34,7 @@
     var(--AboutClient-bg);
 
   color: var(--AboutClient-ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-family-primary);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -111,7 +110,7 @@
   margin: 0;
 
   color: var(--AboutClient-ink);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(2.15rem, 4vw, 3.5rem);
   font-weight: 600;
   line-height: 1.2;
@@ -303,7 +302,7 @@
   height: 48px;
 
   color: rgba(80, 57, 36, 0.07);
-  font-family: Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 6.2rem;
   font-weight: 700;
   line-height: 0.9;
@@ -325,7 +324,7 @@
   margin: 0;
 
   color: var(--AboutClient-ink);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(1.1rem, 1.45vw, 1.32rem);
   font-weight: 600;
   line-height: 1.45;
@@ -432,7 +431,7 @@
   overflow-wrap: anywhere;
 
   color: var(--AboutClient-ink);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(1rem, 1.4vw, 1.16rem);
   font-weight: 600;
   line-height: 1.4;

@@ -9,7 +9,7 @@ import "./ShopDetailsMain.css";
 
 import { API_BASE_URL, ARTS_API_URL } from "../../config/api";
 import { useWishlist } from "../../context/WishlistContext";
-import { useCart } from "../../context/CartContext";
+import { useCart, getBulkDiscountPercent } from "../../context/CartContext";
 
 /* =====================================================================
    PRODUCT DATA TEMPLATE & DEFAULT FALLBACK
@@ -386,6 +386,8 @@ const ShopDetailsMain = ({
   const [detailsInView, setDetailsInView] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [explored, setExplored] = useState(false);
+  const [activeDetailsTab, setActiveDetailsTab] = useState("artwork");
+  const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
 
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState("idle"); // idle | adding | added
@@ -486,57 +488,85 @@ const ShopDetailsMain = ({
             deliveryCharge: 1200,
             images: imgs,
 
+            category: art.category || "Traditional & Fine Art",
+            subCategory: art.subCategory || "",
+            artType: art.artType || "General Artwork",
+            tags: Array.isArray(art.tags) ? art.tags : [],
+            hasMultipleSizes: Boolean(art.hasMultipleSizes && Array.isArray(art.sizeVariants) && art.sizeVariants.length > 0),
+            sizeVariants: Array.isArray(art.sizeVariants) ? art.sizeVariants : [],
+            bulkDiscounts: Array.isArray(art.bulkDiscounts) ? [...art.bulkDiscounts].sort((a, b) => a.minQty - b.minQty) : [],
+            artistAbout: art.artistAbout || "",
+            signatureUrl: (() => {
+              if (!art.signature) return "";
+              const s = art.signature;
+              if (typeof s === "string") return s.startsWith("http") || s.startsWith("data:") ? s : `${API_BASE_URL}${s}`;
+              if (s.url) return s.url.startsWith("http") ? s.url : `${API_BASE_URL}${s.url}`;
+              if (s.dataUrl) return s.dataUrl.startsWith("http") || s.dataUrl.startsWith("data:") ? s.dataUrl : `${API_BASE_URL}${s.dataUrl}`;
+              return "";
+            })(),
+
             artistInfo: [
               {
                 label: "Artist Name",
                 value: art.artistName || defaultProduct.artist,
               },
               {
-                label: "Artwork Code",
+                label: "Artwork Number",
                 value: art.artNo || "ART-EXCLUSIVE",
-              },
-              {
-                label: "Artist Overview",
-                value: art.artistAbout
-                  ? art.artistAbout.replace(/<[^>]*>/g, "")
-                  : defaultProduct.artistInfo[2].value,
               },
               {
                 label: "Category",
                 value: art.category || "Traditional & Fine Art",
               },
+              ...(art.subCategory
+                ? [{ label: "Subcategory", value: art.subCategory }]
+                : []),
             ],
 
             artworkInfo: [
-              { label: "Category", value: art.category || "Fine Art Painting" },
               {
-                label: "Size",
+                label: "Artwork Number",
+                value: art.artNo || "ART-EXCLUSIVE",
+              },
+              {
+                label: "Category",
+                value: art.category || "Fine Art Painting",
+              },
+              ...(art.subCategory
+                ? [{ label: "Subcategory", value: art.subCategory }]
+                : []),
+              {
+                label: "Size Overview",
                 value: art.sizeOverview || "24 x 36 inch (Height x Width)",
               },
               {
                 label: "Framing",
                 value:
                   art.framing === "Yes"
-                    ? "Premium Wooden Frame included"
-                    : "Not framed (Canvas Roll / Panel)",
+                    ? "Yes — Premium Frame Included"
+                    : "No — Unframed (Canvas Roll / Panel)",
               },
               {
-                label: "Theme",
+                label: "Theme Details",
                 value:
                   art.themeDetails || "Indian Heritage & Cultural Expression",
               },
               {
-                label: "Signature",
-                value: art.signature
-                  ? "Signed by Artist"
-                  : "Authentic Verified",
-              },
-              {
-                label: "Authenticity",
+                label: "Certificate of Authenticity",
                 value:
                   art.certificate === "Yes"
-                    ? "Includes Certificate of Authenticity."
+                    ? "Yes — Includes Certificate of Authenticity"
                     : "Verified Genuine Artwork",
+              },
+              {
+                label: "Artist Signature",
+                value: art.signature
+                  ? "Signed by Artist"
+                  : "Verified Authentic",
+              },
+              {
+                label: "Collection Type",
+                value: art.artType || "General Artwork",
               },
             ],
 
@@ -546,6 +576,7 @@ const ShopDetailsMain = ({
 
           setProduct(loadedProduct);
           setActiveIndex(0);
+          setSelectedSizeIndex(0);
         }
       } catch (err) {
         console.error("Failed to load artwork details:", err);
@@ -656,11 +687,67 @@ const ShopDetailsMain = ({
     kick();
   };
 
-  /* ---------- cart ---------- */
-  const total = product.price * quantity;
+  /* ---------- Size Variant & Bulk Discount Computation ---------- */
+  const hasVariants =
+    Boolean(product.hasMultipleSizes) &&
+    Array.isArray(product.sizeVariants) &&
+    product.sizeVariants.length > 0;
+
+  const activeVariant = hasVariants
+    ? product.sizeVariants[selectedSizeIndex] || product.sizeVariants[0]
+    : null;
+
+  const activeOriginalPrice = activeVariant
+    ? Number(activeVariant.price) || 0
+    : Number(product.originalPrice || product.price) || 0;
+
+  const activeDiscount = activeVariant
+    ? Number(activeVariant.discount || 0)
+    : Number(product.discount || 0);
+
+  const activeUnitPrice =
+    activeDiscount > 0
+      ? Math.round(activeOriginalPrice * (1 - activeDiscount / 100))
+      : activeOriginalPrice;
+
+  const activeStock = activeVariant
+    ? Math.max(0, Number(activeVariant.stockQuantity ?? 0))
+    : Math.max(0, Number(product.stock ?? 1));
+
+  const bulkTiers = Array.isArray(product.bulkDiscounts) ? product.bulkDiscounts : [];
+  const activeBulkPct = getBulkDiscountPercent(bulkTiers, quantity);
+  const effectiveUnitPrice =
+    activeBulkPct > 0
+      ? Math.round(activeUnitPrice * (1 - activeBulkPct / 100))
+      : activeUnitPrice;
+
+  const nextBulkTier = bulkTiers.find((t) => quantity < Number(t.minQty)) || null;
+  const total = effectiveUnitPrice * quantity;
+
+  const handleSizeSelect = (idx) => {
+    setSelectedSizeIndex(idx);
+    const v = product.sizeVariants[idx];
+    const vStock = Math.max(1, Number(v?.stockQuantity ?? 1));
+    setQuantity((q) => clamp(q, 1, vStock));
+    if (cartState === "added") {
+      setCartState("idle");
+      setMessage("");
+    }
+  };
+
+  const buildCartPayload = () => ({
+    ...product,
+    sizeLabel: activeVariant ? activeVariant.sizeLabel : "",
+    unitPrice: activeUnitPrice,
+    price: effectiveUnitPrice,
+    originalPrice: activeOriginalPrice,
+    bulkDiscounts: bulkTiers,
+    bulkDiscountPercent: activeBulkPct,
+    stockQuantity: activeStock,
+  });
 
   const changeQuantity = (next) => {
-    setQuantity(clamp(next, 1, product.stock));
+    setQuantity(clamp(next, 1, Math.max(1, activeStock)));
     if (cartState === "added") {
       setCartState("idle");
       setMessage("");
@@ -668,15 +755,16 @@ const ShopDetailsMain = ({
   };
 
   const addToCart = async () => {
-    if (cartState === "adding") return;
+    if (cartState === "adding" || activeStock <= 0) return;
     setCartState("adding");
     setMessage("");
     try {
-      addItemToCart(product, quantity);
-      if (onAddToCart) await onAddToCart(product, quantity);
+      const payload = buildCartPayload();
+      addItemToCart(payload, quantity);
+      if (onAddToCart) await onAddToCart(payload, quantity);
       setCartState("added");
       setMessage(
-        `${quantity} × "${product.title}" added to your cart.`
+        `${quantity} × "${product.title}${activeVariant ? ` (${activeVariant.sizeLabel})` : ""}" added to your cart.`
       );
     } catch (error) {
       setCartState("idle");
@@ -685,8 +773,10 @@ const ShopDetailsMain = ({
   };
 
   const buyNow = () => {
-    addItemToCart(product, quantity);
-    if (onBuyNow) onBuyNow(product, quantity);
+    if (activeStock <= 0) return;
+    const payload = buildCartPayload();
+    addItemToCart(payload, quantity);
+    if (onBuyNow) onBuyNow(payload, quantity);
     navigate("/cart");
   };
 
@@ -790,15 +880,22 @@ const ShopDetailsMain = ({
 
           <div className="ShopDetailsMain-row ShopDetailsMain-rowPrice" style={{ "--delay": "0.38s" }}>
             <span className="ShopDetailsMain-rowLabel">Price:</span>
-            <strong className="ShopDetailsMain-price">{formatINR(product.price)}</strong>
-            {product.discount > 0 && (
+            <strong className="ShopDetailsMain-price">{formatINR(effectiveUnitPrice)}</strong>
+            {(activeDiscount > 0 || activeBulkPct > 0) && (
               <>
                 <del style={{ color: "#9a8f82", fontSize: "16px", textDecoration: "line-through", marginLeft: "10px" }}>
-                  {formatINR(product.originalPrice)}
+                  {formatINR(activeOriginalPrice)}
                 </del>
-                <span style={{ color: "#9c3b2f", fontWeight: 700, fontSize: "12px", marginLeft: "8px", background: "#f9edea", padding: "2px 8px", borderRadius: "5px" }}>
-                  {product.discount}% OFF
-                </span>
+                {activeDiscount > 0 && (
+                  <span style={{ color: "#9c3b2f", fontWeight: 700, fontSize: "12px", marginLeft: "8px", background: "#f9edea", padding: "2px 8px", borderRadius: "5px" }}>
+                    {activeDiscount}% OFF
+                  </span>
+                )}
+                {activeBulkPct > 0 && (
+                  <span style={{ color: "#15803d", fontWeight: 700, fontSize: "12px", marginLeft: "6px", background: "#dcfce7", padding: "2px 8px", borderRadius: "5px" }}>
+                    +{activeBulkPct}% BULK OFF
+                  </span>
+                )}
               </>
             )}
             <span className="ShopDetailsMain-tax">Inclusive of all taxes</span>
@@ -808,10 +905,95 @@ const ShopDetailsMain = ({
             <span className="ShopDetailsMain-rowLabel">Item condition:</span>
             <strong className="ShopDetailsMain-rowValue">{product.condition}</strong>
             <span className="ShopDetailsMain-stock">
-              <span className="ShopDetailsMain-stockDot" aria-hidden="true" />
-              In stock
+              <span
+                className="ShopDetailsMain-stockDot"
+                style={{ background: activeStock > 0 ? undefined : "#dc2626" }}
+                aria-hidden="true"
+              />
+              {activeStock > 0 ? `In stock (${activeStock} available)` : "Out of stock"}
             </span>
           </div>
+
+          {hasVariants && (
+            <div className="ShopDetailsMain-sizeBox" style={{ "--delay": "0.5s" }}>
+              <span className="ShopDetailsMain-sizeLabel">
+                Select Size: <strong>{activeVariant?.sizeLabel}</strong>
+              </span>
+              <div className="ShopDetailsMain-sizePills" role="radiogroup" aria-label="Select artwork size">
+                {product.sizeVariants.map((variant, idx) => {
+                  const isOut = Number(variant.stockQuantity ?? 0) <= 0;
+                  const isActive = idx === selectedSizeIndex;
+                  return (
+                    <button
+                      key={variant.sizeLabel || idx}
+                      type="button"
+                      className={`ShopDetailsMain-sizePill ${isActive ? "ShopDetailsMain-sizePill--active" : ""} ${isOut ? "ShopDetailsMain-sizePill--out" : ""}`}
+                      onClick={() => handleSizeSelect(idx)}
+                      aria-pressed={isActive}
+                    >
+                      <span>{variant.sizeLabel}</span>
+                      <small>
+                        {formatINR(
+                          Number(variant.discount || 0) > 0
+                            ? Math.round(Number(variant.price) * (1 - Number(variant.discount) / 100))
+                            : Number(variant.price)
+                        )}
+                      </small>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {bulkTiers.length > 0 && (
+            <div className="ShopDetailsMain-bulkCard">
+              <div className="ShopDetailsMain-bulkHead">
+                <span>Buy More, Save More — Quantity Discounts</span>
+              </div>
+              <div className="ShopDetailsMain-bulkTableWrap">
+                <table className="ShopDetailsMain-bulkTable">
+                  <thead>
+                    <tr>
+                      <th>Quantity Range</th>
+                      <th>Extra Discount</th>
+                      <th>Price / Piece</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {bulkTiers.map((tier, i) => {
+                      const isMatched =
+                        quantity >= Number(tier.minQty) &&
+                        (tier.maxQty === null || tier.maxQty === undefined || quantity <= Number(tier.maxQty));
+                      const tierUnitPrice = Math.round(
+                        activeUnitPrice * (1 - Number(tier.discountPercent) / 100)
+                      );
+                      return (
+                        <tr
+                          key={i}
+                          className={isMatched ? "ShopDetailsMain-bulkRow--active" : ""}
+                        >
+                          <td className="ShopDetailsMain-bulkQtyCol">
+                            {tier.maxQty
+                              ? `${tier.minQty} – ${tier.maxQty} pcs`
+                              : `${tier.minQty}+ pcs`}
+                          </td>
+                          <td>
+                            <span className="ShopDetailsMain-bulkPctBadge">
+                              {tier.discountPercent}% OFF
+                            </span>
+                          </td>
+                          <td className="ShopDetailsMain-bulkPriceCol">
+                            {formatINR(tierUnitPrice)}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {/* ---------- Purchase panel ---------- */}
           <div className="ShopDetailsMain-buy" style={{ "--delay": "0.56s" }}>
@@ -834,7 +1016,7 @@ const ShopDetailsMain = ({
                   type="button"
                   className="ShopDetailsMain-qtyButton"
                   onClick={() => changeQuantity(quantity + 1)}
-                  disabled={quantity >= product.stock}
+                  disabled={quantity >= Math.max(1, activeStock)}
                   aria-label="Increase quantity"
                 >
                   <PlusIcon />
@@ -854,7 +1036,7 @@ const ShopDetailsMain = ({
                   cartState === "added" ? "ShopDetailsMain-cartButtonAdded" : ""
                 }`}
                 onClick={addToCart}
-                disabled={cartState === "adding"}
+                disabled={cartState === "adding" || activeStock <= 0}
               >
                 <span className="ShopDetailsMain-cartIcon">
                   {cartState === "adding" && (
@@ -991,71 +1173,188 @@ const ShopDetailsMain = ({
           </p>
         </div>
 
-        <div className="ShopDetailsMain-detailsGrid">
-          <article className="ShopDetailsMain-card" style={{ "--delay": "0s" }}>
-            <header className="ShopDetailsMain-cardHead">
-              <span className="ShopDetailsMain-cardIcon">
-                <UserIcon />
-              </span>
-              <h3 className="ShopDetailsMain-cardTitle">Artist Overview</h3>
-            </header>
-            <dl className="ShopDetailsMain-list">
-              {product.artistInfo.map((entry) => (
-                <div key={entry.label} className="ShopDetailsMain-listItem">
-                  <dt>{entry.label}</dt>
-                  <dd>{entry.value}</dd>
+        {/* Tab Navigation */}
+        <div className="ShopDetailsMain-tabsBar" role="tablist" aria-label="Artwork Information Tabs">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeDetailsTab === "artwork"}
+            className={`ShopDetailsMain-tabBtn ${activeDetailsTab === "artwork" ? "ShopDetailsMain-tabBtn--active" : ""}`}
+            onClick={() => setActiveDetailsTab("artwork")}
+          >
+            <FrameIcon />
+            <span>Artwork Specifications</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeDetailsTab === "description"}
+            className={`ShopDetailsMain-tabBtn ${activeDetailsTab === "description" ? "ShopDetailsMain-tabBtn--active" : ""}`}
+            onClick={() => setActiveDetailsTab("description")}
+          >
+            <BookIcon />
+            <span>Artwork Description</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeDetailsTab === "artist"}
+            className={`ShopDetailsMain-tabBtn ${activeDetailsTab === "artist" ? "ShopDetailsMain-tabBtn--active" : ""}`}
+            onClick={() => setActiveDetailsTab("artist")}
+          >
+            <UserIcon />
+            <span>About the Artist</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeDetailsTab === "guidelines"}
+            className={`ShopDetailsMain-tabBtn ${activeDetailsTab === "guidelines" ? "ShopDetailsMain-tabBtn--active" : ""}`}
+            onClick={() => setActiveDetailsTab("guidelines")}
+          >
+            <CheckIcon size={18} />
+            <span>Guidelines for the Artwork</span>
+          </button>
+        </div>
+
+        {/* Active Tab Content */}
+        <div className="ShopDetailsMain-tabContent">
+          {activeDetailsTab === "artwork" && (
+            <article className="ShopDetailsMain-tabPanel" role="tabpanel">
+              <header className="ShopDetailsMain-cardHead">
+                <span className="ShopDetailsMain-cardIcon">
+                  <FrameIcon />
+                </span>
+                <div>
+                  <h3 className="ShopDetailsMain-cardTitle">Artwork Specifications</h3>
+                  <p className="ShopDetailsMain-tabSubtitle">Complete details &amp; dimensions of {product.title}</p>
                 </div>
-              ))}
-            </dl>
-          </article>
+              </header>
 
-          <article className="ShopDetailsMain-card ShopDetailsMain-cardFeature" style={{ "--delay": "0.12s" }}>
-            <header className="ShopDetailsMain-cardHead">
-              <span className="ShopDetailsMain-cardIcon">
-                <FrameIcon />
-              </span>
-              <h3 className="ShopDetailsMain-cardTitle">Exploring the Artwork</h3>
-            </header>
-            <dl className="ShopDetailsMain-list ShopDetailsMain-listTwo">
-              {product.artworkInfo.map((entry) => (
-                <div key={entry.label} className="ShopDetailsMain-listItem">
-                  <dt>{entry.label}</dt>
-                  <dd>{entry.value}</dd>
+              <dl className="ShopDetailsMain-list ShopDetailsMain-listThree">
+                {product.artworkInfo.map((entry) => (
+                  <div key={entry.label} className="ShopDetailsMain-listItem">
+                    <dt>{entry.label}</dt>
+                    <dd>{entry.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          )}
+
+          {activeDetailsTab === "description" && (
+            <article className="ShopDetailsMain-tabPanel" role="tabpanel">
+              <header className="ShopDetailsMain-cardHead">
+                <span className="ShopDetailsMain-cardIcon">
+                  <BookIcon />
+                </span>
+                <div>
+                  <h3 className="ShopDetailsMain-cardTitle">Artwork Description</h3>
+                  <p className="ShopDetailsMain-tabSubtitle">The story, inspiration, and narrative behind this piece</p>
                 </div>
-              ))}
-            </dl>
-          </article>
+              </header>
 
-          <article className="ShopDetailsMain-card" style={{ "--delay": "0.24s" }}>
-            <header className="ShopDetailsMain-cardHead">
-              <span className="ShopDetailsMain-cardIcon">
-                <BookIcon />
-              </span>
-              <h3 className="ShopDetailsMain-cardTitle">Inner Narrative &amp; Guidelines</h3>
-            </header>
+              {typeof product.narrative === "string" && product.narrative.includes("<") ? (
+                <div
+                  className="ShopDetailsMain-narrative"
+                  dangerouslySetInnerHTML={{ __html: product.narrative }}
+                />
+              ) : (
+                <p className="ShopDetailsMain-narrative">{product.narrative}</p>
+              )}
 
-            <h4 className="ShopDetailsMain-subTitle">Inner Narrative of This Artwork</h4>
-            {typeof product.narrative === "string" && product.narrative.includes("<") ? (
-              <div
-                className="ShopDetailsMain-narrative"
-                dangerouslySetInnerHTML={{ __html: product.narrative }}
-              />
-            ) : (
-              <p className="ShopDetailsMain-narrative">{product.narrative}</p>
-            )}
+              {Array.isArray(product.tags) && product.tags.length > 0 && (
+                <div className="ShopDetailsMain-tagsRow">
+                  <span className="ShopDetailsMain-tagsLabel">Tags:</span>
+                  <div className="ShopDetailsMain-tagsList">
+                    {product.tags.map((tag) => (
+                      <span key={tag} className="ShopDetailsMain-tagChip">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </article>
+          )}
 
-            <div className="ShopDetailsMain-rule" aria-hidden="true" />
+          {activeDetailsTab === "artist" && (
+            <article className="ShopDetailsMain-tabPanel" role="tabpanel">
+              <header className="ShopDetailsMain-cardHead">
+                <span className="ShopDetailsMain-cardIcon">
+                  <UserIcon />
+                </span>
+                <div>
+                  <h3 className="ShopDetailsMain-cardTitle">About the Artist</h3>
+                  <p className="ShopDetailsMain-tabSubtitle">Creator profile &amp; verified signature</p>
+                </div>
+              </header>
 
-            <h4 className="ShopDetailsMain-subTitle">Guidelines for the Artwork</h4>
-            <ul className="ShopDetailsMain-guides">
-              {product.guidelines.map((guide) => (
-                <li key={guide}>
-                  <CheckIcon size={16} />
-                  <span>{guide}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
+              <div className="ShopDetailsMain-artistGrid">
+                <div className="ShopDetailsMain-artistMain">
+                  <dl className="ShopDetailsMain-list ShopDetailsMain-listTwo">
+                    {product.artistInfo.map((entry) => (
+                      <div key={entry.label} className="ShopDetailsMain-listItem">
+                        <dt>{entry.label}</dt>
+                        <dd>{entry.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  {product.artistAbout && (
+                    <div className="ShopDetailsMain-artistBio">
+                      <h4 className="ShopDetailsMain-subTitle">About the Artist</h4>
+                      {typeof product.artistAbout === "string" && product.artistAbout.includes("<") ? (
+                        <div
+                          className="ShopDetailsMain-narrative"
+                          dangerouslySetInnerHTML={{ __html: product.artistAbout }}
+                        />
+                      ) : (
+                        <p className="ShopDetailsMain-narrative">{product.artistAbout}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {product.signatureUrl && (
+                  <div className="ShopDetailsMain-signatureBox">
+                    <span className="ShopDetailsMain-signatureLabel">Artist Signature</span>
+                    <img
+                      src={product.signatureUrl}
+                      alt={`Signature of ${product.artist}`}
+                      className="ShopDetailsMain-signatureImg"
+                    />
+                  </div>
+                )}
+              </div>
+            </article>
+          )}
+
+          {activeDetailsTab === "guidelines" && (
+            <article className="ShopDetailsMain-tabPanel" role="tabpanel">
+              <header className="ShopDetailsMain-cardHead">
+                <span className="ShopDetailsMain-cardIcon">
+                  <CheckIcon size={20} />
+                </span>
+                <div>
+                  <h3 className="ShopDetailsMain-cardTitle">Guidelines for the Artwork</h3>
+                  <p className="ShopDetailsMain-tabSubtitle">Care &amp; preservation instructions</p>
+                </div>
+              </header>
+
+              <ul className="ShopDetailsMain-guides">
+                {product.guidelines.map((guide) => (
+                  <li key={guide}>
+                    <CheckIcon size={16} />
+                    <span>{guide}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          )}
         </div>
       </div>
     </section>

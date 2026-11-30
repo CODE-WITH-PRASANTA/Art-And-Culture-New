@@ -17,7 +17,7 @@
   color: var(--Artwork-text);
   background: #ffffff;
 
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-family-primary);
   box-sizing: border-box;
 }
 
@@ -57,7 +57,7 @@
   padding: 0;
 
   color: #171717;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(30px, 2.3vw, 38px);
   font-weight: 600;
   line-height: 1.2;

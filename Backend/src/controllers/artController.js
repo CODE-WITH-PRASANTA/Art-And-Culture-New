@@ -80,11 +80,15 @@ exports.getNextArtNumber = async (req, res) => {
  */
 exports.getArts = async (req, res) => {
   try {
-    const { category, search, status, sort = "-createdAt" } = req.query;
+    const { category, subCategory, search, status, sort = "-createdAt" } = req.query;
     const filter = {};
 
     if (category && category !== "All" && category !== "All Categories") {
       filter.category = category;
+    }
+
+    if (subCategory && subCategory !== "All" && subCategory !== "All Subcategories") {
+      filter.subCategory = subCategory;
     }
 
     if (status && status !== "All") {
@@ -127,6 +131,7 @@ exports.getArts = async (req, res) => {
         { title: regex },
         { artistName: regex },
         { category: regex },
+        { subCategory: regex },
         { tags: regex },
       ];
     }
@@ -200,6 +205,95 @@ exports.getArtById = async (req, res) => {
  * @desc Create new Artwork
  * @route POST /api/arts
  */
+
+const validateSizeVariants = (hasMultipleSizes, rawVariants) => {
+  if (!hasMultipleSizes) return { valid: true, variants: [] };
+  if (!Array.isArray(rawVariants) || rawVariants.length === 0) {
+    return { valid: false, message: "Please add at least one size variant when multiple sizes is enabled." };
+  }
+
+  const seen = new Set();
+  const cleaned = [];
+  for (let i = 0; i < rawVariants.length; i++) {
+    const v = rawVariants[i] || {};
+    const label = String(v.sizeLabel || "").trim();
+    if (!label) {
+      return { valid: false, message: `Size label is required for variant #${i + 1}.` };
+    }
+    const key = label.toLowerCase();
+    if (seen.has(key)) {
+      return { valid: false, message: `Duplicate size variant "${label}" is not allowed.` };
+    }
+    seen.add(key);
+
+    const price = Number(v.price);
+    if (isNaN(price) || price <= 0) {
+      return { valid: false, message: `Price must be greater than 0 for size "${label}".` };
+    }
+
+    const discount = Number(v.discount || 0);
+    if (isNaN(discount) || discount < 0 || discount > 100) {
+      return { valid: false, message: `Discount must be between 0 and 100 for size "${label}".` };
+    }
+
+    const stockQuantity = Number(v.stockQuantity !== undefined ? v.stockQuantity : 0);
+    if (isNaN(stockQuantity) || stockQuantity < 0) {
+      return { valid: false, message: `Stock quantity must be 0 or greater for size "${label}".` };
+    }
+
+    cleaned.push({
+      sizeLabel: label,
+      price,
+      discount,
+      stockQuantity: Math.floor(stockQuantity),
+      sku: String(v.sku || "").trim(),
+    });
+  }
+
+  return { valid: true, variants: cleaned };
+};
+
+const validateBulkDiscounts = (rawTiers) => {
+  if (!Array.isArray(rawTiers) || rawTiers.length === 0) {
+    return { valid: true, tiers: [] };
+  }
+
+  const cleaned = [];
+  for (let i = 0; i < rawTiers.length; i++) {
+    const t = rawTiers[i] || {};
+    const minQty = Number(t.minQty);
+    const hasMax = t.maxQty !== null && t.maxQty !== undefined && String(t.maxQty).trim() !== "";
+    const maxQty = hasMax ? Number(t.maxQty) : null;
+    const discountPercent = Number(t.discountPercent);
+
+    if (isNaN(minQty) || minQty < 2 || !Number.isInteger(minQty)) {
+      return { valid: false, message: `Bulk tier #${i + 1}: Min quantity must be an integer >= 2.` };
+    }
+    if (maxQty !== null && (isNaN(maxQty) || !Number.isInteger(maxQty) || maxQty < minQty)) {
+      return { valid: false, message: `Bulk tier #${i + 1}: Max quantity must be >= Min quantity.` };
+    }
+    if (isNaN(discountPercent) || discountPercent <= 0 || discountPercent > 95) {
+      return { valid: false, message: `Bulk tier #${i + 1}: Discount % must be between 1 and 95.` };
+    }
+
+    cleaned.push({ minQty, maxQty, discountPercent });
+  }
+
+  cleaned.sort((a, b) => a.minQty - b.minQty);
+  for (let i = 1; i < cleaned.length; i++) {
+    const prev = cleaned[i - 1];
+    const curr = cleaned[i];
+    if (prev.maxQty === null || prev.maxQty >= curr.minQty) {
+      return {
+        valid: false,
+        message: `Overlapping bulk discount quantity ranges (${prev.minQty}-${prev.maxQty ?? "+"}) and (${curr.minQty}-${curr.maxQty ?? "+"}).`,
+      };
+    }
+  }
+
+  return { valid: true, tiers: cleaned };
+};
+
 exports.createArt = async (req, res) => {
   try {
     const {
@@ -207,6 +301,7 @@ exports.createArt = async (req, res) => {
       title,
       description,
       category,
+      subCategory,
       artistName,
       price,
       discount,
@@ -220,6 +315,9 @@ exports.createArt = async (req, res) => {
       signature,
       certificate,
       artType,
+      hasMultipleSizes,
+      sizeVariants,
+      bulkDiscounts,
       isPublished,
       status,
     } = req.body;
@@ -234,9 +332,36 @@ exports.createArt = async (req, res) => {
     if (!artistName || !String(artistName).trim()) {
       return res.status(400).json({ success: false, message: "Artist name is required" });
     }
-    if (price === undefined || price === null || Number(price) < 0) {
+    const useMultiSizes = Boolean(hasMultipleSizes);
+    const variantCheck = validateSizeVariants(useMultiSizes, sizeVariants);
+    if (!variantCheck.valid) {
+      return res.status(400).json({ success: false, message: variantCheck.message });
+    }
+
+    const bulkCheck = validateBulkDiscounts(bulkDiscounts);
+    if (!bulkCheck.valid) {
+      return res.status(400).json({ success: false, message: bulkCheck.message });
+    }
+
+    const effectivePrice = useMultiSizes
+      ? Math.min(...variantCheck.variants.map((v) => v.price))
+      : Number(price);
+
+    if (isNaN(effectivePrice) || effectivePrice < 0) {
       return res.status(400).json({ success: false, message: "Valid price is required" });
     }
+
+    const effectiveDiscount = useMultiSizes
+      ? variantCheck.variants[0].discount
+      : Number(discount || 0);
+
+    const effectiveStock = useMultiSizes
+      ? variantCheck.variants.reduce((sum, v) => sum + v.stockQuantity, 0)
+      : Number(stockQuantity !== undefined ? stockQuantity : 1);
+
+    const effectiveSizeOverview =
+      String(sizeOverview || "").trim() ||
+      (useMultiSizes ? variantCheck.variants.map((v) => v.sizeLabel).join(", ") : "");
 
     // Determine artNo
     let assignedArtNo = artNo && String(artNo).trim();
@@ -327,13 +452,17 @@ exports.createArt = async (req, res) => {
       title: String(title).trim(),
       description: String(description || "").trim(),
       category: String(category).trim(),
+      subCategory: String(subCategory || "").trim(),
       artistName: String(artistName).trim(),
-      price: Number(price),
-      discount: Number(discount || 0),
-      stockQuantity: Number(stockQuantity !== undefined ? stockQuantity : 1),
+      price: effectivePrice,
+      discount: effectiveDiscount,
+      stockQuantity: effectiveStock,
+      hasMultipleSizes: useMultiSizes,
+      sizeVariants: variantCheck.variants,
+      bulkDiscounts: bulkCheck.tiers,
       tags: processedTags,
       artistAbout: String(artistAbout || "").trim(),
-      sizeOverview: String(sizeOverview || "").trim(),
+      sizeOverview: effectiveSizeOverview,
       framing: framing === "Yes" ? "Yes" : "No",
       themeDetails: String(themeDetails || "").trim(),
       photos: processedPhotos,
@@ -385,6 +514,7 @@ exports.updateArt = async (req, res) => {
       title,
       description,
       category,
+      subCategory,
       artistName,
       price,
       discount,
@@ -398,6 +528,9 @@ exports.updateArt = async (req, res) => {
       signature,
       certificate,
       artType,
+      hasMultipleSizes,
+      sizeVariants,
+      bulkDiscounts,
       isPublished,
       status,
     } = req.body;
@@ -405,12 +538,37 @@ exports.updateArt = async (req, res) => {
     if (title !== undefined) art.title = String(title).trim();
     if (description !== undefined) art.description = String(description).trim();
     if (category !== undefined) art.category = String(category).trim();
+    if (subCategory !== undefined) art.subCategory = String(subCategory).trim();
     if (artistName !== undefined) art.artistName = String(artistName).trim();
     if (price !== undefined) art.price = Number(price);
     if (discount !== undefined) art.discount = Number(discount);
     if (stockQuantity !== undefined) art.stockQuantity = Number(stockQuantity);
     if (artistAbout !== undefined) art.artistAbout = String(artistAbout).trim();
     if (sizeOverview !== undefined) art.sizeOverview = String(sizeOverview).trim();
+    if (hasMultipleSizes !== undefined) {
+      const useMulti = Boolean(hasMultipleSizes);
+      const variantCheck = validateSizeVariants(useMulti, sizeVariants);
+      if (!variantCheck.valid) {
+        return res.status(400).json({ success: false, message: variantCheck.message });
+      }
+      art.hasMultipleSizes = useMulti;
+      art.sizeVariants = variantCheck.variants;
+      if (useMulti && variantCheck.variants.length > 0) {
+        art.price = Math.min(...variantCheck.variants.map((v) => v.price));
+        art.discount = variantCheck.variants[0].discount;
+        art.stockQuantity = variantCheck.variants.reduce((sum, v) => sum + v.stockQuantity, 0);
+        if (!art.sizeOverview) {
+          art.sizeOverview = variantCheck.variants.map((v) => v.sizeLabel).join(", ");
+        }
+      }
+    }
+    if (bulkDiscounts !== undefined) {
+      const bulkCheck = validateBulkDiscounts(bulkDiscounts);
+      if (!bulkCheck.valid) {
+        return res.status(400).json({ success: false, message: bulkCheck.message });
+      }
+      art.bulkDiscounts = bulkCheck.tiers;
+    }
     if (framing !== undefined) art.framing = framing === "Yes" ? "Yes" : "No";
     if (themeDetails !== undefined) art.themeDetails = String(themeDetails).trim();
     if (req.body.isGeneralArtwork !== undefined) {

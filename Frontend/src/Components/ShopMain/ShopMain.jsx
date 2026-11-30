@@ -52,7 +52,7 @@ const sortOptions = [
   { value: "az", label: "Title: A to Z" },
 ];
 
-const emptyFilters = { category: [], artist: [], price: [] };
+const emptyFilters = { category: [], subCategory: [], artist: [], price: [] };
 const ARTIST_PREVIEW = 8;
 
 /* ---------------- Helpers ---------------- */
@@ -272,7 +272,7 @@ const ShopMainCard = ({ item, index, liked, inCart, onLike, onCart, onView }) =>
           </span>
         )}
 
-        <span className="ShopMain-tag">{item.category}</span>
+        <span className="ShopMain-tag">{item.category}{item.subCategory ? ` · ${item.subCategory}` : ""}</span>
       </div>
 
       <div className="ShopMain-cardBody">
@@ -432,6 +432,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState({
     category: true,
+    subCategory: true,
     artist: true,
     price: true,
   });
@@ -466,6 +467,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
               title: art.title || "Untitled Artwork",
               artist: art.artistName || art.artist || "Unknown Artist",
               category: art.category || "General",
+              subCategory: art.subCategory || "",
               price: finalPrice,
               originalPrice: numPrice,
               discount: numDiscount,
@@ -506,6 +508,18 @@ const ShopMain = ({ onAddToCart, onView }) => {
     return Array.from(set).filter(Boolean);
   }, [backendCategories, artworks]);
 
+  const subCategoryOptions = useMemo(() => {
+    const relevantArts = filters.category.length
+      ? artworks.filter((a) => filters.category.includes(a.category))
+      : artworks;
+    const set = new Set();
+    relevantArts.forEach((a) => {
+      const sub = (a.subCategory || "").trim();
+      if (sub) set.add(sub);
+    });
+    return Array.from(set);
+  }, [artworks, filters.category]);
+
   const artistOptions = useMemo(() => {
     const set = new Set();
     artworks.forEach((a) => {
@@ -516,10 +530,14 @@ const ShopMain = ({ onAddToCart, onView }) => {
 
   /* Counters shown beside each filter option */
   const counts = useMemo(() => {
-    const result = { category: {}, artist: {}, price: {} };
+    const result = { category: {}, subCategory: {}, artist: {}, price: {} };
     artworks.forEach((item) => {
       if (item.category) {
         result.category[item.category] = (result.category[item.category] || 0) + 1;
+      }
+      const sub = (item.subCategory || "").trim();
+      if (sub && (!filters.category.length || filters.category.includes(item.category))) {
+        result.subCategory[sub] = (result.subCategory[sub] || 0) + 1;
       }
       if (item.artist) {
         result.artist[item.artist] = (result.artist[item.artist] || 0) + 1;
@@ -528,7 +546,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
       if (range) result.price[range.value] = (result.price[range.value] || 0) + 1;
     });
     return result;
-  }, [artworks]);
+  }, [artworks, filters.category]);
 
   /* Filter + sort */
   const filtered = useMemo(() => {
@@ -541,10 +559,13 @@ const ShopMain = ({ onAddToCart, onView }) => {
         !item.artist.toLowerCase().includes(query) &&
         !item.title.toLowerCase().includes(query) &&
         !(item.category || "").toLowerCase().includes(query) &&
+        !(item.subCategory || "").toLowerCase().includes(query) &&
         !(item.tags || []).some((t) => String(t).toLowerCase().includes(query))
       )
         return false;
       if (filters.category.length && !filters.category.includes(item.category))
+        return false;
+      if (filters.subCategory.length && !filters.subCategory.includes((item.subCategory || "").trim()))
         return false;
       if (filters.artist.length && !filters.artist.includes(item.artist))
         return false;
@@ -568,7 +589,10 @@ const ShopMain = ({ onAddToCart, onView }) => {
     currentPage * PER_PAGE
   );
   const activeCount =
-    filters.category.length + filters.artist.length + filters.price.length;
+    filters.category.length +
+    filters.subCategory.length +
+    filters.artist.length +
+    filters.price.length;
 
   /* Bring the results into view when the page changes */
   useEffect(() => {
@@ -602,12 +626,14 @@ const ShopMain = ({ onAddToCart, onView }) => {
   const toggleFilter = (group, value) => {
     setFilters((prev) => {
       const has = prev[group].includes(value);
-      return {
+      const next = {
         ...prev,
-        [group]: has
-          ? prev[group].filter((v) => v !== value)
-          : [...prev[group], value],
+        [group]: has ? [] : [value],
       };
+      if (group === "category") {
+        next.subCategory = [];
+      }
+      return next;
     });
     setPage(1);
   };
@@ -640,9 +666,38 @@ const ShopMain = ({ onAddToCart, onView }) => {
       showToast(`"${item.title}" removed from cart`);
       if (onAddToCart) onAddToCart(item, false);
     } else {
-      addToCart(item, 1);
-      showToast(`"${item.title}" added to your cart`);
-      if (onAddToCart) onAddToCart(item, true);
+      let cartPayload = { ...item };
+      if (
+        item.hasMultipleSizes &&
+        Array.isArray(item.sizeVariants) &&
+        item.sizeVariants.length > 0
+      ) {
+        const defaultVariant =
+          item.sizeVariants.find((v) => Number(v.stockQuantity ?? 0) > 0) ||
+          item.sizeVariants[0];
+        const vPrice = Number(defaultVariant.price) || item.price;
+        const vDisc = Number(defaultVariant.discount || 0);
+        const vFinal =
+          vDisc > 0 ? Math.round(vPrice * (1 - vDisc / 100)) : vPrice;
+        cartPayload = {
+          ...item,
+          sizeLabel: defaultVariant.sizeLabel,
+          unitPrice: vFinal,
+          price: vFinal,
+          originalPrice: vPrice,
+          bulkDiscounts: Array.isArray(item.bulkDiscounts)
+            ? item.bulkDiscounts
+            : [],
+          stockQuantity: Number(defaultVariant.stockQuantity ?? item.stock),
+        };
+      }
+      addToCart(cartPayload, 1);
+      showToast(
+        `"${item.title}${
+          cartPayload.sizeLabel ? ` (${cartPayload.sizeLabel})` : ""
+        }" added to your cart`
+      );
+      if (onAddToCart) onAddToCart(cartPayload, true);
     }
   };
 
@@ -721,9 +776,22 @@ const ShopMain = ({ onAddToCart, onView }) => {
               open={openGroups.category}
               onOpen={toggleGroup}
             />
+            {subCategoryOptions.length > 0 && (
+              <ShopMainGroup
+                id="subCategory"
+                index={1}
+                title="Subcategory"
+                options={subCategoryOptions}
+                selected={filters.subCategory}
+                onToggle={toggleFilter}
+                counts={counts.subCategory}
+                open={openGroups.subCategory}
+                onOpen={toggleGroup}
+              />
+            )}
             <ShopMainGroup
               id="artist"
-              index={1}
+              index={2}
               title="Artist Name"
               options={artistOptions}
               selected={filters.artist}
@@ -735,7 +803,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
             />
             <ShopMainGroup
               id="price"
-              index={2}
+              index={3}
               title="Price Range"
               options={priceOptions}
               selected={filters.price}
@@ -1018,7 +1086,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
                   width: "fit-content",
                 }}
               >
-                {quickViewItem.category}
+                {quickViewItem.category}{quickViewItem.subCategory ? ` · ${quickViewItem.subCategory}` : ""}
               </span>
 
               <h2 style={{ fontSize: "20px", color: "#2d2419", margin: 0 }}>

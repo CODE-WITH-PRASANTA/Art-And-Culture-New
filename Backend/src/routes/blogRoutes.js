@@ -20,6 +20,7 @@ router
   .route("/:slugOrId")
   .get(getBlogBySlugOrId)
   .put(updateBlog)
+  .patch(updateBlog)
   .delete(deleteBlog);
 
 module.exports = router;

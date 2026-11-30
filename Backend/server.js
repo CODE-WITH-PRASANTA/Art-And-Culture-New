@@ -75,6 +75,7 @@ app.get("/api/health", (req, res) => {
 const galleryRoutes = require("./src/routes/galleryRoutes");
 const couponRoutes = require("./src/routes/couponRoutes");
 const categoryRoutes = require("./src/routes/categoryRoutes");
+const subCategoryRoutes = require("./src/routes/subCategoryRoutes");
 const artRoutes = require("./src/routes/artRoutes");
 const blogRoutes = require("./src/routes/blogRoutes");
 const authRoutes = require("./src/routes/authRoutes");
@@ -87,6 +88,7 @@ const adminAuthRoutes = require("./src/routes/adminAuthRoutes");
 const feedbackRoutes = require("./src/routes/feedbackRoutes");
 const trainingCourseRoutes = require("./src/routes/trainingCourseRoutes");
 const courseEnquiryRoutes = require("./src/routes/courseEnquiryRoutes");
+const shippingRoutes = require("./src/routes/shippingRoutes");
 
 app.use("/api/admin/auth", adminAuthRoutes);
 app.use("/api/admin", adminAuthRoutes);
@@ -95,6 +97,8 @@ app.use("/api/gallery", galleryRoutes);
 app.use("/api/coupons", couponRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/category", categoryRoutes);
+app.use("/api/subcategories", subCategoryRoutes);
+app.use("/api/subcategory", subCategoryRoutes);
 app.use("/api/arts", artRoutes);
 app.use("/api/art-posting", artRoutes);
 app.use("/api/blogs", blogRoutes);
@@ -110,6 +114,7 @@ app.use("/api/feedback", feedbackRoutes);
 app.use("/api/training-courses", trainingCourseRoutes);
 app.use("/api/training-course", trainingCourseRoutes);
 app.use("/api/course-enquiries", courseEnquiryRoutes);
+app.use("/api/shipping", shippingRoutes);
 
 /* ==============================
    404 HANDLER

@@ -7,6 +7,7 @@ import {
   FaFacebookF,
   FaInstagram,
   FaXTwitter,
+  FaYoutube,
   FaCcVisa,
   FaCcMastercard,
   FaCcAmex,
@@ -14,7 +15,7 @@ import {
 } from "react-icons/fa6";
 
 import "./Footer.css";
-import logo from "../../assets/Art_and_Culture_logo-removebg-preview.png";
+import logo from "../../assets/Art and Culture logo.webp";
 
 const BRAND_NAME = "Art & Culture";
 const BRAND_TAGLINE = "Discover Art. Celebrate Culture.";
@@ -56,6 +57,11 @@ const socialLinks = [
     title: "Instagram",
     path: "https://www.instagram.com/",
     icon: <FaInstagram />,
+  },
+  {
+    title: "YouTube",
+    path: import.meta.env.VITE_YOUTUBE_URL || "https://www.youtube.com/@theartandculturehub",
+    icon: <FaYoutube />,
   },
 ];
 
@@ -134,11 +140,10 @@ const Footer = () => {
               className="Footer-logo"
               aria-label={`${BRAND_NAME} home`}
             >
-              <span className="Footer-logo-badge">
-                <span
-                  className="Footer-logo-mark"
-                  style={{ "--footer-logo": `url(${logo})` }}
-                >
+              <span className="Footer-logo-emblem">
+                <span className="Footer-logo-ring Footer-logo-ring--outer" />
+                <span className="Footer-logo-ring Footer-logo-ring--inner" />
+                <span className="Footer-logo-circle">
                   <img
                     src={logo}
                     alt={`${BRAND_NAME} logo`}

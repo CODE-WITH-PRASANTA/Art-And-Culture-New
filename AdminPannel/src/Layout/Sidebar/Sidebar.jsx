@@ -17,6 +17,8 @@ import {
   FiX,
   FiMessageCircle,
   FiAward,
+  FiLayers,
+  FiTruck,
 } from "react-icons/fi";
 
 import "./Sidebar.css";
@@ -46,6 +48,11 @@ const menuItems = [
         text: "Category Manage",
         path: "/art-management/category-manage",
         icon: FiList,
+      },
+      {
+        text: "Subcategory Manage",
+        path: "/art-management/subcategory-manage",
+        icon: FiLayers,
       },
     ],
   },
@@ -95,6 +102,11 @@ const menuItems = [
     text: "Order",
     path: "/orders",
     icon: FiShoppingBag,
+  },
+  {
+    text: "Shipping Management",
+    path: "/shipping-management",
+    icon: FiTruck,
   },
   {
     text: "Coupon",

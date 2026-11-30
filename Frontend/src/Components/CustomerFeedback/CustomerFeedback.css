@@ -7,7 +7,7 @@
   padding: 85px 0 95px;
   background: #fbf9f6;
   color: #1a1613;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-family-primary);
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
@@ -122,7 +122,7 @@
   margin: 0 0 18px;
   padding: 0;
   color: #ffffff;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(30px, 2.45vw, 40px);
   font-weight: 600;
   line-height: 1.25;
@@ -235,7 +235,7 @@
 .CustomerFeedback-form-title {
   margin: 0 0 6px;
   color: #18110b;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: 26px;
   font-weight: 600;
   letter-spacing: -0.3px;
@@ -463,7 +463,7 @@
 .CustomerFeedback-success-title {
   margin: 0 0 10px;
   color: #18110b;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: 26px;
   font-weight: 600;
 }

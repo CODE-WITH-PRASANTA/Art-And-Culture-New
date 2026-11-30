@@ -20,7 +20,7 @@
   background-color: var(--blog-bg);
   min-height: 100vh;
   color: var(--blog-ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-family: var(--font-family-primary);
   padding-bottom: 80px;
 }
 
@@ -165,7 +165,7 @@
 
 /* Article Title */
 .BlogDetails-title {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(26px, 3.2vw, 38px);
   font-weight: 800;
   line-height: 1.25;
@@ -393,7 +393,7 @@
 
 .BlogDetails-rich-html h2,
 .BlogDetails-rich-html h3 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   color: var(--blog-ink);
   margin: 32px 0 14px 0;
 }
@@ -418,7 +418,7 @@
 }
 
 .BlogDetails-quote p {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 19px;
   font-style: italic;
   line-height: 1.55;
@@ -930,7 +930,7 @@
 
 .BlogDetails-widget-title {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 19px;
   font-weight: 700;
   color: var(--blog-ink);
@@ -1207,7 +1207,7 @@
 
 .BlogDetails-promo-card h4 {
   margin: 0 0 8px 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 18px;
   color: #ffffff;
   line-height: 1.35;

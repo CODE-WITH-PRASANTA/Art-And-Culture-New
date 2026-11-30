@@ -1,0 +1,712 @@
+/* =========================================
+   ART SUBCATAGORY - ROOT & THEME
+   Font: Arial
+========================================= */
+
+.ArtSubCatagory {
+  --ArtSub-gold: #b68b59;
+  --ArtSub-gold-dark: #8f683e;
+  --ArtSub-gold-light: #faf3e9;
+  --ArtSub-ink: #302a24;
+  --ArtSub-muted: #8d8377;
+  --ArtSub-border: #eee7dc;
+  --ArtSub-background: #faf9f7;
+  --ArtSub-card-bg: #ffffff;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px;
+
+  color: var(--ArtSub-ink);
+  background: var(--ArtSub-background);
+  font-family: Arial;
+  font-size: 13px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.ArtSubCatagory *,
+.ArtSubCatagory *::before,
+.ArtSubCatagory *::after {
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ArtSubCatagory-header {
+  margin-bottom: 24px;
+}
+
+.ArtSubCatagory-header__eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ArtSub-gold-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.ArtSubCatagory-header h1 {
+  margin: 0 0 6px 0;
+  color: var(--ArtSub-ink);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.ArtSubCatagory-header p {
+  margin: 0;
+  color: var(--ArtSub-muted);
+  font-size: 13.5px;
+}
+
+/* =========================================
+   LAYOUT (2-COLUMN)
+========================================= */
+
+.ArtSubCatagory-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .ArtSubCatagory-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   LEFT PANEL (FORM)
+========================================= */
+
+.ArtSubCatagory-form-panel {
+  background: var(--ArtSub-card-bg);
+  border: 1px solid var(--ArtSub-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(48, 42, 36, 0.04);
+}
+
+.ArtSubCatagory-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ArtSubCatagory-panel-heading__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--ArtSub-gold-light);
+  color: var(--ArtSub-gold-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ArtSubCatagory-panel-heading__eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--ArtSub-gold-dark);
+  text-transform: uppercase;
+}
+
+.ArtSubCatagory-panel-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ArtSub-ink);
+}
+
+.ArtSubCatagory-form-description {
+  margin: 0 0 20px 0;
+  color: var(--ArtSub-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ArtSubCatagory-form__field {
+  margin-bottom: 16px;
+}
+
+.ArtSubCatagory-form__field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ArtSub-ink);
+}
+
+.ArtSubCatagory-form__field label span {
+  color: #c93b2b;
+}
+
+.ArtSubCatagory-form__input-wrap,
+.ArtSubCatagory-form__select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfd8cc;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0 12px;
+  height: 42px;
+  transition: all 0.2s ease;
+}
+
+.ArtSubCatagory-form__input-wrap:focus-within,
+.ArtSubCatagory-form__select-wrap:focus-within {
+  border-color: var(--ArtSub-gold);
+  box-shadow: 0 0 0 3px rgba(182, 139, 89, 0.15);
+}
+
+.ArtSubCatagory-form__input-wrap--error {
+  border-color: #e57373 !important;
+  box-shadow: 0 0 0 3px rgba(229, 115, 115, 0.15) !important;
+}
+
+.ArtSubCatagory-form__input-wrap svg,
+.ArtSubCatagory-form__select-wrap svg {
+  color: var(--ArtSub-muted);
+  flex-shrink: 0;
+}
+
+.ArtSubCatagory-form__input-wrap input,
+.ArtSubCatagory-form__select-wrap select {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--ArtSub-ink);
+  outline: none;
+  font-family: Arial;
+}
+
+.ArtSubCatagory-form__select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.ArtSubCatagory-select-arrow {
+  pointer-events: none;
+  color: var(--ArtSub-muted);
+}
+
+.ArtSubCatagory-form__clear {
+  border: none;
+  background: none;
+  color: var(--ArtSub-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.ArtSubCatagory-form__clear:hover {
+  background: #f0ece5;
+  color: var(--ArtSub-ink);
+}
+
+.ArtSubCatagory-form__textarea-wrap textarea {
+  width: 100%;
+  border: 1px solid #dfd8cc;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ArtSub-ink);
+  font-family: Arial;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ArtSubCatagory-form__textarea-wrap textarea:focus {
+  border-color: var(--ArtSub-gold);
+  box-shadow: 0 0 0 3px rgba(182, 139, 89, 0.15);
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.ArtSubCatagory-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+}
+
+.ArtSubCatagory-alert strong {
+  display: block;
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+
+.ArtSubCatagory-alert p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ArtSubCatagory-alert--error {
+  background: #fdf2f2;
+  border: 1px solid #f8b4b4;
+  color: #9b1c1c;
+}
+
+.ArtSubCatagory-alert--error svg {
+  color: #c81e1e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ArtSubCatagory-alert--success {
+  background: #f3faf7;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.ArtSubCatagory-alert--success svg {
+  color: #059669;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.ArtSubCatagory-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  font-family: Arial;
+}
+
+.ArtSubCatagory-button--primary {
+  background: var(--ArtSub-gold-dark);
+  color: #ffffff;
+}
+
+.ArtSubCatagory-button--primary:hover:not(:disabled) {
+  background: #78552f;
+}
+
+.ArtSubCatagory-button--secondary {
+  background: #f4efe9;
+  color: var(--ArtSub-ink);
+  border-color: #dfd8cc;
+}
+
+.ArtSubCatagory-button--secondary:hover:not(:disabled) {
+  background: #ebe4da;
+}
+
+.ArtSubCatagory-button--danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.ArtSubCatagory-button--danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.ArtSubCatagory-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ArtSubCatagory-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* =========================================
+   RIGHT PANEL (TABLE & FILTER)
+========================================= */
+
+.ArtSubCatagory-table-panel {
+  background: var(--ArtSub-card-bg);
+  border: 1px solid var(--ArtSub-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(48, 42, 36, 0.04);
+}
+
+.ArtSubCatagory-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ArtSub-border);
+}
+
+.ArtSubCatagory-table-header h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ArtSub-ink);
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.ArtSubCatagory-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  background: var(--ArtSub-gold-light);
+  color: var(--ArtSub-gold-dark);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ArtSubCatagory-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ArtSubCatagory-filter-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #dfd8cc;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.ArtSubCatagory-filter-select select {
+  border: none;
+  background: none;
+  padding: 0 20px 0 8px;
+  font-size: 12.5px;
+  color: var(--ArtSub-ink);
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  font-family: Arial;
+}
+
+.ArtSubCatagory-filter-arrow {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+  color: var(--ArtSub-muted);
+}
+
+.ArtSubCatagory-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #dfd8cc;
+  border-radius: 8px;
+  background: #ffffff;
+  width: 220px;
+}
+
+.ArtSubCatagory-search input {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 0 6px;
+  font-size: 12.5px;
+  color: var(--ArtSub-ink);
+  outline: none;
+  font-family: Arial;
+}
+
+.ArtSubCatagory-search-clear {
+  border: none;
+  background: none;
+  color: var(--ArtSub-muted);
+  cursor: pointer;
+  padding: 2px;
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.ArtSubCatagory-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ArtSubCatagory-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ArtSubCatagory-table th {
+  padding: 12px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ArtSub-muted);
+  border-bottom: 2px solid var(--ArtSub-border);
+  background: #fbf9f6;
+}
+
+.ArtSubCatagory-th--actions,
+.ArtSubCatagory-td--actions {
+  text-align: right;
+  width: 90px;
+}
+
+.ArtSubCatagory-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--ArtSub-border);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.ArtSubCatagory-row--selected {
+  background: #fff9f0 !important;
+}
+
+.ArtSubCatagory-cell-title strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ArtSub-ink);
+  margin-bottom: 3px;
+}
+
+.ArtSubCatagory-cell-title small {
+  color: var(--ArtSub-muted);
+  font-size: 11.5px;
+  display: block;
+}
+
+.ArtSubCatagory-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #f4efe9;
+  border: 1px solid #e2dacd;
+  color: #64492e;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ArtSubCatagory-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ArtSubCatagory-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ArtSubCatagory-status-badge--active {
+  background: #eff8ef;
+  color: #1b7a3e;
+  border: 1px solid #bbf0c1;
+}
+
+.ArtSubCatagory-status-badge--inactive {
+  background: #fdf2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.ArtSubCatagory-date {
+  color: var(--ArtSub-muted);
+  font-size: 12px;
+}
+
+.ArtSubCatagory-td--actions {
+  white-space: nowrap;
+}
+
+.ArtSubCatagory-action-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #dfd8cc;
+  background: #ffffff;
+  color: var(--ArtSub-ink);
+  cursor: pointer;
+  margin-left: 5px;
+  transition: all 0.2s ease;
+}
+
+.ArtSubCatagory-action-btn:hover {
+  background: #faf3e9;
+  color: var(--ArtSub-gold-dark);
+}
+
+.ArtSubCatagory-action-btn--delete:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+/* =========================================
+   EMPTY & LOADING STATES
+========================================= */
+
+.ArtSubCatagory-loading,
+.ArtSubCatagory-empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--ArtSub-muted);
+}
+
+.ArtSubCatagory-empty h3 {
+  margin: 12px 0 6px 0;
+  font-size: 16px;
+  color: var(--ArtSub-ink);
+}
+
+.ArtSubCatagory-spin {
+  animation: artSubSpin 1s linear infinite;
+}
+
+@keyframes artSubSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   MODAL
+========================================= */
+
+.ArtSubCatagory-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.ArtSubCatagory-modal {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 440px;
+  padding: 26px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ArtSubCatagory-modal__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px auto;
+}
+
+.ArtSubCatagory-modal h3 {
+  margin: 0 0 8px 0;
+  font-size: 19px;
+  color: var(--ArtSub-ink);
+}
+
+.ArtSubCatagory-modal p {
+  color: var(--ArtSub-muted);
+  font-size: 13.5px;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.ArtSubCatagory-modal__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* TAB NAVIGATION */
+.ArtSubCatagory-tabs-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ArtSubCatagory-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-family: Arial;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ArtSubCatagory-tab-btn:hover {
+  background: #f9fafb;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+.ArtSubCatagory-tab-btn--active {
+  background: linear-gradient(135deg, #b68b59, #8f683e);
+  color: #ffffff;
+  border-color: #8f683e;
+  box-shadow: 0 2px 6px rgba(143, 104, 62, 0.2);
+}

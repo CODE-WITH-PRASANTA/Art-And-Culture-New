@@ -7,6 +7,21 @@ const enquirySchema = new mongoose.Schema(
       required: [true, "Name is required"],
       trim: true,
     },
+    firstName: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    lastName: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    enquiryType: {
+      type: String,
+      enum: ["Artiste", "Customer", "Wholesaler", "General"],
+      default: "Customer",
+    },
     email: {
       type: String,
       required: [true, "Email is required"],

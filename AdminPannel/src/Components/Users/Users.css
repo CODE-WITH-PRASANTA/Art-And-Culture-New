@@ -21,7 +21,7 @@
   padding: 30px;
   color: var(--Users-text);
   background: var(--Users-bg);
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", Arial;
   box-sizing: border-box;
 }
 

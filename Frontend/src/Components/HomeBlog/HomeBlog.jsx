@@ -183,6 +183,13 @@ const HomeBlog = () => {
           });
 
           setArticles(mapped);
+        } else if (
+          isMounted &&
+          data.success &&
+          Array.isArray(data.blogs) &&
+          data.blogs.length === 0
+        ) {
+          setArticles([]);
         }
       } catch (err) {
         console.error("Failed to fetch blogs for Latest Article:", err);

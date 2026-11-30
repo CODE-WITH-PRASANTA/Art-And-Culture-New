@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const subCategoryRoutes = require("./subCategoryRoutes");
 const {
   getCategories,
   getCategoryById,
@@ -7,6 +8,9 @@ const {
   updateCategory,
   deleteCategory,
 } = require("../controllers/categoryController");
+
+// Nested route: /api/categories/:categoryId/subcategories
+router.use("/:categoryId/subcategories", subCategoryRoutes);
 
 // /api/categories
 router

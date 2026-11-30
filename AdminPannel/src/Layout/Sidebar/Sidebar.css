@@ -30,7 +30,7 @@
   border-right: 1px solid var(--rp-border);
   box-shadow: 8px 0 35px rgba(45, 36, 27, 0.035);
 
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, "Segoe UI", Arial;
 
   transition:
     width 0.3s ease,

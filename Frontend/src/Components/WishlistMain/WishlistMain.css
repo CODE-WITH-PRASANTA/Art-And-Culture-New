@@ -1,5 +1,4 @@
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap");
 
 .WishlistMain {
   --WishlistMain-gold: #bd7919;
@@ -19,7 +18,7 @@
     ),
     #fff;
   color: var(--WishlistMain-ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-family-primary);
   box-sizing: border-box;
 }
 
@@ -190,7 +189,7 @@
 
 .WishlistMain-count h2 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 19px;
   font-weight: 500;
 }
@@ -368,7 +367,7 @@
   border: 0;
   background: transparent;
   color: var(--WishlistMain-ink);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(15px, 1.5vw, 20px);
   font-weight: 500;
   line-height: 1.4;
@@ -407,7 +406,7 @@
 .WishlistMain-price {
   display: block;
   color: var(--WishlistMain-gold);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 21px;
   font-weight: 600;
   line-height: 1.35;
@@ -575,7 +574,7 @@
 
 .WishlistMain-footerText h3 {
   margin: 0 0 4px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 17px;
   font-weight: 500;
 }
@@ -656,7 +655,7 @@
 
 .WishlistMain-empty h3 {
   margin: 0 0 9px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 23px;
   font-weight: 500;
 }

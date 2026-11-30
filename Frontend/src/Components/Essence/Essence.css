@@ -14,7 +14,7 @@
   background: #ffffff;
   color: var(--Essence-text);
 
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-family-primary);
   box-sizing: border-box;
 }
 
@@ -142,7 +142,7 @@
 .Essence-stat-number {
   color: #171717;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(25px, 2.2vw, 37px);
   font-weight: 600;
   line-height: 1.1;
@@ -181,7 +181,7 @@
 
   color: #171717;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(30px, 2.35vw, 39px);
   font-weight: 600;
   line-height: 1.2;
@@ -279,7 +279,7 @@
   border-left: 3px solid var(--Essence-green);
 
   color: #171717;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: 16.5px;
   font-style: italic;
   font-weight: 500;

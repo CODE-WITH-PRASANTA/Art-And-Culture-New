@@ -19,6 +19,26 @@ const signatureSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const sizeVariantSchema = new mongoose.Schema(
+  {
+    sizeLabel: { type: String, required: true, trim: true },
+    price: { type: Number, required: true, min: 0 },
+    discount: { type: Number, default: 0, min: 0, max: 100 },
+    stockQuantity: { type: Number, default: 0, min: 0 },
+    sku: { type: String, trim: true, default: "" },
+  },
+  { _id: true }
+);
+
+const bulkDiscountTierSchema = new mongoose.Schema(
+  {
+    minQty: { type: Number, required: true, min: 2 },
+    maxQty: { type: Number, default: null },
+    discountPercent: { type: Number, required: true, min: 0, max: 95 },
+  },
+  { _id: false }
+);
+
 const artSchema = new mongoose.Schema(
   {
     artNo: {
@@ -42,6 +62,11 @@ const artSchema = new mongoose.Schema(
       required: [true, "Category is required"],
       trim: true,
     },
+    subCategory: {
+      type: String,
+      trim: true,
+      default: "",
+    },
     artistName: {
       type: String,
       required: [true, "Artist name is required"],
@@ -62,6 +87,18 @@ const artSchema = new mongoose.Schema(
       type: Number,
       default: 1,
       min: [0, "Stock cannot be negative"],
+    },
+    hasMultipleSizes: {
+      type: Boolean,
+      default: false,
+    },
+    sizeVariants: {
+      type: [sizeVariantSchema],
+      default: [],
+    },
+    bulkDiscounts: {
+      type: [bulkDiscountTierSchema],
+      default: [],
     },
     tags: [
       {

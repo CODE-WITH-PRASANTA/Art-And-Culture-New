@@ -1,5 +1,4 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap");
 
 /* =========================================
    ART & CULTURE - PREMIUM FOOTER
@@ -19,7 +18,7 @@
   position: relative;
   width: 100%;
   color: var(--Footer-heading);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-family-primary);
 
   background:
     radial-gradient(
@@ -147,86 +146,116 @@
   text-decoration: none;
 }
 
-/* Logo badge */
+/* Circular logo emblem with premium orbit rings (matching Navbar design) */
 
-.Footer-logo-badge {
+.Footer-logo-emblem {
+  --logo-size: 72px;
+
   position: relative;
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
 
-  width: 74px;
-  height: 74px;
-  padding: 2px;
-
-  background: linear-gradient(
-    145deg,
-    var(--Footer-gold-light),
-    var(--Footer-gold-dark),
-    #5e3b0c
-  );
-
-  border-radius: 19px;
-
-  box-shadow:
-    0 14px 30px -10px rgba(0, 0, 0, 0.7),
-    0 0 25px rgba(212, 161, 74, 0.2);
-
-  overflow: hidden;
-
-  transition:
-    transform 0.4s var(--Footer-ease),
-    box-shadow 0.4s var(--Footer-ease);
+  width: calc(var(--logo-size) + 26px);
+  height: calc(var(--logo-size) + 26px);
+  flex: 0 0 auto;
 }
 
-.Footer-logo-badge::before {
-  content: "";
+.Footer-logo-ring {
   position: absolute;
-  inset: 2px;
-
-  background: linear-gradient(
-    160deg,
-    #1f1812,
-    #0d0a08
-  );
-
-  border-radius: 17px;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.Footer-logo:hover .Footer-logo-badge {
-  transform: translateY(-4px);
+.Footer-logo-ring--outer {
+  inset: 0;
+  border: 1px dashed rgba(212, 163, 89, 0.55);
+  animation: footerRingClockwise 12s linear infinite;
+}
+
+.Footer-logo-ring--inner {
+  inset: 5px;
+  border: 1.5px solid rgba(212, 163, 89, 0.22);
+  border-top-color: #d4a359;
+  border-right-color: rgba(212, 163, 89, 0.6);
+  animation: footerRingCounter 2.2s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+}
+
+.Footer-logo-circle {
+  position: relative;
+  z-index: 2;
+  display: block;
+
+  width: var(--logo-size);
+  height: var(--logo-size);
+
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1a1209;
 
   box-shadow:
-    0 18px 35px rgba(0, 0, 0, 0.6),
-    0 0 30px rgba(212, 161, 74, 0.35);
+    0 0 0 2px rgba(212, 163, 89, 0.35),
+    0 0 20px rgba(212, 163, 89, 0.35),
+    0 8px 18px rgba(0, 0, 0, 0.5);
+
+  animation: footerLogoBreath 3s ease-in-out infinite;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
 }
 
-.Footer-logo-mark {
-  position: relative;
-  z-index: 1;
-
-  display: block;
-  width: 53px;
-  height: 53px;
-
-  background: linear-gradient(
-    140deg,
-    #fbe7b4,
-    var(--Footer-gold),
-    var(--Footer-gold-dark)
-  );
-
-  -webkit-mask: var(--footer-logo) center / contain no-repeat;
-  mask: var(--footer-logo) center / contain no-repeat;
-}
-
-.Footer-logo-mark img {
+.Footer-logo-circle img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  opacity: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.Footer-logo:hover .Footer-logo-circle {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 2.5px rgba(212, 163, 89, 0.6),
+    0 0 28px rgba(212, 163, 89, 0.55),
+    0 10px 22px rgba(0, 0, 0, 0.6);
+}
+
+.Footer-logo:hover .Footer-logo-ring--inner {
+  animation-duration: 1.2s;
+}
+
+@keyframes footerRingClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes footerRingCounter {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes footerLogoBreath {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(212, 163, 89, 0.3),
+      0 0 16px rgba(212, 163, 89, 0.28),
+      0 8px 18px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(212, 163, 89, 0.55),
+      0 0 28px rgba(212, 163, 89, 0.5),
+      0 8px 18px rgba(0, 0, 0, 0.55);
+  }
 }
 
 .Footer-logo-text {
@@ -237,7 +266,7 @@
 
 .Footer-logo-text strong {
   color: var(--Footer-heading);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
 
   font-size: 27px;
   font-weight: 700;
@@ -349,7 +378,7 @@
 
   color: var(--Footer-heading);
 
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 23px;
   font-weight: 700;
 }
@@ -459,7 +488,7 @@
 
   color: var(--Footer-heading);
 
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 24px;
   font-weight: 700;
   line-height: 1.4;
@@ -724,15 +753,14 @@
     margin-bottom: 20px;
   }
 
-  .Footer-logo-badge {
-    width: 62px;
-    height: 62px;
-    border-radius: 16px;
+  .Footer-logo-emblem {
+    --logo-size: 58px;
+    width: calc(var(--logo-size) + 20px);
+    height: calc(var(--logo-size) + 20px);
   }
 
-  .Footer-logo-mark {
-    width: 44px;
-    height: 44px;
+  .Footer-logo-ring--inner {
+    inset: 4px;
   }
 
   .Footer-logo-text strong {

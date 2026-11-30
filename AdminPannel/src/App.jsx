@@ -14,9 +14,11 @@ import { clearAdminSession } from "./utils/adminAuth";
 import ArtPosting from "./Components/ArtPosting/ArtPosting";
 import ArtManage from "./Components/ArtManage/ArtManage";
 import ArtCatagory from "./Components/ArtCatagory/ArtCatagory";
+import ArtSubCatagory from "./Components/ArtSubCatagory/ArtSubCatagory";
 import Gallary from "./Components/Gallary/Gallary";
 import Order from "./Components/Order/Order";
 import Coupons from "./Components/Coupons/Coupons";
+import ShippingManagement from "./Components/ShippingManagement/ShippingManagement";
 import Users from "./Components/Users/Users";
 import EnquiryManagement from "./Components/EnquiryManagement/EnquiryManagement";
 import BlogManagement from "./Components/BlogManagement/BlogManagement";
@@ -68,8 +70,14 @@ const App = () => {
               element={<ArtCatagory />}
             />
 
+            <Route
+              path="/art-management/subcategory-manage"
+              element={<ArtSubCatagory />}
+            />
+
             <Route path="/gallery" element={<Gallary />} />
             <Route path="/orders" element={<Order />} />
+            <Route path="/shipping-management" element={<ShippingManagement />} />
             <Route path="/coupons" element={<Coupons />} />
             <Route path="/users" element={<Users />} />
 

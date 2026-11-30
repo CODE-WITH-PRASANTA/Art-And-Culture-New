@@ -9,7 +9,7 @@
 }
 
 .Coupons-title {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-primary);
   font-size: 2.5rem;
   color: hsl(210, 40%, 20%);
 }

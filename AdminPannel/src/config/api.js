@@ -5,7 +5,9 @@ export const API_BASE_URL =
 
 export const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
 export const CATEGORIES_API_URL = `${API_BASE_URL}/api/categories`;
+export const SUBCATEGORIES_API_URL = `${API_BASE_URL}/api/subcategories`;
 export const COUPONS_API_URL = `${API_BASE_URL}/api/coupons`;
+export const SHIPPING_API_URL = `${API_BASE_URL}/api/shipping`;
 export const GALLERY_API_URL = `${API_BASE_URL}/api/gallery`;
 export const BLOGS_API_URL = `${API_BASE_URL}/api/blogs`;
 export const AUTH_API_URL = `${API_BASE_URL}/api/auth`;

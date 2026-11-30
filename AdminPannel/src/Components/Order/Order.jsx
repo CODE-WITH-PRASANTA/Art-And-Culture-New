@@ -1447,11 +1447,17 @@ const Order = () => {
                     key={`${selectedOrder.id}-detail-${index}`}
                   >
                     <img src={formatImageUrl(product.image)} alt={product.name} />
-                    <div style={{ display: "flex", flexDirection: "column" }}>
-                      <span>{product.name}</span>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      <span>
+                        {product.name}
+                        {product.sizeLabel ? ` (${product.sizeLabel})` : ""}
+                      </span>
                       {product.price > 0 && (
                         <small style={{ color: "#8c5b0c", fontSize: "11px" }}>
                           Qty: {product.quantity || 1} × {formatCurrency(product.price)}
+                          {product.bulkDiscountPercent > 0
+                            ? ` • Bulk -${product.bulkDiscountPercent}%`
+                            : ""}
                         </small>
                       )}
                     </div>

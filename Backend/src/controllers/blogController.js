@@ -351,10 +351,20 @@ exports.getBlogBySlugOrId = async (req, res) => {
  */
 exports.updateBlog = async (req, res) => {
   try {
-    const { id } = req.params;
+    const id = req.params.slugOrId || req.params.id;
     const body = req.body;
 
-    const existingBlog = await Blog.findById(id);
+    let existingBlog = null;
+    if (/^[0-9a-fA-F]{24}$/.test(id)) {
+      existingBlog = await Blog.findById(id);
+    }
+    if (!existingBlog) {
+      existingBlog = await Blog.findOne({ slug: String(id).toLowerCase() });
+    }
+    if (!existingBlog) {
+      existingBlog = await Blog.findOne({ blogCode: String(id).toUpperCase() });
+    }
+
     if (!existingBlog) {
       return res.status(404).json({
         success: false,
@@ -445,9 +455,19 @@ exports.updateBlog = async (req, res) => {
  */
 exports.deleteBlog = async (req, res) => {
   try {
-    const { id } = req.params;
+    const id = req.params.slugOrId || req.params.id;
 
-    const blog = await Blog.findById(id);
+    let blog = null;
+    if (/^[0-9a-fA-F]{24}$/.test(id)) {
+      blog = await Blog.findById(id);
+    }
+    if (!blog) {
+      blog = await Blog.findOne({ slug: String(id).toLowerCase() });
+    }
+    if (!blog) {
+      blog = await Blog.findOne({ blogCode: String(id).toUpperCase() });
+    }
+
     if (!blog) {
       return res.status(404).json({
         success: false,
@@ -474,7 +494,7 @@ exports.deleteBlog = async (req, res) => {
       blog.bodyImages.forEach(removeLocalFile);
     }
 
-    await Blog.findByIdAndDelete(id);
+    await Blog.findByIdAndDelete(blog._id);
 
     res.status(200).json({
       success: true,

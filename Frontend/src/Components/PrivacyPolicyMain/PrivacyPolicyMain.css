@@ -32,7 +32,7 @@
   );
 
   color: var(--PrivacyPolicyMain-text);
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-family-primary);
 }
 
 .PrivacyPolicyMain *,
@@ -166,7 +166,7 @@
 .PrivacyPolicyMain__title {
   margin: 0;
   color: #292219;
-  font-family: "Georgia", "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: clamp(21px, 2.2vw, 27px);
   font-weight: 700;
   line-height: 1.25;
@@ -307,7 +307,7 @@
   color: #fffaf1;
   background: linear-gradient(145deg, #b5782b, #935713);
 
-  font-family: "Georgia", "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: 9px;
   font-weight: 700;
 
@@ -360,7 +360,7 @@
 .PrivacyPolicyMain__itemTitle {
   display: block;
   color: #302820;
-  font-family: "Georgia", "Times New Roman", serif;
+  font-family: var(--font-family-primary);
   font-size: 13px;
   font-weight: 700;
   line-height: 1.35;
@@ -527,7 +527,7 @@
   border-radius: 50%;
 
   color: var(--PrivacyPolicyMain-gold-dark);
-  font-family: Georgia, serif;
+  font-family: var(--font-family-primary);
   font-size: 12px;
   font-weight: 700;
 }

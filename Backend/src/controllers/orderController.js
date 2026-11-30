@@ -49,6 +49,8 @@ exports.getAllOrders = async (req, res) => {
         image: item.image || "",
         price: item.price || 0,
         quantity: item.quantity || 1,
+        sizeLabel: item.sizeLabel || "",
+        bulkDiscountPercent: item.bulkDiscountPercent || 0,
       }));
 
       const itemCount = (o.items || []).reduce(

@@ -21,7 +21,7 @@
   color: var(--ArtPosting-ink);
   background: var(--ArtPosting-bg);
 
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, "Segoe UI", Arial;
   font-size: 13px;
   line-height: 1.5;
 
@@ -2771,3 +2771,157 @@
   color: #82776a;
 }
 
+
+/* =====================================================
+   SIZE VARIANTS & BULK DISCOUNT TIERS (ADMIN ART POSTING)
+   ===================================================== */
+
+.ArtPosting-variant-toggle {
+  margin-bottom: 16px;
+}
+
+.ArtPosting-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: Arial;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2d2419;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #faf7f2;
+  border: 1px solid #e6dccf;
+}
+
+.ArtPosting-checkbox-label input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #8f683e;
+  cursor: pointer;
+}
+
+.ArtPosting-variants-box,
+.ArtPosting-bulk-box {
+  background: #fdfbf8;
+  border: 1px solid #e7dfd3;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.ArtPosting-bulk-box {
+  margin-top: 18px;
+  margin-bottom: 0;
+}
+
+.ArtPosting-variants-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: Arial;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #3a2d1f;
+}
+
+.ArtPosting-bulk-hint {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.ArtPosting-add-row-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #8f683e;
+  background: linear-gradient(135deg, #b68b59, #8f683e);
+  color: #ffffff;
+  font-family: Arial;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.ArtPosting-add-row-btn:hover {
+  opacity: 0.92;
+}
+
+.ArtPosting-variants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ArtPosting-variant-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.9fr 0.9fr 0.9fr auto;
+  gap: 10px;
+  align-items: end;
+  padding: 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ece4d8;
+}
+
+.ArtPosting-bulk-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  padding: 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ece4d8;
+}
+
+.ArtPosting-variant-final {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #f5f0e8;
+  font-family: Arial;
+  font-size: 13px;
+  font-weight: 700;
+  color: #79552f;
+}
+
+.ArtPosting-remove-row-btn {
+  height: 40px;
+  width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ArtPosting-remove-row-btn:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.ArtPosting-remove-row-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .ArtPosting-variant-row,
+  .ArtPosting-bulk-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

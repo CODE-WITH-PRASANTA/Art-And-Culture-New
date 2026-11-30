@@ -9,7 +9,7 @@
   overflow-x: clip;
   background: #ffffff;
   color: #102d49;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-family-primary);
   -webkit-font-smoothing: antialiased;
 }
 

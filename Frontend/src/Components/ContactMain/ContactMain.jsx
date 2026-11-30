@@ -87,16 +87,45 @@ const details = [
   },
 ];
 
-const initialValues = { name: "", email: "", phone: "", subject: "", message: "" };
+const ROLE_CONFIG = {
+  Artiste: {
+    label: "Why do you want to join us / Artiste Experience details",
+    placeholder: "Share your creative background, skills, or portfolio details...",
+    submitLabel: "Submit Artiste Application",
+    category: "Artiste Application",
+  },
+  Customer: {
+    label: "How can we help you? / Enquiry Details",
+    placeholder: "Share your questions about artworks, orders, framing, or custom requests...",
+    submitLabel: "Submit Customer Enquiry",
+    category: "Customer Enquiry",
+  },
+  Wholesaler: {
+    label: "Business Details & Wholesale Requirements",
+    placeholder: "Share your business/gallery name, bulk quantity requirements, or partnership details...",
+    submitLabel: "Submit Wholesaler Enquiry",
+    category: "Wholesaler Enquiry",
+  },
+};
+
+const initialValues = {
+  enquiryType: "Artiste",
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  message: "",
+};
 
 const validate = (values) => {
   const errors = {};
-  if (!values.name.trim()) errors.name = "Please enter your name.";
-  if (!values.email.trim()) errors.email = "Please enter your email.";
+  if (!values.firstName.trim()) errors.firstName = "Please enter your first name.";
+  if (!values.lastName.trim()) errors.lastName = "Please enter your last name.";
+  if (!values.email.trim()) errors.email = "Please enter your email address.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
-    errors.email = "Please enter a valid email.";
-  if (!values.subject.trim()) errors.subject = "Please add a subject.";
-  if (!values.message.trim()) errors.message = "Please write a message.";
+    errors.email = "Please enter a valid email address.";
+  if (!values.phone.trim()) errors.phone = "Please enter your phone number.";
+  if (!values.message.trim()) errors.message = "Please provide the required details.";
   return errors;
 };
 
@@ -150,14 +179,21 @@ const ContactMain = ({ onSubmit }) => {
       if (onSubmit) {
         await onSubmit(values);
       } else {
+        const fullName = `${values.firstName.trim()} ${values.lastName.trim()}`.trim();
+        const roleMeta = ROLE_CONFIG[values.enquiryType] || ROLE_CONFIG.Customer;
+
         const response = await fetch(ENQUIRIES_API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            name: values.name.trim(),
+            name: fullName,
+            firstName: values.firstName.trim(),
+            lastName: values.lastName.trim(),
+            enquiryType: values.enquiryType,
             email: values.email.trim(),
-            phone: (values.phone || "").trim(),
-            subject: values.subject.trim(),
+            phone: values.phone.trim(),
+            category: roleMeta.category,
+            subject: `${roleMeta.category} — ${fullName}`,
             message: values.message.trim(),
             source: "Website",
           }),
@@ -168,7 +204,7 @@ const ContactMain = ({ onSubmit }) => {
           throw new Error(data.message || "Failed to submit enquiry.");
         }
       }
-      setValues(initialValues);
+      setValues({ ...initialValues, enquiryType: values.enquiryType });
       setStatus("sent");
     } catch (error) {
       console.error("Enquiry submission error:", error);
@@ -235,43 +271,92 @@ const ContactMain = ({ onSubmit }) => {
 
         {/* ---------------- Form ---------------- */}
         <form className="ContactMain-form" onSubmit={handleSubmit} noValidate>
+          {/* Role Switcher */}
+          <div className="ContactMain-roleGroup" role="radiogroup" aria-label="Select enquiry type">
+            {["Artiste", "Customer", "Wholesaler"].map((role) => (
+              <label
+                key={role}
+                className={`ContactMain-roleOption ${
+                  values.enquiryType === role ? "ContactMain-roleOption--active" : ""
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="enquiryType"
+                  value={role}
+                  checked={values.enquiryType === role}
+                  onChange={handleChange}
+                  className="ContactMain-roleRadio"
+                />
+                <span className="ContactMain-roleCircle" aria-hidden="true" />
+                <span className="ContactMain-roleText">{role}</span>
+              </label>
+            ))}
+          </div>
+
           <div className="ContactMain-row">
-            <div
-              className="ContactMain-field"
-              style={{ "--delay": "0.7s" }}
-            >
+            <div className="ContactMain-field" style={{ "--delay": "0.7s" }}>
+              <label className="ContactMain-fieldLabel" htmlFor="ContactMain-firstName">
+                First Name
+              </label>
               <input
+                id="ContactMain-firstName"
                 className={`ContactMain-input ${
-                  errors.name ? "ContactMain-inputError" : ""
+                  errors.firstName ? "ContactMain-inputError" : ""
                 }`}
                 type="text"
-                name="name"
-                placeholder="Your Name *"
-                aria-label="Your name"
-                autoComplete="name"
-                value={values.name}
+                name="firstName"
+                placeholder="Enter first name"
+                autoComplete="given-name"
+                value={values.firstName}
                 onChange={handleChange}
-                aria-invalid={Boolean(errors.name)}
+                aria-invalid={Boolean(errors.firstName)}
               />
-              {errors.name && (
+              {errors.firstName && (
                 <span className="ContactMain-error" role="alert">
-                  {errors.name}
+                  {errors.firstName}
                 </span>
               )}
             </div>
 
-            <div
-              className="ContactMain-field"
-              style={{ "--delay": "0.8s" }}
-            >
+            <div className="ContactMain-field" style={{ "--delay": "0.75s" }}>
+              <label className="ContactMain-fieldLabel" htmlFor="ContactMain-lastName">
+                Last Name
+              </label>
               <input
+                id="ContactMain-lastName"
+                className={`ContactMain-input ${
+                  errors.lastName ? "ContactMain-inputError" : ""
+                }`}
+                type="text"
+                name="lastName"
+                placeholder="Enter last name"
+                autoComplete="family-name"
+                value={values.lastName}
+                onChange={handleChange}
+                aria-invalid={Boolean(errors.lastName)}
+              />
+              {errors.lastName && (
+                <span className="ContactMain-error" role="alert">
+                  {errors.lastName}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="ContactMain-row">
+            <div className="ContactMain-field" style={{ "--delay": "0.8s" }}>
+              <label className="ContactMain-fieldLabel" htmlFor="ContactMain-email">
+                Email Address
+              </label>
+              <input
+                id="ContactMain-email"
                 className={`ContactMain-input ${
                   errors.email ? "ContactMain-inputError" : ""
                 }`}
                 type="email"
                 name="email"
-                placeholder="Your Email *"
-                aria-label="Your email"
+                placeholder="Enter email address"
                 autoComplete="email"
                 value={values.email}
                 onChange={handleChange}
@@ -283,56 +368,43 @@ const ContactMain = ({ onSubmit }) => {
                 </span>
               )}
             </div>
-          </div>
 
-          <div className="ContactMain-row">
-            <div
-              className="ContactMain-field"
-              style={{ "--delay": "0.85s" }}
-            >
+            <div className="ContactMain-field" style={{ "--delay": "0.85s" }}>
+              <label className="ContactMain-fieldLabel" htmlFor="ContactMain-phone">
+                Phone Number
+              </label>
               <input
-                className="ContactMain-input"
+                id="ContactMain-phone"
+                className={`ContactMain-input ${
+                  errors.phone ? "ContactMain-inputError" : ""
+                }`}
                 type="tel"
                 name="phone"
-                placeholder="Phone Number (Optional)"
-                aria-label="Phone Number"
-                value={values.phone || ""}
+                placeholder="Enter phone number"
+                autoComplete="tel"
+                value={values.phone}
                 onChange={handleChange}
+                aria-invalid={Boolean(errors.phone)}
               />
-            </div>
-
-            <div
-              className="ContactMain-field"
-              style={{ "--delay": "0.9s" }}
-            >
-              <input
-                className={`ContactMain-input ${
-                  errors.subject ? "ContactMain-inputError" : ""
-                }`}
-                type="text"
-                name="subject"
-                placeholder="Subject *"
-                aria-label="Subject"
-                value={values.subject}
-                onChange={handleChange}
-                aria-invalid={Boolean(errors.subject)}
-              />
-              {errors.subject && (
+              {errors.phone && (
                 <span className="ContactMain-error" role="alert">
-                  {errors.subject}
+                  {errors.phone}
                 </span>
               )}
             </div>
           </div>
 
-          <div className="ContactMain-field" style={{ "--delay": "1s" }}>
+          <div className="ContactMain-field" style={{ "--delay": "0.95s" }}>
+            <label className="ContactMain-fieldLabel" htmlFor="ContactMain-message">
+              {(ROLE_CONFIG[values.enquiryType] || ROLE_CONFIG.Customer).label}
+            </label>
             <textarea
+              id="ContactMain-message"
               className={`ContactMain-input ContactMain-textarea ${
                 errors.message ? "ContactMain-inputError" : ""
               }`}
               name="message"
-              placeholder="Your Message *"
-              aria-label="Your message"
+              placeholder={(ROLE_CONFIG[values.enquiryType] || ROLE_CONFIG.Customer).placeholder}
               rows={5}
               value={values.message}
               onChange={handleChange}
@@ -345,21 +417,22 @@ const ContactMain = ({ onSubmit }) => {
             )}
           </div>
 
-          <button
-            className="ContactMain-button"
-            type="submit"
-            disabled={status === "sending"}
-            style={{ "--delay": "1.1s" }}
-          >
-            <span className="ContactMain-buttonLabel">
-              {status === "sending" ? "Sending..." : "Send Message"}
-            </span>
-            {status === "sending" ? (
-              <span className="ContactMain-spinner" aria-hidden="true" />
-            ) : (
-              <SendIcon />
-            )}
-          </button>
+          <div className="ContactMain-submitRow">
+            <button
+              className="ContactMain-submitBtn"
+              type="submit"
+              disabled={status === "sending"}
+            >
+              <span>
+                {status === "sending"
+                  ? "Submitting..."
+                  : (ROLE_CONFIG[values.enquiryType] || ROLE_CONFIG.Customer).submitLabel}
+              </span>
+              {status === "sending" && (
+                <span className="ContactMain-spinner" aria-hidden="true" />
+              )}
+            </button>
+          </div>
 
           <p
             className={`ContactMain-status ${
@@ -369,9 +442,9 @@ const ContactMain = ({ onSubmit }) => {
             aria-live="polite"
           >
             {status === "sent" &&
-              "Thank you! Your message has been sent. We will reply soon."}
+              `Thank you! Your ${values.enquiryType} submission has been sent to our admin team. We will get back to you soon.`}
             {status === "failed" &&
-              "Sorry, something went wrong. Please try again."}
+              "Sorry, something went wrong while submitting. Please try again."}
           </p>
         </form>
 

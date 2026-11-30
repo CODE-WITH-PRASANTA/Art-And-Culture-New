@@ -22,7 +22,7 @@
   color: var(--ArtCatagory-ink);
   background: var(--ArtCatagory-background);
 
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, "Segoe UI", Arial;
   font-size: 13px;
   line-height: 1.5;
 
@@ -1438,3 +1438,39 @@
 }
 
 
+
+/* TAB NAVIGATION */
+.ArtCatagory-tabs-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ArtCatagory-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-family: Arial;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ArtCatagory-tab-btn:hover {
+  background: #f9fafb;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+.ArtCatagory-tab-btn--active {
+  background: linear-gradient(135deg, #b68b59, #8f683e);
+  color: #ffffff;
+  border-color: #8f683e;
+  box-shadow: 0 2px 6px rgba(143, 104, 62, 0.2);
+}

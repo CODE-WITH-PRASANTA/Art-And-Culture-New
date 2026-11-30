@@ -33,6 +33,10 @@ const INSTAGRAM_HREF =
 const FACEBOOK_HREF =
   "https://www.facebook.com/profile.php?id=61583903331260&rdid=oXbdhInzY3XxHjIC&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19fpzCPwLG%2F#";
 
+const YOUTUBE_HREF =
+  import.meta.env.VITE_YOUTUBE_URL ||
+  "https://www.youtube.com/@theartandculturehub";
+
 const SHOW_AFTER = 300;
 
 const RING_RADIUS = 24;
@@ -93,6 +97,21 @@ const FacebookIcon = () => (
     aria-hidden="true"
   >
     <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.24-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.3 4.3c-2.3 0-3.88 1.4-3.88 3.98v2.22H7.8v3h2.62V21h3.08Z" />
+  </svg>
+);
+
+const YouTubeIcon = () => (
+  <svg
+    className="FloatingIcons__svg FloatingIcons__svg--yt"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"
+    />
   </svg>
 );
 
@@ -503,6 +522,24 @@ const FloatingIcons = () => {
           title="Follow us on Facebook"
         >
           <FacebookIcon />
+        </a>
+      </div>
+
+      {/* YouTube */}
+
+      <div
+        className="FloatingIcons__item FloatingIcons__item--youtube"
+        style={{ "--enter": 5 }}
+      >
+        <a
+          href={YOUTUBE_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="FloatingIcons__btn FloatingIcons__btn--youtube"
+          aria-label="Subscribe to Art and Culture on YouTube"
+          title="Watch us on YouTube"
+        >
+          <YouTubeIcon />
         </a>
       </div>
     </aside>
