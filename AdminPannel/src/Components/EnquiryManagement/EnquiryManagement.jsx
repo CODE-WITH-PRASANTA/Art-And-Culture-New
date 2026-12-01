@@ -158,7 +158,12 @@ const EnquiryManagement = () => {
         statusFilter === "All" || item.status === statusFilter;
 
       const matchesCategory =
-        categoryFilter === "All" || item.category === categoryFilter;
+        categoryFilter === "All" ||
+        item.enquiryType === categoryFilter ||
+        (categoryFilter === "Artiste" && item.category === "Artiste Application") ||
+        (categoryFilter === "Customer" &&
+          (item.category === "Customer Enquiry" || item.category === "General Inquiry")) ||
+        (categoryFilter === "Wholesaler" && item.category === "Wholesaler Enquiry");
 
       const matchesPriority =
         priorityFilter === "All" || item.priority === priorityFilter;
@@ -871,16 +876,9 @@ const EnquiryManagement = () => {
                 aria-label="Filter by category"
               >
                 <option value="All">All Categories</option>
-                <option value="Artiste Application">Artiste Application</option>
-                <option value="Customer Enquiry">Customer Enquiry</option>
-                <option value="Wholesaler Enquiry">Wholesaler Enquiry</option>
-                <option value="General Inquiry">General Inquiry</option>
-                <option value="Artwork">Artwork</option>
-                <option value="Product Inquiry">Product Inquiry</option>
-                <option value="Order Support">Order Support</option>
-                <option value="Bulk Order">Bulk Order</option>
-                <option value="Workshop">Workshop</option>
-                <option value="Collaboration">Collaboration</option>
+                <option value="Artiste">Artiste</option>
+                <option value="Customer">Customer</option>
+                <option value="Wholesaler">Wholesaler</option>
               </select>
               <FiChevronDown className="EnquiryManagement-filter-chevron" />
             </div>

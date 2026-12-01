@@ -11,51 +11,11 @@ import { API_BASE_URL, ARTS_API_URL } from "../../config/api";
 import { useWishlist } from "../../context/WishlistContext";
 import { useCart, getBulkDiscountPercent } from "../../context/CartContext";
 
-/* =====================================================================
-   PRODUCT DATA TEMPLATE & DEFAULT FALLBACK
-===================================================================== */
-const defaultProduct = {
-  title: "Whispers of Colors in Silent Shadows",
-  artist: "Henri Matisse",
-  price: 34000, // in rupees
-  condition: "New",
-  stock: 3, // max quantity a buyer can add
-  categories: ["Watercolor", "Street Art"],
-  deliveryCharge: 1200,
-  images: [
-    { src: shop1, alt: "Colourful watercolour street with a horse carriage" },
-    { src: shop2, alt: "Artwork detail, view 2" },
-    { src: shop3, alt: "Artwork detail, view 3" },
-    { src: shop4, alt: "Artwork detail, view 4" },
-  ],
-
-  /* ---- Details section ---- */
-  artistInfo: [
-    { label: "Date of Birth and Death", value: "Born on December 31, 1869, and passed away on November 3, 1954" },
-    { label: "Nationality", value: "French" },
-    { label: "Style", value: "Known for bold colour, fluid line and the Fauvist movement" },
-    {
-      label: "Notable Work",
-      value:
-        "“The Dance” (1910), “Woman with a Hat” (1905), and “The Snail” (1953)",
-    },
-  ],
-  artworkInfo: [
-    { label: "Category", value: "Watercolor Painting" },
-    { label: "Size", value: "29.7 x 28 inch (Height x Width)" },
-    { label: "Framing", value: "Not framed" },
-    { label: "Theme", value: "Street scenes and everyday life" },
-    { label: "Signature", value: "Signed by Artist" },
-    { label: "Authenticity", value: "Includes Certificate of Authenticity." },
-  ],
-  narrative:
-    "This artwork often delves into personal and emotional experiences, so these colours capture the depth and complexity of the themes the artist explores.",
-  guidelines: [
-    "Frame the artwork behind UV-protective glass",
-    "Keep the painting away from direct sunlight",
-    "Dust the surface gently with a soft dry brush or cloth",
-  ],
-};
+const CARE_GUIDELINES = [
+  "Frame the artwork behind UV-protective glass",
+  "Keep the painting away from direct sunlight",
+  "Dust the surface gently with a soft dry brush or cloth",
+];
 
 /* ---------------- Helpers ---------------- */
 const formatINR = (value) =>
@@ -372,7 +332,7 @@ const ShopDetailsMain = ({
   const [searchParams] = useSearchParams();
   const artId = artName || searchParams.get("id");
 
-  const [product, setProduct] = useState(defaultProduct);
+  const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const rootRef = useRef(null);
@@ -466,24 +426,19 @@ const ShopDetailsMain = ({
             });
           }
 
-          if (imgs.length === 0) {
-            imgs = defaultProduct.images;
-          }
-
           const loadedProduct = {
-            ...defaultProduct,
             id: art._id || art.id,
             artNo: art.artNo || "ART-EXCLUSIVE",
-            title: art.title || defaultProduct.title,
-            artist: art.artistName || art.artist || defaultProduct.artist,
+            title: art.title || "Untitled Artwork",
+            artist: art.artistName || art.artist || "Unknown Artist",
             price: finalPrice,
             originalPrice: numPrice,
             discount: numDiscount,
             condition: "Original Heritage Artwork",
             stock:
               art.stockQuantity !== undefined
-                ? Math.max(1, Number(art.stockQuantity))
-                : defaultProduct.stock,
+                ? Math.max(0, Number(art.stockQuantity))
+                : 1,
             categories: [art.category, ...(art.tags || [])].filter(Boolean),
             deliveryCharge: 1200,
             images: imgs,
@@ -508,7 +463,7 @@ const ShopDetailsMain = ({
             artistInfo: [
               {
                 label: "Artist Name",
-                value: art.artistName || defaultProduct.artist,
+                value: art.artistName || "Unknown Artist",
               },
               {
                 label: "Artwork Number",
@@ -570,8 +525,8 @@ const ShopDetailsMain = ({
               },
             ],
 
-            narrative: art.description || defaultProduct.narrative,
-            guidelines: defaultProduct.guidelines,
+            narrative: art.description || "",
+            guidelines: CARE_GUIDELINES,
           };
 
           setProduct(loadedProduct);
@@ -688,22 +643,23 @@ const ShopDetailsMain = ({
   };
 
   /* ---------- Size Variant & Bulk Discount Computation ---------- */
+  const safeProduct = product || {};
   const hasVariants =
-    Boolean(product.hasMultipleSizes) &&
-    Array.isArray(product.sizeVariants) &&
-    product.sizeVariants.length > 0;
+    Boolean(safeProduct.hasMultipleSizes) &&
+    Array.isArray(safeProduct.sizeVariants) &&
+    safeProduct.sizeVariants.length > 0;
 
   const activeVariant = hasVariants
-    ? product.sizeVariants[selectedSizeIndex] || product.sizeVariants[0]
+    ? safeProduct.sizeVariants[selectedSizeIndex] || safeProduct.sizeVariants[0]
     : null;
 
   const activeOriginalPrice = activeVariant
     ? Number(activeVariant.price) || 0
-    : Number(product.originalPrice || product.price) || 0;
+    : Number(safeProduct.originalPrice || safeProduct.price) || 0;
 
   const activeDiscount = activeVariant
     ? Number(activeVariant.discount || 0)
-    : Number(product.discount || 0);
+    : Number(safeProduct.discount || 0);
 
   const activeUnitPrice =
     activeDiscount > 0
@@ -712,9 +668,9 @@ const ShopDetailsMain = ({
 
   const activeStock = activeVariant
     ? Math.max(0, Number(activeVariant.stockQuantity ?? 0))
-    : Math.max(0, Number(product.stock ?? 1));
+    : Math.max(0, Number(safeProduct.stock ?? 1));
 
-  const bulkTiers = Array.isArray(product.bulkDiscounts) ? product.bulkDiscounts : [];
+  const bulkTiers = Array.isArray(safeProduct.bulkDiscounts) ? safeProduct.bulkDiscounts : [];
   const activeBulkPct = getBulkDiscountPercent(bulkTiers, quantity);
   const effectiveUnitPrice =
     activeBulkPct > 0
@@ -726,7 +682,7 @@ const ShopDetailsMain = ({
 
   const handleSizeSelect = (idx) => {
     setSelectedSizeIndex(idx);
-    const v = product.sizeVariants[idx];
+    const v = safeProduct.sizeVariants[idx];
     const vStock = Math.max(1, Number(v?.stockQuantity ?? 1));
     setQuantity((q) => clamp(q, 1, vStock));
     if (cartState === "added") {
@@ -780,7 +736,27 @@ const ShopDetailsMain = ({
     navigate("/cart");
   };
 
-  const activeImage = product.images[activeIndex];
+  if (loading) {
+    return (
+      <section className="ShopDetailsMain" style={{ padding: "80px 20px", textAlign: "center" }}>
+        <p style={{ color: "#776c5f", fontFamily: "Arial" }}>Loading artwork details...</p>
+      </section>
+    );
+  }
+
+  if (!product) {
+    return (
+      <section className="ShopDetailsMain" style={{ padding: "80px 20px", textAlign: "center", fontFamily: "Arial" }}>
+        <h2 style={{ color: "#2d2419" }}>Artwork Not Found</h2>
+        <p style={{ color: "#776c5f", marginBottom: "18px" }}>This artwork is currently unavailable.</p>
+        <Link to="/shop" style={{ color: "#8f683e", fontWeight: 700, textDecoration: "none" }}>
+          ← Back to Shop
+        </Link>
+      </section>
+    );
+  }
+
+  const activeImage = (safeProduct.images && safeProduct.images[activeIndex]) || { src: "", alt: product.title };
 
   return (
     <section
@@ -844,7 +820,7 @@ const ShopDetailsMain = ({
           </div>
 
           <ul className="ShopDetailsMain-thumbs">
-            {product.images.map((image, index) => (
+            {safeProduct.images.map((image, index) => (
               <li
                 key={image.src}
                 className="ShopDetailsMain-thumbItem"
@@ -856,7 +832,7 @@ const ShopDetailsMain = ({
                     index === activeIndex ? "ShopDetailsMain-thumbActive" : ""
                   }`}
                   onClick={() => setActiveIndex(index)}
-                  aria-label={`Show image ${index + 1} of ${product.images.length}`}
+                  aria-label={`Show image ${index + 1} of ${safeProduct.images.length}`}
                   aria-current={index === activeIndex}
                 >
                   <img className="ShopDetailsMain-thumbImage" src={image.src} alt="" draggable="false" />
@@ -920,7 +896,7 @@ const ShopDetailsMain = ({
                 Select Size: <strong>{activeVariant?.sizeLabel}</strong>
               </span>
               <div className="ShopDetailsMain-sizePills" role="radiogroup" aria-label="Select artwork size">
-                {product.sizeVariants.map((variant, idx) => {
+                {safeProduct.sizeVariants.map((variant, idx) => {
                   const isOut = Number(variant.stockQuantity ?? 0) <= 0;
                   const isActive = idx === selectedSizeIndex;
                   return (
@@ -1092,12 +1068,12 @@ const ShopDetailsMain = ({
                     _id: product._id || currentId,
                     title: product.title,
                     artist: product.artist,
-                    price: product.price,
-                    discount: product.discount || 0,
-                    originalPrice: product.originalPrice || product.price,
+                    price: safeProduct.price,
+                    discount: safeProduct.discount || 0,
+                    originalPrice: safeProduct.originalPrice || safeProduct.price,
                     category: product.categories || [product.category || "Artwork"],
-                    image: product.images?.[0]?.src || product.image || "",
-                    stock: product.stock > 0,
+                    image: safeProduct.images?.[0]?.src || product.image || "",
+                    stock: safeProduct.stock > 0,
                     description: product.narrative || product.description || "",
                   };
                   toggleWishlist(fullArt);

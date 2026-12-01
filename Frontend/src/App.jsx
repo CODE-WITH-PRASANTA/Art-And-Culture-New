@@ -25,6 +25,7 @@ import Blog from "./Components/Blog/Blog";
 import Gallary from "./Pages/Gallary/Gallary";
 import Coupons from "./Pages/Coupons/Coupons";
 import Training from "./Pages/Training/Training";
+import TrainingDetails from "./Pages/Training/TrainingDetails";
 import ClassDetails from "./Pages/ClassDetails/ClassDetails";
 import RequestArtClass from "./Pages/RequestArtClass/RequestArtClass";
 import OrderDetails from "./Pages/OrderDetails/OrderDetails";
@@ -86,6 +87,7 @@ const App = () => {
               <Route path="/gallary" element={<Gallary />} />
               <Route path="/gallery" element={<Gallary />} />
               <Route path="/training-and-course" element={<Training />} />
+              <Route path="/training-and-course/:courseSlug" element={<TrainingDetails />} />
               <Route path="/coupons" element={<Coupons />} />
               <Route path="/class-details" element={<ClassDetails />} />
               <Route path="/request-art-class" element={<RequestArtClass />} />

@@ -442,7 +442,7 @@ const ContactMain = ({ onSubmit }) => {
             aria-live="polite"
           >
             {status === "sent" &&
-              `Thank you! Your ${values.enquiryType} submission has been sent to our admin team. We will get back to you soon.`}
+              "Thank you! Our team will review your submission and contact you soon."}
             {status === "failed" &&
               "Sorry, something went wrong while submitting. Please try again."}
           </p>

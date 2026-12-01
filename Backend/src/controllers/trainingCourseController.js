@@ -109,12 +109,37 @@ const getTrainingCourses = async (req, res) => {
   }
 };
 
-// @desc    Get single training course by ID
+const toSlug = (str = "") =>
+  String(str)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+// @desc    Get single training course by ID or title slug
 // @route   GET /api/training-courses/:id
 // @access  Public / Admin
 const getTrainingCourseById = async (req, res) => {
   try {
-    const course = await TrainingCourse.findById(req.params.id);
+    const rawParam = String(req.params.id || "").trim();
+    let course = null;
+
+    if (/^[0-9a-fA-F]{24}$/.test(rawParam)) {
+      course = await TrainingCourse.findById(rawParam);
+    }
+
+    if (!course) {
+      const decoded = decodeURIComponent(rawParam).trim();
+      const targetSlug = toSlug(decoded);
+      const allCourses = await TrainingCourse.find({});
+      course =
+        allCourses.find((c) => toSlug(c.title) === targetSlug) ||
+        allCourses.find(
+          (c) => String(c.title || "").trim().toLowerCase() === decoded.toLowerCase()
+        ) ||
+        null;
+    }
+
     if (!course) {
       return res.status(404).json({
         success: false,

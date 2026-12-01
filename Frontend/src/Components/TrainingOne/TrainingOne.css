@@ -3,7 +3,8 @@
    (Warm Cream, Forest Green & Antique Gold Theme)
 ========================================= */
 
-.TrainingOne {
+.TrainingOne,
+.TrainingDetails {
   --TrainingOne-charcoal: #1e242b;
   --TrainingOne-slate: #4f5963;
   --TrainingOne-muted: #6e7882;
@@ -16,6 +17,9 @@
   --TrainingOne-gold-soft: #f7f0e2;
   --TrainingOne-cream: #fbf8f3;
   --TrainingOne-white: #ffffff;
+}
+
+.TrainingOne {
 
   width: 100%;
   min-height: 100vh;
@@ -886,16 +890,46 @@
   padding: 0 18px;
   border: 0;
   border-radius: 9px;
-  background: var(--TrainingOne-green);
+  background: var(--TrainingOne-green, #166846);
   color: #ffffff;
+  font-family: Arial;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
-.TrainingOne-submitButton:hover {
-  background: var(--TrainingOne-green-dark);
+.TrainingOne-submitButton:hover:not(:disabled) {
+  background: var(--TrainingOne-green-dark, #105035);
+  box-shadow: 0 5px 14px rgba(22, 104, 70, 0.22);
+}
+
+.TrainingOne-submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.TrainingOne-successButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  height: 44px;
+  margin-top: 18px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--TrainingOne-green, #166846);
+  color: #ffffff;
+  font-family: Arial;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.TrainingOne-successButton:hover {
+  background: var(--TrainingOne-green-dark, #105035);
   box-shadow: 0 5px 14px rgba(22, 104, 70, 0.22);
 }
 

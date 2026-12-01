@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Star,
   Check,
@@ -22,63 +23,18 @@ import {
 } from "../../config/api";
 import "./TrainingOne.css";
 
-const defaultArtClasses = [
-  {
-    id: 1,
-    title: "Kids Painting Club",
-    description:
-      "A fun and creative painting program where children learn colors, drawing techniques, brush control, and creative expression through guided activities.",
-    location: "Madhapur, Hyderabad",
-    mode: "Offline",
-    courseFee: 2500,
-    discountFee: 1900,
-    image:
-      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "Wheel Throwing for Beginners",
-    description:
-      "Learn the fundamentals of pottery, clay preparation, wheel throwing, shaping, and finishing techniques in a hands-on learning environment.",
-    location: "Bandra West, Mumbai",
-    mode: "Offline",
-    courseFee: 7500,
-    discountFee: 6000,
-    image:
-      "https://images.unsplash.com/photo-1565193298595-6b6a2f3a2e6e?auto=format&fit=crop&w=900&q=85",
-    featured: true,
-  },
-  {
-    id: 3,
-    title: "Watercolor Landscape Painting",
-    description:
-      "Discover watercolor techniques and learn to paint beautiful landscapes using color blending, brush strokes, textures, and composition.",
-    location: "Online",
-    mode: "Online",
-    courseFee: 3000,
-    discountFee: 2200,
-    image:
-      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85",
-    featured: true,
-  },
-  {
-    id: 4,
-    title: "Drawing Classes for Kids",
-    description:
-      "Interactive drawing classes designed for young artists to improve observation, sketching, imagination, and basic drawing skills.",
-    location: "Online",
-    mode: "Online",
-    courseFee: 1500,
-    discountFee: 1000,
-    image:
-      "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=85",
-    featured: true,
-  },
-];
+
+const toCourseSlug = (title = "") =>
+  String(title)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
 const TrainingOne = () => {
-  const [courses, setCourses] = useState(defaultArtClasses);
+  const navigate = useNavigate();
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -93,7 +49,7 @@ const TrainingOne = () => {
         const res = await fetch(`${TRAINING_COURSES_API_URL}?status=Active&_t=${Date.now()}`);
         const data = await res.json();
 
-        if (isMounted && data.success && Array.isArray(data.data) && data.data.length > 0) {
+        if (isMounted && data.success && Array.isArray(data.data)) {
           const mapped = data.data.map((c) => ({
             id: c._id,
             title: c.title,
@@ -102,7 +58,7 @@ const TrainingOne = () => {
             mode: c.mode,
             courseFee: Number(c.courseFee) || 0,
             discountFee: Number(c.discountFee || c.courseFee) || 0,
-            image: formatImageUrl(c.image) || defaultArtClasses[0].image,
+            image: formatImageUrl(c.image) || "",
             featured: Boolean(c.featured),
             category: c.category,
             level: c.level,
@@ -113,6 +69,9 @@ const TrainingOne = () => {
         }
       } catch (err) {
         console.error("Failed to load courses from API:", err);
+        if (isMounted) setCourses([]);
+      } finally {
+        if (isMounted) setLoading(false);
       }
     };
 
@@ -182,8 +141,7 @@ const TrainingOne = () => {
       }
     } catch (err) {
       console.error("Enquiry submission error:", err);
-      // Fallback show success for client experience
-      setSubmitted(true);
+      setEnquiryError("Network error while submitting enquiry. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -247,6 +205,15 @@ const TrainingOne = () => {
             </div>
           </div>
 
+          {loading ? (
+            <div style={{ textAlign: "center", padding: "60px 20px", color: "#776c5f" }}>
+              Loading art classes and workshops...
+            </div>
+          ) : courses.length === 0 ? (
+            <div style={{ textAlign: "center", padding: "60px 20px", color: "#776c5f" }}>
+              No art classes or workshops available right now.
+            </div>
+          ) : (
           <div className="TrainingOne-grid">
             {courses.map((artClass) => {
               const discount = calculateDiscount(
@@ -255,7 +222,14 @@ const TrainingOne = () => {
               );
 
               return (
-                <article className="TrainingOne-card" key={artClass.id}>
+                <article
+                  className="TrainingOne-card"
+                  key={artClass.id}
+                  onClick={() =>
+                    navigate(`/training-and-course/${toCourseSlug(artClass.title)}`)
+                  }
+                  style={{ cursor: "pointer" }}
+                >
                   {/* Course Image */}
                   <div className="TrainingOne-cardImageWrapper">
                     <img
@@ -345,7 +319,10 @@ const TrainingOne = () => {
                     <button
                       type="button"
                       className="TrainingOne-enquiryButton"
-                      onClick={() => openEnquiry(artClass)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openEnquiry(artClass);
+                      }}
                     >
                       Enquiry Now
                       <ArrowRight size={17} />
@@ -355,6 +332,7 @@ const TrainingOne = () => {
               );
             })}
           </div>
+          )}
 
           {/* Bottom Information */}
           <div className="TrainingOne-bottomNote">
