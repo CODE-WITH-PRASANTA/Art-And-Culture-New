@@ -548,6 +548,11 @@ const ShopDetailsMain = ({
 
   /* ---------- enter animations ---------- */
   useEffect(() => {
+    if (loading || !product) return undefined;
+
+    // Ensure main section is immediately visible once product loads
+    setInView(true);
+
     const observe = (node, setter, threshold) => {
       if (!node) return undefined;
       if (!("IntersectionObserver" in window)) {
@@ -567,13 +572,11 @@ const ShopDetailsMain = ({
       return () => observer.disconnect();
     };
 
-    const stopA = observe(rootRef.current, setInView, 0.1);
-    const stopB = observe(detailsRef.current, setDetailsInView, 0.12);
+    const stopB = observe(detailsRef.current, setDetailsInView, 0.05);
     return () => {
-      stopA && stopA();
       stopB && stopB();
     };
-  }, []);
+  }, [loading, product]);
 
   /* ---------- smooth cursor-follow image motion ---------- */
   const applyMotion = useCallback(() => {
