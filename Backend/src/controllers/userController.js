@@ -1,6 +1,24 @@
 const User = require("../models/User");
 const Order = require("../models/Order");
 
+const formatRoleDisplay = (role) => {
+  if (!role) return "Customer";
+  const r = String(role).toLowerCase();
+  if (r === "admin") return "Admin";
+  if (r === "artiste" || r === "artist") return "Artiste";
+  if (r === "wholesaler") return "Wholesaler";
+  return "Customer";
+};
+
+const normalizeRoleInput = (role) => {
+  if (!role) return "Customer";
+  const r = String(role).toLowerCase();
+  if (r === "admin") return "admin";
+  if (r === "artiste" || r === "artist") return "Artiste";
+  if (r === "wholesaler") return "Wholesaler";
+  return "Customer";
+};
+
 /**
  * @desc    Get all users with order count and total spend
  * @route   GET /api/users
@@ -25,12 +43,7 @@ exports.getAllUsers = async (req, res) => {
 
       const totalSpent = userOrders.reduce((sum, ord) => sum + (ord.totalAmount || 0), 0);
 
-      const roleDisplay =
-        u.role === "admin" || u.role === "Admin"
-          ? "Admin"
-          : u.role === "artist" || u.role === "Artist"
-          ? "Artist"
-          : "Customer";
+      const roleDisplay = formatRoleDisplay(u.role);
 
       const fullName = `${u.firstName || ""} ${u.lastName || ""}`.trim() || u.name || "Collector";
 
@@ -106,13 +119,7 @@ exports.createUser = async (req, res) => {
     if (!fName) fName = "User";
     if (!lName) lName = "Collector";
 
-    let roleVal = "user";
-    if (role) {
-      const r = role.toLowerCase();
-      if (r === "admin") roleVal = "admin";
-      else if (r === "artist") roleVal = "artist";
-      else roleVal = "user";
-    }
+    const roleVal = normalizeRoleInput(role);
 
     const newUser = await User.create({
       firstName: fName,
@@ -124,12 +131,7 @@ exports.createUser = async (req, res) => {
       password: password || "123456",
     });
 
-    const roleDisplay =
-      newUser.role === "admin"
-        ? "Admin"
-        : newUser.role === "artist"
-        ? "Artist"
-        : "Customer";
+    const roleDisplay = formatRoleDisplay(newUser.role);
 
     const formatted = {
       id: newUser._id.toString(),
@@ -205,8 +207,7 @@ exports.updateUser = async (req, res) => {
     if (phone !== undefined) user.phone = phone ? phone.trim() : "";
     if (status) user.status = status;
     if (role) {
-      const r = role.toLowerCase();
-      user.role = r === "admin" ? "admin" : r === "artist" ? "artist" : "user";
+      user.role = normalizeRoleInput(role);
     }
 
     if (password && password.trim().length >= 6) {
@@ -215,12 +216,7 @@ exports.updateUser = async (req, res) => {
 
     await user.save();
 
-    const roleDisplay =
-      user.role === "admin"
-        ? "Admin"
-        : user.role === "artist"
-        ? "Artist"
-        : "Customer";
+    const roleDisplay = formatRoleDisplay(user.role);
 
     const formatted = {
       id: user._id.toString(),

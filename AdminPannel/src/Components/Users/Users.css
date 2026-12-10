@@ -752,6 +752,18 @@
   border-color: #d2eaf0;
 }
 
+.Users-role-artiste {
+  color: #8f4722;
+  background: #fdf0e8;
+  border-color: #f3d5c3;
+}
+
+.Users-role-wholesaler {
+  color: #2f6b4f;
+  background: #eaf6ef;
+  border-color: #cbe7d7;
+}
+
 /* ========================================
    JOINED DATE
 ======================================== */

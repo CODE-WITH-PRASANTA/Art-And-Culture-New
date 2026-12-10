@@ -109,9 +109,39 @@ const WishlistMain = ({ onAddToCart }) => {
     }
 
     try {
-      addItemToCart(item, 1);
-      if (onAddToCart) await onAddToCart(item);
-      showNotification(`"${item.title}" added to your cart.`);
+      let cartPayload = { ...item };
+      if (
+        item.hasMultipleSizes &&
+        Array.isArray(item.sizeVariants) &&
+        item.sizeVariants.length > 0
+      ) {
+        const defaultVariant =
+          item.sizeVariants.find((v) => Number(v.stockQuantity ?? 0) > 0) ||
+          item.sizeVariants[0];
+        const vPrice = Number(defaultVariant.price) || item.price;
+        const vDisc = Number(defaultVariant.discount || 0);
+        const vFinal =
+          vDisc > 0 ? Math.round(vPrice * (1 - vDisc / 100)) : vPrice;
+        cartPayload = {
+          ...item,
+          sizeLabel: defaultVariant.sizeLabel,
+          unitPrice: vFinal,
+          price: vFinal,
+          originalPrice: vPrice,
+          bulkDiscounts: Array.isArray(item.bulkDiscounts)
+            ? item.bulkDiscounts
+            : [],
+          stockQuantity: Number(defaultVariant.stockQuantity ?? item.stock),
+        };
+      }
+
+      addItemToCart(cartPayload, 1);
+      if (onAddToCart) await onAddToCart(cartPayload);
+      removeFromWishlist(item.id || item._id);
+      setSelectedItems((prev) =>
+        prev.filter((id) => id !== item.id && id !== item._id)
+      );
+      showNotification(`"${item.title}" moved to your cart and removed from wishlist.`);
     } catch {
       showNotification("Unable to add this artwork. Please try again.");
     }

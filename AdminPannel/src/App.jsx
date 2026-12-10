@@ -19,6 +19,8 @@ import Gallary from "./Components/Gallary/Gallary";
 import Order from "./Components/Order/Order";
 import Coupons from "./Components/Coupons/Coupons";
 import ShippingManagement from "./Components/ShippingManagement/ShippingManagement";
+import AboutManagement from "./Components/AboutManagement/AboutManagement";
+import TagLineManagement from "./Components/TagLineManagement/TagLineManagement";
 import Users from "./Components/Users/Users";
 import EnquiryManagement from "./Components/EnquiryManagement/EnquiryManagement";
 import BlogManagement from "./Components/BlogManagement/BlogManagement";
@@ -78,6 +80,8 @@ const App = () => {
             <Route path="/gallery" element={<Gallary />} />
             <Route path="/orders" element={<Order />} />
             <Route path="/shipping-management" element={<ShippingManagement />} />
+            <Route path="/about-management" element={<AboutManagement />} />
+            <Route path="/tag-line" element={<TagLineManagement />} />
             <Route path="/coupons" element={<Coupons />} />
             <Route path="/users" element={<Users />} />
 

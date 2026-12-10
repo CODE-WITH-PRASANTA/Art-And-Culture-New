@@ -78,6 +78,11 @@ const trainingCourseSchema = new mongoose.Schema(
       type: [String],
       default: ["All skill levels", "Practical hands-on training", "Artisan certification"],
     },
+    youtubeUrl: {
+      type: String,
+      trim: true,
+      default: "",
+    },
   },
   {
     timestamps: true,

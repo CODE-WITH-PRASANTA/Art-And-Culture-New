@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
+import { Editor } from "@tinymce/tinymce-react";
 import {
   FiBookOpen,
   FiUploadCloud,
@@ -42,6 +43,7 @@ const TrainingCoursePosting = () => {
     status: "Active",
     image: "",
     highlights: "",
+    youtubeUrl: "",
   };
 
   const [formData, setFormData] = useState(initialFormState);
@@ -84,8 +86,13 @@ const TrainingCoursePosting = () => {
             status: c.status || "Active",
             image: c.image || "",
             highlights: Array.isArray(c.highlights)
-              ? c.highlights.join(", ")
+              ? c.highlights.length === 1 && /<[a-z][\s\S]*>/i.test(c.highlights[0])
+                ? c.highlights[0]
+                : c.highlights.length > 0
+                  ? `<ul>${c.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>`
+                  : ""
               : c.highlights || "",
+            youtubeUrl: c.youtubeUrl || "",
           });
           setImagePreview(formatImageUrl(c.image) || defaultImage);
         } else {
@@ -142,7 +149,8 @@ const TrainingCoursePosting = () => {
       return;
     }
 
-    if (!formData.description.trim()) {
+    const plainDesc = (formData.description || "").replace(/<[^>]*>/g, "").trim();
+    if (!plainDesc) {
       setError("Course description is required.");
       return;
     }
@@ -154,12 +162,8 @@ const TrainingCoursePosting = () => {
 
     try {
       setSubmitting(true);
-      const parsedHighlights = formData.highlights
-        ? formData.highlights
-            .split(",")
-            .map((h) => h.trim())
-            .filter(Boolean)
-        : [];
+      const plainHighlights = (formData.highlights || "").replace(/<[^>]*>/g, "").trim();
+      const parsedHighlights = plainHighlights ? [formData.highlights] : [];
 
       const payload = {
         ...formData,
@@ -321,13 +325,20 @@ const TrainingCoursePosting = () => {
               <label>
                 Course Description <span>*</span>
               </label>
-              <textarea
-                name="description"
-                className="form-textarea"
-                placeholder="Detail what students will learn, materials, techniques, and studio practices..."
+              <Editor
+                apiKey="qlkqn6bqabhrhalt2l7ezi0z2wwz68m9ckjlc7vf0zalv7b8"
                 value={formData.description}
-                onChange={handleChange}
-                required
+                onEditorChange={(value) =>
+                  setFormData((prev) => ({ ...prev, description: value }))
+                }
+                init={{
+                  height: 260,
+                  menubar: false,
+                  plugins: ["lists", "link", "code", "wordcount"],
+                  toolbar:
+                    "undo redo | blocks | bold italic underline | bullist numlist | link | removeformat",
+                  content_style: "body { font-family: Arial; font-size: 14px; }",
+                }}
               />
             </div>
 
@@ -471,13 +482,33 @@ const TrainingCoursePosting = () => {
 
             {/* Highlights */}
             <div className="form-group">
-              <label>Course Highlights (comma separated)</label>
-              <input
-                type="text"
-                name="highlights"
-                className="form-input"
-                placeholder="e.g. All skill levels, Certificate included, Materials provided"
+              <label>Course Highlights</label>
+              <Editor
+                apiKey="qlkqn6bqabhrhalt2l7ezi0z2wwz68m9ckjlc7vf0zalv7b8"
                 value={formData.highlights}
+                onEditorChange={(value) =>
+                  setFormData((prev) => ({ ...prev, highlights: value }))
+                }
+                init={{
+                  height: 220,
+                  menubar: false,
+                  plugins: ["lists", "link", "code", "wordcount"],
+                  toolbar:
+                    "undo redo | blocks | bold italic underline | bullist numlist | link | removeformat",
+                  content_style: "body { font-family: Arial; font-size: 14px; }",
+                }}
+              />
+            </div>
+
+            {/* YouTube Video URL */}
+            <div className="form-group">
+              <label>YouTube Video URL (Optional)</label>
+              <input
+                type="url"
+                name="youtubeUrl"
+                className="form-input"
+                placeholder="e.g. https://www.youtube.com/watch?v=..."
+                value={formData.youtubeUrl}
                 onChange={handleChange}
                 autoComplete="off"
               />

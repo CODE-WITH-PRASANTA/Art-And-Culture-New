@@ -140,6 +140,41 @@ const CartMainIcon = ({ name, size = 18 }) => {
   return <svg {...common}>{paths[name] || null}</svg>;
 };
 
+const CartQtyInput = ({ value, onChange, ariaLabel }) => {
+  const [draft, setDraft] = useState(String(value));
+
+  useEffect(() => {
+    setDraft(String(value));
+  }, [value]);
+
+  return (
+    <input
+      type="number"
+      min="1"
+      className="CartMain-qtyInput"
+      aria-label={ariaLabel}
+      value={draft}
+      onChange={(e) => {
+        const raw = e.target.value;
+        setDraft(raw);
+        const num = parseInt(raw, 10);
+        if (!isNaN(num) && num >= 1) {
+          onChange(num);
+        }
+      }}
+      onBlur={() => {
+        const num = parseInt(draft, 10);
+        if (isNaN(num) || num < 1) {
+          setDraft("1");
+          onChange(1);
+        } else {
+          setDraft(String(num));
+        }
+      }}
+    />
+  );
+};
+
 const CartMain = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -159,6 +194,7 @@ const CartMain = () => {
     tax,
     total,
     removeFromCart,
+    updateQuantity,
     changeQuantity,
     toggleSelection,
     clearCart,
@@ -628,7 +664,11 @@ const CartMain = () => {
                         >
                           <CartMainIcon name="minus" size={14} />
                         </button>
-                        <span aria-label="Quantity">{item.quantity}</span>
+                        <CartQtyInput
+                          value={item.quantity}
+                          ariaLabel={`Quantity for ${item.name || item.title}`}
+                          onChange={(qty) => updateQuantity(item.id, qty)}
+                        />
                         <button
                           type="button"
                           onClick={() => changeQuantity(item.id, 1)}

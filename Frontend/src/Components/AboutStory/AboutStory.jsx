@@ -183,7 +183,8 @@ const AboutStoryCard = ({ item, index }) => {
   );
 };
 
-const AboutStory = () => {
+const AboutStory = ({ data }) => {
+  const activeMilestones = Array.isArray(data?.milestones) && data.milestones.length > 0 ? data.milestones : milestones;
   const [headRef, headInView] = useInView(0.25);
 
   return (
@@ -206,7 +207,7 @@ const AboutStory = () => {
         </header>
 
         <div className="AboutStory-timeline">
-          {milestones.map((item, index) => (
+          {activeMilestones.map((item, index) => (
             <AboutStoryCard key={item.badge} item={item} index={index} />
           ))}
         </div>

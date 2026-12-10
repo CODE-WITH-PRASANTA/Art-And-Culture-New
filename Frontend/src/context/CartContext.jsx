@@ -105,9 +105,10 @@ export const CartProvider = ({ children }) => {
         const stored = localStorage.getItem(userKey);
         let items = stored ? JSON.parse(stored) : null;
 
-        // If no local items found for this user, check backend database user.cart
+        // Only restore from backend user.cart if local storage has no entry yet (null),
+        // so explicitly clearing/emptying the cart stays empty across refreshes.
         if (
-          (!items || items.length === 0) &&
+          stored === null &&
           Array.isArray(user.cart) &&
           user.cart.length > 0
         ) {

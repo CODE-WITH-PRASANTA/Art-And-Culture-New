@@ -541,7 +541,8 @@ const Users = () => {
                     required
                   >
                     <option value="Customer">Customer</option>
-                    <option value="Artist">Artist</option>
+                    <option value="Artiste">Artiste</option>
+                    <option value="Wholesaler">Wholesaler</option>
                     <option value="Admin">Admin</option>
                   </select>
                   <FiChevronDown />
@@ -657,7 +658,8 @@ const Users = () => {
               >
                 <option value="All">All Roles</option>
                 <option value="Customer">Customer</option>
-                <option value="Manager">Manager</option>
+                <option value="Artiste">Artiste</option>
+                <option value="Wholesaler">Wholesaler</option>
                 <option value="Admin">Admin</option>
               </select>
               <FiChevronDown className="Users-filter-chevron" />

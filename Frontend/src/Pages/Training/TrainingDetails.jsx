@@ -45,6 +45,18 @@ const calculateDiscount = (courseFee, discountFee) => {
   return Math.round(((courseFee - discountFee) / courseFee) * 100);
 };
 
+const getYouTubeEmbedUrl = (url = "") => {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  const match =
+    trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,15})/) ||
+    null;
+  if (match && match[1]) {
+    return `https://www.youtube.com/embed/${match[1]}`;
+  }
+  return "";
+};
+
 const TrainingDetails = () => {
   const { courseSlug } = useParams();
   const navigate = useNavigate();
@@ -111,6 +123,7 @@ const TrainingDetails = () => {
             instructor: found.instructor || "Master Artisan",
             batchSize: found.batchSize || "15 Students",
             featured: Boolean(found.featured),
+            youtubeUrl: found.youtubeUrl || "",
             highlights:
               Array.isArray(found.highlights) && found.highlights.length > 0
                 ? found.highlights
@@ -286,7 +299,14 @@ const TrainingDetails = () => {
 
               <h1 className="TrainingDetails-title">{course.title}</h1>
 
-              <p className="TrainingDetails-lead">{course.description}</p>
+              {typeof course.description === "string" && course.description.includes("<") ? (
+                <div
+                  className="TrainingDetails-lead"
+                  dangerouslySetInnerHTML={{ __html: course.description }}
+                />
+              ) : (
+                <p className="TrainingDetails-lead">{course.description}</p>
+              )}
 
               <div className="TrainingDetails-metaGrid">
                 <div className="TrainingDetails-metaItem">
@@ -371,19 +391,48 @@ const TrainingDetails = () => {
         <div className="TrainingDetails-container">
           <div className="TrainingDetails-highlightsCard">
             <h2>What You Will Learn &amp; Course Highlights</h2>
-            <ul className="TrainingDetails-highlightsList">
-              {course.highlights.map((item, idx) => (
-                <li key={idx}>
-                  <span className="TrainingDetails-checkCircle">
-                    <Check size={14} />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            {course.highlights.length === 1 &&
+            typeof course.highlights[0] === "string" &&
+            /<[a-z][\s\S]*>/i.test(course.highlights[0]) ? (
+              <div
+                className="TrainingDetails-highlightsRich"
+                dangerouslySetInnerHTML={{ __html: course.highlights[0] }}
+              />
+            ) : (
+              <ul className="TrainingDetails-highlightsList">
+                {course.highlights.map((item, idx) => (
+                  <li key={idx}>
+                    <span className="TrainingDetails-checkCircle">
+                      <Check size={14} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </section>
+
+      {/* Course Preview Video (YouTube) */}
+      {getYouTubeEmbedUrl(course.youtubeUrl) && (
+        <section className="TrainingDetails-videoSection">
+          <div className="TrainingDetails-container">
+            <div className="TrainingDetails-videoCard">
+              <h2>Course Preview Video</h2>
+              <div className="TrainingDetails-videoWrap">
+                <iframe
+                  src={getYouTubeEmbedUrl(course.youtubeUrl)}
+                  title={`${course.title} Video Preview`}
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Other Courses */}
       {otherCourses.length > 0 && (

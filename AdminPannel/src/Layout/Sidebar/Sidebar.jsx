@@ -19,6 +19,8 @@ import {
   FiAward,
   FiLayers,
   FiTruck,
+  FiInfo,
+  FiBookmark,
 } from "react-icons/fi";
 
 import "./Sidebar.css";
@@ -69,6 +71,11 @@ const menuItems = [
         text: "Blog Management",
         path: "/blog/blog-management",
         icon: FiList,
+      },
+      {
+        text: "Blog Review",
+        path: "/review-management",
+        icon: FiMessageSquare,
       },
     ],
   },
@@ -124,14 +131,19 @@ const menuItems = [
     icon: FiClipboard,
   },
   {
-    text: "Review Management",
-    path: "/review-management",
-    icon: FiMessageSquare,
-  },
-  {
     text: "Feedback",
     path: "/feedback",
     icon: FiMessageCircle,
+  },
+  {
+    text: "About Page",
+    path: "/about-management",
+    icon: FiInfo,
+  },
+  {
+    text: "Tag Line",
+    path: "/tag-line",
+    icon: FiBookmark,
   },
 ];
 

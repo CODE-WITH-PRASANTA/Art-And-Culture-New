@@ -520,8 +520,22 @@ export const AuthProvider = ({ children }) => {
     return data.addresses;
   };
 
-  // Sync user cart to server database
+  // Sync user cart to server database and keep cached user.cart in sync
   const syncCartToBackend = async (cartItems) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const updated = { ...prev, cart: cartItems };
+      try {
+        if (localStorage.getItem(USER_KEY)) {
+          localStorage.setItem(USER_KEY, JSON.stringify(updated));
+        }
+        if (sessionStorage.getItem(USER_KEY)) {
+          sessionStorage.setItem(USER_KEY, JSON.stringify(updated));
+        }
+      } catch (e) {}
+      return updated;
+    });
+
     if (!accessToken && !localStorage.getItem(ACCESS_TOKEN_KEY)) return;
     try {
       await authFetch(`${AUTH_API_URL}/cart`, {
@@ -533,8 +547,22 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Sync user wishlist to server database
+  // Sync user wishlist to server database and keep cached user.wishlist in sync
   const syncWishlistToBackend = async (wishlistItems) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const updated = { ...prev, wishlist: wishlistItems };
+      try {
+        if (localStorage.getItem(USER_KEY)) {
+          localStorage.setItem(USER_KEY, JSON.stringify(updated));
+        }
+        if (sessionStorage.getItem(USER_KEY)) {
+          sessionStorage.setItem(USER_KEY, JSON.stringify(updated));
+        }
+      } catch (e) {}
+      return updated;
+    });
+
     if (!accessToken && !localStorage.getItem(ACCESS_TOKEN_KEY)) return;
     try {
       await authFetch(`${AUTH_API_URL}/wishlist`, {

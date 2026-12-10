@@ -1,73 +1,100 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
-import { FaTag, FaCheck, FaCopy, FaArrowRight } from "react-icons/fa";
-import { COUPONS_API_URL } from "../../config/api";
+import { Link, useLocation } from "react-router-dom";
+import { FaTag, FaCheck, FaCopy, FaArrowRight, FaBookmark } from "react-icons/fa";
+import { COUPONS_API_URL, TAGLINES_API_URL } from "../../config/api";
 import "./DiscountMarquee.css";
 
 const DiscountMarquee = () => {
-  const [offers, setOffers] = useState([]);
+  const location = useLocation();
+  const isShopPage = location.pathname.toLowerCase().startsWith("/shop");
+
+  const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [copiedCode, setCopiedCode] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
 
-    const fetchActiveCoupons = async () => {
+    const fetchMarqueeData = async () => {
       try {
         setLoading(true);
-        const res = await fetch(COUPONS_API_URL);
-        const data = await res.json();
 
-        if (isMounted && data.success && Array.isArray(data.data)) {
-          const now = Date.now();
-          const activeCoupons = data.data.filter((c) => {
-            if (c.disabled) return false;
-            if (c.end) {
-              const endDate = new Date(c.end).setHours(23, 59, 59, 999);
-              if (endDate < now) return false;
-            }
-            return true;
-          });
+        if (isShopPage) {
+          // Shop page: Show active Offers / Coupons
+          const res = await fetch(COUPONS_API_URL);
+          const data = await res.json();
 
-          const dynamicOffers = activeCoupons.map((c) => {
-            const discountText =
-              c.type === "Percentage (%)"
-                ? `${c.value}% OFF`
-                : `Flat ₹${Number(c.value).toLocaleString("en-IN")} OFF`;
+          if (isMounted && data.success && Array.isArray(data.data)) {
+            const now = Date.now();
+            const activeCoupons = data.data.filter((c) => {
+              if (c.disabled) return false;
+              if (c.end) {
+                const endDate = new Date(c.end).setHours(23, 59, 59, 999);
+                if (endDate < now) return false;
+              }
+              return true;
+            });
 
-            const minText =
-              c.minimum > 0
-                ? ` (Min ₹${Number(c.minimum).toLocaleString("en-IN")})`
-                : "";
+            const dynamicOffers = activeCoupons.map((c) => {
+              const discountText =
+                c.type === "Percentage (%)"
+                  ? `${c.value}% OFF`
+                  : `Flat ₹${Number(c.value).toLocaleString("en-IN")} OFF`;
 
-            const descText = c.description ? ` • ${c.description}` : "";
+              const minText =
+                c.minimum > 0
+                  ? ` (Min ₹${Number(c.minimum).toLocaleString("en-IN")})`
+                  : "";
 
-            return {
-              id: c._id || c.code,
-              code: c.code,
-              highlight: discountText,
-              text: `${discountText}${minText}${descText}`.trim(),
-            };
-          });
+              const descText = c.description ? ` • ${c.description}` : "";
 
-          setOffers(dynamicOffers);
-        } else if (isMounted) {
-          setOffers([]);
+              return {
+                id: c._id || c.code,
+                code: c.code,
+                highlight: discountText,
+                text: `${discountText}${minText}${descText}`.trim(),
+                link: "",
+              };
+            });
+
+            setItems(dynamicOffers);
+          } else if (isMounted) {
+            setItems([]);
+          }
+        } else {
+          // All other pages: Show active Tag Lines
+          const res = await fetch(`${TAGLINES_API_URL}?isActive=true`);
+          const data = await res.json();
+
+          if (isMounted && data.success && Array.isArray(data.data)) {
+            const activeTags = data.data
+              .filter((t) => t.isActive !== false && t.text)
+              .map((t) => ({
+                id: t._id || t.id,
+                code: null,
+                highlight: null,
+                text: t.text,
+                link: t.link || "",
+              }));
+            setItems(activeTags);
+          } else if (isMounted) {
+            setItems([]);
+          }
         }
       } catch (err) {
-        console.error("Failed to fetch coupons for marquee:", err);
-        if (isMounted) setOffers([]);
+        console.error("Failed to fetch marquee items:", err);
+        if (isMounted) setItems([]);
       } finally {
         if (isMounted) setLoading(false);
       }
     };
 
-    fetchActiveCoupons();
+    fetchMarqueeData();
 
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isShopPage]);
 
   const handleCopy = (code, e) => {
     e.preventDefault();
@@ -85,45 +112,73 @@ const DiscountMarquee = () => {
     }
   };
 
-  // Build a seamless infinite loop track with repeated items
+  // Build track items: duplicate for seamless loop on Shop Offers; show each Tag Line once without odd repetition
   const trackItems = useMemo(() => {
-    if (offers.length === 0) return [];
-    let list = [...offers];
+    if (items.length === 0) return [];
+    if (!isShopPage) {
+      return items;
+    }
+    let list = [...items];
     while (list.length < 8) {
-      list = [...list, ...offers];
+      list = [...list, ...items];
     }
     return [...list, ...list];
-  }, [offers]);
+  }, [items, isShopPage]);
 
-  if (!loading && offers.length === 0) {
+  if (!loading && items.length === 0) {
     return null;
   }
 
   return (
-    <div className="DiscountMarquee" aria-label="Exclusive Offers and Discounts">
+    <div
+      className="DiscountMarquee"
+      aria-label={isShopPage ? "Exclusive Offers and Discounts" : "Art & Culture Tag Lines"}
+    >
       {/* Static Left Badge */}
       <div className="DiscountMarquee-badge">
-        <FaTag className="DiscountMarquee-badge-icon" />
-        <span className="DiscountMarquee-badge-text">OFFERS</span>
+        {isShopPage ? (
+          <FaTag className="DiscountMarquee-badge-icon" />
+        ) : (
+          <FaBookmark className="DiscountMarquee-badge-icon" />
+        )}
+        <span className="DiscountMarquee-badge-text">
+          {isShopPage ? "OFFERS" : "TAG LINE"}
+        </span>
       </div>
 
       {/* Marquee Ticker Track */}
       <div className="DiscountMarquee-viewport">
-        <div className="DiscountMarquee-track">
+        <div
+          className={`DiscountMarquee-track ${
+            !isShopPage ? "DiscountMarquee-track--tagline" : ""
+          }`}
+        >
           {trackItems.map((item, index) => (
             <div
               className="DiscountMarquee-item"
-              key={`${item.code || "offer"}-${index}`}
+              key={`${item.id || "item"}-${index}`}
             >
-              <span className="DiscountMarquee-spark">✦</span>
+              {(isShopPage || index > 0) && (
+                <span className="DiscountMarquee-spark">✦</span>
+              )}
 
               {item.highlight && (
                 <span className="DiscountMarquee-highlight">{item.highlight}</span>
               )}
 
-              <span className="DiscountMarquee-desc">{item.text}</span>
+              {item.link ? (
+                <Link
+                  to={item.link}
+                  className="DiscountMarquee-desc"
+                  style={{ textDecoration: "none" }}
+                >
+                  {item.text}
+                </Link>
+              ) : (
+                <span className="DiscountMarquee-desc">{item.text}</span>
+              )}
 
-              {item.code && (
+              {isShopPage && item.code && (
                 <button
                   type="button"
                   className={`DiscountMarquee-code-btn ${
@@ -152,11 +207,11 @@ const DiscountMarquee = () => {
 
       {/* Static Right CTA Link */}
       <Link
-        to="/coupons"
+        to={isShopPage ? "/coupons" : "/shop"}
         className="DiscountMarquee-cta"
-        title="View all discount coupons"
+        title={isShopPage ? "View all discount coupons" : "Explore Shop"}
       >
-        <span>View All</span>
+        <span>{isShopPage ? "View All" : "Explore Shop"}</span>
         <FaArrowRight className="DiscountMarquee-cta-arrow" />
       </Link>
     </div>

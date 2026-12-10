@@ -276,6 +276,72 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+.BlogDetails-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(34, 23, 15, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.BlogDetails-slider-btn:hover {
+  background: rgba(143, 104, 62, 0.95);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.BlogDetails-slider-btn--prev {
+  left: 14px;
+}
+
+.BlogDetails-slider-btn--next {
+  right: 14px;
+}
+
+.BlogDetails-slider-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(34, 23, 15, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.BlogDetails-slider-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.48);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.BlogDetails-slider-dot--active {
+  width: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
 /* Floating Social Share Strip */
 .BlogDetails-share-strip {
   display: flex;

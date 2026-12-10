@@ -13,21 +13,34 @@ const {
 /**
  * Format user payload for client
  */
-const formatUser = (user) => ({
-  id: user._id,
-  _id: user._id,
-  firstName: user.firstName,
-  lastName: user.lastName,
-  email: user.email,
-  location: user.location || "",
-  phone: user.phone || "",
-  role: user.role || "user",
-  avatar: user.avatar || "",
-  addresses: user.addresses || [],
-  cart: user.cart || [],
-  wishlist: user.wishlist || [],
-  createdAt: user.createdAt,
-});
+const formatUser = (user) => {
+  const rawRole = user.role || "Customer";
+  const lower = String(rawRole).toLowerCase();
+  const normalizedRole =
+    lower === "admin"
+      ? "admin"
+      : lower === "artiste" || lower === "artist"
+      ? "Artiste"
+      : lower === "wholesaler"
+      ? "Wholesaler"
+      : "Customer";
+
+  return {
+    id: user._id,
+    _id: user._id,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    email: user.email,
+    location: user.location || "",
+    phone: user.phone || "",
+    role: normalizedRole,
+    avatar: user.avatar || "",
+    addresses: user.addresses || [],
+    cart: user.cart || [],
+    wishlist: user.wishlist || [],
+    createdAt: user.createdAt,
+  };
+};
 
 /**
  * @desc Register user
@@ -315,12 +328,21 @@ exports.updateProfile = async (req, res) => {
       });
     }
 
-    const { firstName, lastName, location, phone, email, avatar } = req.body;
+    const { firstName, lastName, location, phone, email, avatar, role, accountType } = req.body;
     if (firstName) user.firstName = firstName.trim();
     if (lastName) user.lastName = lastName.trim();
     if (location !== undefined) user.location = location.trim();
     if (phone !== undefined) user.phone = phone.trim();
     if (avatar !== undefined) user.avatar = avatar;
+
+    const incomingType = role || accountType;
+    if (
+      incomingType &&
+      ["Artiste", "Customer", "Wholesaler"].includes(incomingType) &&
+      String(user.role || "").toLowerCase() !== "admin"
+    ) {
+      user.role = incomingType;
+    }
 
     if (email) {
       const normalizedEmail = email.trim().toLowerCase();

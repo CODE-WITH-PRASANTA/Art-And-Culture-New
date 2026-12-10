@@ -275,7 +275,7 @@ const TrainingOne = () => {
                     </h3>
 
                     <p className="TrainingOne-cardDescription">
-                      {artClass.description}
+                      {(artClass.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()}
                     </p>
 
                     {/* Course Location */}

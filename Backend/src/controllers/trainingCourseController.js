@@ -181,6 +181,7 @@ const createTrainingCourse = async (req, res) => {
       featured,
       status,
       highlights,
+      youtubeUrl,
     } = req.body;
 
     if (!title || !title.trim()) {
@@ -213,6 +214,7 @@ const createTrainingCourse = async (req, res) => {
       featured: featured !== undefined ? Boolean(featured) : true,
       status: status || "Active",
       highlights: Array.isArray(highlights) && highlights.length > 0 ? highlights : ["All skill levels", "Practical learning", "Certification"],
+      youtubeUrl: youtubeUrl ? String(youtubeUrl).trim() : "",
     });
 
     const savedCourse = await newCourse.save();

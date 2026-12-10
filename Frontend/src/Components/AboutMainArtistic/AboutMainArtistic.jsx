@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import aboutImage from "../../assets/about-us-3.webp";
 import "./AboutMainArtistic.css";
+import { formatImageUrl } from "../../config/api";
 
 const settingsList = [
   {
@@ -35,7 +36,14 @@ const settingsList = [
   },
 ];
 
-const AboutMainArtistic = () => {
+const AboutMainArtistic = ({ data }) => {
+  const activeEyebrow = data?.eyebrow || "OUR PHILOSOPHY";
+  const activeTitle = data?.title || "Our Artistic";
+  const activeAccent = data?.titleAccent || "Endeavor";
+  const activeIntro = data?.intro || "At Art & Cultures, we want to make creativity a part of everyday life rather than an activity reserved for special occasions.";
+  const activeListHeading = data?.listHeading || "{activeListHeading}";
+  const activeSettings = Array.isArray(data?.settingsList) && data.settingsList.length > 0 ? data.settingsList : settingsList;
+  const activeImg = data?.image ? formatImageUrl(data.image) : aboutImage;
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -105,7 +113,7 @@ const AboutMainArtistic = () => {
               <div className="AboutMainArtistic-imageWrap">
                 <img
                   className="AboutMainArtistic-image"
-                  src={aboutImage}
+                  src={activeImg}
                   alt="Creative DIY art kits and expressive paintings celebrating everyday artistry"
                   loading="lazy"
                   decoding="async"
@@ -130,16 +138,16 @@ const AboutMainArtistic = () => {
         <div className="AboutMainArtistic-content">
           <div className="AboutMainArtistic-eyebrow">
             <span className="AboutMainArtistic-eyebrowLine" />
-            <span>OUR PHILOSOPHY</span>
+            <span>{activeEyebrow}</span>
           </div>
 
           <h2
             id="AboutMainArtistic-heading"
             className="AboutMainArtistic-title"
           >
-            Our Artistic
+            {activeTitle}
             <span className="AboutMainArtistic-titleAccent">
-              {" "}Endeavor
+              {" "}{activeAccent}
             </span>
           </h2>
 
@@ -148,18 +156,14 @@ const AboutMainArtistic = () => {
             aria-hidden="true"
           />
 
-          <p className="AboutMainArtistic-intro">
-            At <strong>Art &amp; Cultures</strong>, we want to make
-            creativity a part of everyday life rather than an activity
-            reserved for special occasions.
-          </p>
+          <p className="AboutMainArtistic-intro">{activeIntro}</p>
 
           <h3 className="AboutMainArtistic-listHeading">
             Our kits can be enjoyed in a variety of settings:
           </h3>
 
           <ul className="AboutMainArtistic-list">
-            {settingsList.map((item, index) => (
+            {activeSettings.map((item, index) => (
               <li
                 key={item.title}
                 className="AboutMainArtistic-listItem"

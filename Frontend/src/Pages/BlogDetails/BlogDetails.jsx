@@ -6,6 +6,7 @@ import {
   Eye,
   MessageSquare,
   Share2,
+  ChevronLeft,
   ChevronRight,
   ArrowLeft,
   ArrowRight,
@@ -33,7 +34,7 @@ import {
   FaLinkedinIn,
   FaWhatsapp,
 } from "react-icons/fa";
-import { BLOGS_API_URL, BLOG_COMMENTS_API_URL, formatImageUrl } from "../../config/api";
+import { BLOGS_API_URL, BLOG_COMMENTS_API_URL, CATEGORIES_API_URL, formatImageUrl } from "../../config/api";
 import "./BlogDetails.css";
 
 
@@ -54,6 +55,7 @@ const BlogDetails = () => {
 
   const [currentBlog, setCurrentBlog] = useState(null);
   const [allBlogs, setAllBlogs] = useState([]);
+  const [dbCategories, setDbCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -169,34 +171,41 @@ const BlogDetails = () => {
     return currentBlog ? [currentBlog] : [];
   }, [allBlogs, currentBlog]);
 
-  // Compute category counts
+  // Fetch live categories from database
+  useEffect(() => {
+    let isMounted = true;
+    fetch(CATEGORIES_API_URL)
+      .then((res) => res.json())
+      .then((json) => {
+        if (isMounted && json.success && Array.isArray(json.data)) {
+          setDbCategories(json.data.map((c) => c.name).filter(Boolean));
+        }
+      })
+      .catch((err) => console.error("Error loading categories:", err));
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Compute category counts dynamically from database categories + blog posts
   const categoryStats = useMemo(() => {
     const counts = { "All Posts": blogPool.length };
+    dbCategories.forEach((catName) => {
+      counts[catName] = 0;
+    });
     blogPool.forEach((item) => {
       const cat = item.category || "Art & Culture";
       counts[cat] = (counts[cat] || 0) + 1;
     });
 
-    const standardCats = [
-      "All Posts",
-      "Heritage",
-      "Painting",
-      "Traditions",
-      "Artists",
-      "Museum",
-      "Tips & Guides",
-    ];
-
-    standardCats.forEach((c) => {
-      if (!counts[c]) counts[c] = c === "All Posts" ? blogPool.length : 1;
-    });
-
-    return Object.entries(counts).map(([name, count]) => ({
-      name,
-      count,
-      Icon: CATEGORY_ICONS[name] || Sparkles,
-    }));
-  }, [blogPool]);
+    return Object.entries(counts)
+      .filter(([, count]) => count > 0)
+      .map(([name, count]) => ({
+        name,
+        count,
+        Icon: CATEGORY_ICONS[name] || Sparkles,
+      }));
+  }, [blogPool, dbCategories]);
 
   // Recent posts excluding active
   const recentPosts = useMemo(() => {
@@ -250,6 +259,29 @@ const BlogDetails = () => {
   const bodyImages = Array.isArray(currentBlog?.bodyImages)
     ? currentBlog.bodyImages.filter(Boolean).map(formatImageUrl)
     : [];
+
+  const allImages = useMemo(() => {
+    const combined = [heroImage, ...bodyImages].filter(Boolean);
+    return Array.from(new Set(combined));
+  }, [heroImage, bodyImages]);
+
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [currentBlog?._id, slug]);
+
+  const handlePrevImage = () => {
+    setActiveImageIndex((prev) =>
+      prev === 0 ? allImages.length - 1 : prev - 1
+    );
+  };
+
+  const handleNextImage = () => {
+    setActiveImageIndex((prev) =>
+      prev === allImages.length - 1 ? 0 : prev + 1
+    );
+  };
 
   const characteristics =
     Array.isArray(currentBlog?.characteristics) &&
@@ -445,14 +477,55 @@ const BlogDetails = () => {
               </div>
             </div>
 
-            {/* Featured Hero Image */}
+            {/* Featured Hero Image Carousel (All Blog Images in One Place) */}
             <div className="BlogDetails-hero-frame">
               <img
-                src={heroImage}
-                alt={activeTitle}
+                src={allImages[activeImageIndex] || heroImage}
+                alt={`${activeTitle}${allImages.length > 1 ? ` (${activeImageIndex + 1} of ${allImages.length})` : ""}`}
                 className="BlogDetails-hero-img"
               />
-              <span className="BlogDetails-hero-tag">Cultural Feature</span>
+              <span className="BlogDetails-hero-tag">
+                {allImages.length > 1
+                  ? `${activeImageIndex + 1} / ${allImages.length}`
+                  : "Cultural Feature"}
+              </span>
+
+              {allImages.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="BlogDetails-slider-btn BlogDetails-slider-btn--prev"
+                    onClick={handlePrevImage}
+                    aria-label="Previous image"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    type="button"
+                    className="BlogDetails-slider-btn BlogDetails-slider-btn--next"
+                    onClick={handleNextImage}
+                    aria-label="Next image"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+
+                  <div className="BlogDetails-slider-dots" role="tablist" aria-label="Blog images">
+                    {allImages.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === activeImageIndex}
+                        aria-label={`View image ${idx + 1}`}
+                        className={`BlogDetails-slider-dot ${
+                          idx === activeImageIndex ? "BlogDetails-slider-dot--active" : ""
+                        }`}
+                        onClick={() => setActiveImageIndex(idx)}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Floating Social Share Bar */}
@@ -556,28 +629,6 @@ const BlogDetails = () => {
                 </p>
                 <cite>— Master Chitrakar, Raghurajpur Guild</cite>
               </blockquote>
-
-              {/* Body Images Gallery */}
-              {bodyImages.length > 0 && (
-                <div
-                  className={`BlogDetails-gallery ${
-                    bodyImages.length > 1 ? "BlogDetails-gallery--two-col" : ""
-                  }`}
-                >
-                  {bodyImages.map((imgUrl, i) => (
-                    <figure key={i} className="BlogDetails-gallery-figure">
-                      <img
-                        src={imgUrl}
-                        alt={`${activeTitle} illustration ${i + 1}`}
-                        className="BlogDetails-gallery-img"
-                      />
-                      <figcaption className="BlogDetails-gallery-caption">
-                        Detail visual {i + 1} · Preserved archival technique
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              )}
 
               {/* Key Characteristics Checklist Cards */}
               {characteristics.length > 0 && (

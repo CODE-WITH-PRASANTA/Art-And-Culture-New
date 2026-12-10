@@ -198,7 +198,18 @@ const toArtSlug = (title, id) => {
 };
 
 /* ---------------- Product card ---------------- */
-const ShopMainCard = ({ item, index, liked, inCart, onLike, onCart, onView }) => {
+const ShopMainCard = ({
+  item,
+  index,
+  liked,
+  inCart,
+  cartQty = 0,
+  onLike,
+  onCart,
+  onIncrement,
+  onDecrement,
+  onView,
+}) => {
   const navigate = useNavigate();
   const [ref, inView] = useInView(0.12);
   const [failed, setFailed] = useState(false);
@@ -305,24 +316,51 @@ const ShopMainCard = ({ item, index, liked, inCart, onLike, onCart, onView }) =>
           )}
         </p>
 
-        <button
-          type="button"
-          className={`ShopMain-cartButton ${inCart ? "ShopMain-cartAdded" : ""}`}
-          onClick={() => onCart(item)}
-          aria-pressed={inCart}
-          disabled={item.stock <= 0}
-        >
-          <span className="ShopMain-cartIcon">
-            {inCart ? <CheckIcon size={17} stroke={2.6} /> : <CartIcon />}
-          </span>
-          <span>
-            {item.stock <= 0
-              ? "Out of Stock"
-              : inCart
-              ? "Added to Cart"
-              : "Add to Cart"}
-          </span>
-        </button>
+        {item.stock <= 0 ? (
+          <button
+            type="button"
+            className="ShopMain-cartButton"
+            disabled
+          >
+            <span className="ShopMain-cartIcon">
+              <CartIcon />
+            </span>
+            <span>Out of Stock</span>
+          </button>
+        ) : cartQty > 0 ? (
+          <div className="ShopMain-qtyStepper" aria-label={`Quantity for ${item.title}`}>
+            <button
+              type="button"
+              className="ShopMain-qtyStepBtn"
+              onClick={() => onDecrement(item, cartQty)}
+              aria-label="Decrease quantity"
+            >
+              −
+            </button>
+            <span className="ShopMain-qtyStepVal">{cartQty} in Cart</span>
+            <button
+              type="button"
+              className="ShopMain-qtyStepBtn"
+              onClick={() => onIncrement(item, cartQty)}
+              disabled={cartQty >= item.stock}
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className={`ShopMain-cartButton ${liked ? "ShopMain-moveToCartBtn" : ""}`}
+            onClick={() => onCart(item)}
+            aria-pressed={inCart}
+          >
+            <span className="ShopMain-cartIcon">
+              <CartIcon />
+            </span>
+            <span>{liked ? "Move to Cart" : "Add to Cart"}</span>
+          </button>
+        )}
       </div>
     </article>
   );
@@ -426,8 +464,8 @@ const ShopMain = ({ onAddToCart, onView }) => {
   const [sort, setSort] = useState("default");
   const [columns, setColumns] = useState(3);
   const [page, setPage] = useState(1);
-  const { isInWishlist, toggleWishlist } = useWishlist();
-  const { isInCart, addToCart, removeFromCart } = useCart();
+  const { isInWishlist, toggleWishlist, removeFromWishlist } = useWishlist();
+  const { isInCart, getItemQuantity, addToCart, removeFromCart, changeQuantity } = useCart();
   const [toast, setToast] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState({
@@ -692,12 +730,42 @@ const ShopMain = ({ onAddToCart, onView }) => {
         };
       }
       addToCart(cartPayload, 1);
-      showToast(
-        `"${item.title}${
-          cartPayload.sizeLabel ? ` (${cartPayload.sizeLabel})` : ""
-        }" added to your cart`
-      );
+      const wasWishlisted = isInWishlist(itemId);
+      if (wasWishlisted) {
+        removeFromWishlist(itemId);
+        showToast(
+          `"${item.title}${
+            cartPayload.sizeLabel ? ` (${cartPayload.sizeLabel})` : ""
+          }" moved to your cart`
+        );
+      } else {
+        showToast(
+          `"${item.title}${
+            cartPayload.sizeLabel ? ` (${cartPayload.sizeLabel})` : ""
+          }" added to your cart`
+        );
+      }
       if (onAddToCart) onAddToCart(cartPayload, true);
+    }
+  };
+
+  const handleIncrement = (item, currentQty) => {
+    const itemId = item.id || item._id;
+    if (currentQty >= item.stock) {
+      showToast(`Only ${item.stock} available in stock.`);
+      return;
+    }
+    changeQuantity(itemId, 1);
+  };
+
+  const handleDecrement = (item, currentQty) => {
+    const itemId = item.id || item._id;
+    if (currentQty <= 1) {
+      removeFromCart(itemId);
+      showToast(`"${item.title}" removed from cart`);
+      if (onAddToCart) onAddToCart(item, false);
+    } else {
+      changeQuantity(itemId, -1);
     }
   };
 
@@ -931,8 +999,11 @@ const ShopMain = ({ onAddToCart, onView }) => {
                   index={index}
                   liked={isInWishlist(item.id)}
                   inCart={isInCart(item.id)}
+                  cartQty={getItemQuantity(item.id)}
                   onLike={toggleLike}
                   onCart={toggleCart}
+                  onIncrement={handleIncrement}
+                  onDecrement={handleDecrement}
                   onView={onView ? onView : (clicked) => setQuickViewItem(clicked)}
                 />
               ))}

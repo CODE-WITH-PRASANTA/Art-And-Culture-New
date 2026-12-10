@@ -6,33 +6,33 @@
    ============================================================ */
 
 .BlogPosting {
-  --bp-ink: #1f2540;
-  --bp-text: #3a3f55;
-  --bp-muted: #7b8095;
-  --bp-line: #e3e6ef;
-  --bp-line-soft: #eef0f6;
+  --bp-ink: #2d2419;
+  --bp-text: #3f352a;
+  --bp-muted: #776c5f;
+  --bp-line: #e7dfd3;
+  --bp-line-soft: #f2ebe0;
   --bp-surface: #ffffff;
-  --bp-bg: #f4f5fa;
-  --bp-tint: #f8f9fd;
+  --bp-bg: #faf7f2;
+  --bp-tint: #fdfbf8;
 
-  --bp-primary: #2f3f8f;
-  --bp-primary-dark: #222f6d;
-  --bp-primary-soft: #e8ebfa;
+  --bp-primary: #8f683e;
+  --bp-primary-dark: #79552f;
+  --bp-primary-soft: #f7ebd9;
 
   --bp-gold: #e2a420;
   --bp-gold-soft: #fff4d9;
   --bp-green: #1f9d6b;
   --bp-green-soft: #dff5ec;
-  --bp-blue: #2a7de1;
-  --bp-blue-soft: #e1eefc;
+  --bp-blue: #8f683e;
+  --bp-blue-soft: #f7ebd9;
   --bp-red: #c73a3a;
   --bp-red-soft: #fde8e8;
 
   --bp-radius-lg: 18px;
   --bp-radius: 12px;
   --bp-radius-sm: 8px;
-  --bp-shadow: 0 1px 2px rgba(31, 37, 64, 0.05), 0 8px 24px rgba(31, 37, 64, 0.06);
-  --bp-shadow-lg: 0 24px 60px rgba(31, 37, 64, 0.28);
+  --bp-shadow: 0 1px 2px rgba(45, 36, 25, 0.05), 0 8px 24px rgba(45, 36, 25, 0.06);
+  --bp-shadow-lg: 0 24px 60px rgba(45, 36, 25, 0.28);
 
   font-family: Arial;
   color: var(--bp-text);
@@ -55,6 +55,11 @@
 .BlogPosting textarea {
   font-family: inherit;
   font-size: 14px;
+}
+
+.BlogPosting input,
+.BlogPosting select,
+.BlogPosting textarea {
   color: inherit;
 }
 
@@ -74,7 +79,7 @@
 }
 
 .BlogPosting :focus-visible {
-  outline: 3px solid rgba(47, 63, 143, 0.35);
+  outline: 3px solid rgba(143, 104, 62, 0.35);
   outline-offset: 2px;
 }
 
@@ -417,7 +422,7 @@
   outline: none;
   background: #fff;
   border-color: var(--bp-primary);
-  box-shadow: 0 0 0 4px rgba(47, 63, 143, 0.12);
+  box-shadow: 0 0 0 4px rgba(143, 104, 62, 0.12);
 }
 
 .BlogPosting-field select {
@@ -452,7 +457,7 @@
 .BlogPosting-inputWithIcon:focus-within {
   background: #fff;
   border-color: var(--bp-primary);
-  box-shadow: 0 0 0 4px rgba(47, 63, 143, 0.12);
+  box-shadow: 0 0 0 4px rgba(143, 104, 62, 0.12);
 }
 
 .BlogPosting-inputWithIcon > svg {
@@ -557,7 +562,7 @@
   background: #fff;
   border: 1px solid var(--bp-primary-soft);
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(31, 37, 64, 0.06);
+  box-shadow: 0 1px 2px rgba(45, 36, 25, 0.06);
   color: var(--bp-primary);
   font-size: 13px;
   font-weight: 600;
@@ -602,7 +607,7 @@
 
 .BlogPosting-editor:focus-within {
   border-color: var(--bp-primary);
-  box-shadow: 0 0 0 4px rgba(47, 63, 143, 0.12);
+  box-shadow: 0 0 0 4px rgba(143, 104, 62, 0.12);
 }
 
 .BlogPosting-editor .tox-tinymce {
@@ -699,7 +704,7 @@
   margin-bottom: 6px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 4px 14px rgba(47, 63, 143, 0.15);
+  box-shadow: 0 4px 14px rgba(143, 104, 62, 0.15);
   color: var(--bp-primary);
   font-size: 24px;
 }
@@ -909,11 +914,11 @@
   border: 0;
   background: linear-gradient(135deg, var(--bp-primary), var(--bp-primary-dark));
   color: #fff;
-  box-shadow: 0 6px 16px rgba(47, 63, 143, 0.28);
+  box-shadow: 0 6px 16px rgba(143, 104, 62, 0.28);
 }
 
 .BlogPosting-primaryButton:hover {
-  box-shadow: 0 8px 22px rgba(47, 63, 143, 0.4);
+  box-shadow: 0 8px 22px rgba(143, 104, 62, 0.4);
   filter: brightness(1.08);
 }
 
@@ -999,7 +1004,7 @@
 
 .BlogPosting-searchBox:focus-within {
   border-color: var(--bp-primary);
-  box-shadow: 0 0 0 4px rgba(47, 63, 143, 0.12);
+  box-shadow: 0 0 0 4px rgba(143, 104, 62, 0.12);
 }
 
 .BlogPosting-searchBox > svg {
@@ -1077,7 +1082,7 @@
 .BlogPosting-filterSelect select:focus {
   outline: none;
   border-color: var(--bp-primary);
-  box-shadow: 0 0 0 4px rgba(47, 63, 143, 0.12);
+  box-shadow: 0 0 0 4px rgba(143, 104, 62, 0.12);
 }
 
 /* Bulk bar */
@@ -1408,7 +1413,7 @@
 .BlogPosting-quickStatus:focus {
   outline: none;
   border-color: var(--bp-primary);
-  box-shadow: 0 0 0 3px rgba(47, 63, 143, 0.12);
+  box-shadow: 0 0 0 3px rgba(143, 104, 62, 0.12);
 }
 
 /* Empty state */
@@ -1490,7 +1495,7 @@
   background: var(--bp-primary);
   border-color: var(--bp-primary);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(47, 63, 143, 0.3);
+  box-shadow: 0 4px 12px rgba(143, 104, 62, 0.3);
 }
 
 .BlogPosting-paginationDots {

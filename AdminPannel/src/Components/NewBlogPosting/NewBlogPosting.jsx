@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Editor } from "@tinymce/tinymce-react";
-import { BLOGS_API_URL, formatImageUrl } from "../../config/api";
+import { BLOGS_API_URL, CATEGORIES_API_URL, formatImageUrl } from "../../config/api";
 import './NewBlogPosting.css'
 
 import {
@@ -29,17 +29,6 @@ import {
   FiHash,
 } from "react-icons/fi";
 
-
-const categories = [
-  "Art & Culture",
-  "Home Decor",
-  "Artist Stories",
-  "Events",
-  "Traditional Art",
-  "Guides",
-  "News",
-  "Other",
-];
 
 const statusOptions = ["Draft", "Published", "Scheduled"];
 
@@ -165,6 +154,8 @@ const NewBlogPosting = () => {
       const [activeTab, setActiveTab] = useState("form");
       const [blogs, setBlogs] = useState([]);
       const [loading, setLoading] = useState(false);
+      const [categories, setCategories] = useState([]);
+      const [loadingCategories, setLoadingCategories] = useState(true);
       const [form, setForm] = useState(createEmptyForm);
       const [editingId, setEditingId] = useState(null);
       const [search, setSearch] = useState("");
@@ -199,6 +190,31 @@ const NewBlogPosting = () => {
     
       useEffect(() => {
         fetchBlogs();
+      }, []);
+
+      useEffect(() => {
+        let isMounted = true;
+        const fetchCategories = async () => {
+          try {
+            setLoadingCategories(true);
+            const res = await fetch(CATEGORIES_API_URL);
+            const json = await res.json();
+            if (isMounted && json.success && Array.isArray(json.data)) {
+              setCategories(json.data.map((c) => c.name).filter(Boolean));
+            } else if (isMounted) {
+              setCategories([]);
+            }
+          } catch (err) {
+            console.error("Failed to fetch categories in BlogPosting:", err);
+            if (isMounted) setCategories([]);
+          } finally {
+            if (isMounted) setLoadingCategories(false);
+          }
+        };
+        fetchCategories();
+        return () => {
+          isMounted = false;
+        };
       }, []);
     
       useEffect(() => {
@@ -847,7 +863,13 @@ const NewBlogPosting = () => {
                     }))
                   }
                 >
-                  <option value="">Select category</option>
+                  <option value="">
+                    {loadingCategories
+                      ? "Loading categories..."
+                      : categories.length === 0
+                      ? "No categories found"
+                      : "Select category"}
+                  </option>
                   {categories.map((category) => (
                     <option key={category} value={category}>
                       {category}

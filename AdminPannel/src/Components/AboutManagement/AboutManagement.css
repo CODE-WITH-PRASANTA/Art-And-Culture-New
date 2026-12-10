@@ -1,0 +1,156 @@
+.AboutMgmt {
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+}
+
+.AboutMgmt-header {
+  margin-bottom: 20px;
+}
+
+.AboutMgmt-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.AboutMgmt-header p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #6b7280;
+}
+
+.AboutMgmt-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.AboutMgmt-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.AboutMgmt-alert--success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+.AboutMgmt-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  color: #6b7280;
+}
+
+.AboutMgmt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.AboutMgmt-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.AboutMgmt-cardHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #f3f4f6;
+  color: #7c5832;
+}
+
+.AboutMgmt-cardHead h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.AboutMgmt-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.AboutMgmt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.AboutMgmt-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.AboutMgmt-field input,
+.AboutMgmt-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 13.5px;
+  color: #111827;
+  background: #ffffff;
+}
+
+.AboutMgmt-field input:focus,
+.AboutMgmt-field textarea:focus {
+  outline: none;
+  border-color: #7c5832;
+}
+
+.AboutMgmt-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.AboutMgmt-saveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #7c5832;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.AboutMgmt-saveBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.AboutMgmt-spin {
+  animation: aboutSpin 1s linear infinite;
+}
+
+@keyframes aboutSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

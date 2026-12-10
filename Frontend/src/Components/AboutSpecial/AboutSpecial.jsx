@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import aboutImage from "../../assets/about-us-5.webp";
 import "./AboutSpecial.css";
+import { formatImageUrl } from "../../config/api";
 
 /* Small inline icons (no extra packages needed) */
 const iconProps = {
@@ -90,7 +91,18 @@ const features = [
   },
 ];
 
-const AboutSpecial = () => {
+const iconPool = [HeritageIcon, SymmetryIcon, CraftIcon, GiftDecorIcon, SparkIcon];
+
+const AboutSpecial = ({ data }) => {
+  const activeTitle = data?.title || "MDF Lippon Art Kits";
+  const activeIntro = data?.intro || "Our MDF Lippon Art Kits introduce creators to the beauty of Lippon-inspired art, known for its decorative patterns, raised textures, and traditional visual appeal.";
+  const activeSubintro = data?.subintro || "Inspired by the distinctive craft traditions of Kutch and Gujarat, these kits can help children, beginners, and art enthusiasts explore geometric designs, mirror-inspired details, and decorative motifs on an MDF base.";
+  const activeListHeading = data?.listHeading || "{activeListHeading}";
+  const activeOutro = data?.outro || "Our intention is to make traditional art-inspired experiences more approachable while encouraging respect for the artists, communities, and cultural heritage behind these craft forms.";
+  const activeFeatures = Array.isArray(data?.features) && data.features.length > 0
+    ? data.features.map((f, idx) => ({ ...f, id: idx + 1, Icon: iconPool[idx % iconPool.length] }))
+    : features;
+  const activeImg = data?.image ? formatImageUrl(data.image) : aboutImage;
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -130,27 +142,18 @@ const AboutSpecial = () => {
         {/* ---------------- Content ---------------- */}
         <div className="AboutSpecial-content">
           <h2 id="AboutSpecial-heading" className="AboutSpecial-title">
-            MDF Lippon Art Kits
+            {activeTitle}
           </h2>
           <span className="AboutSpecial-titleLine" aria-hidden="true" />
 
-          <p className="AboutSpecial-intro">
-            Our <strong>MDF Lippon Art Kits</strong> introduce creators to the
-            beauty of Lippon-inspired art, known for its decorative patterns,
-            raised textures, and traditional visual appeal.
-          </p>
+          <p className="AboutSpecial-intro">{activeIntro}</p>
 
-          <p className="AboutSpecial-subintro">
-            Inspired by the distinctive craft traditions of Kutch and Gujarat,
-            these kits can help children, beginners, and art enthusiasts explore
-            geometric designs, mirror-inspired details, and decorative motifs on
-            an MDF base.
-          </p>
+          <p className="AboutSpecial-subintro">{activeSubintro}</p>
 
           <h3 className="AboutSpecial-listHeading">What makes it special:</h3>
 
           <ul className="AboutSpecial-list">
-            {features.map(({ id, Icon, title, text }, index) => (
+            {activeFeatures.map(({ id, Icon, title, text }, index) => (
               <li
                 key={id}
                 className="AboutSpecial-item"
@@ -167,11 +170,7 @@ const AboutSpecial = () => {
             ))}
           </ul>
 
-          <p className="AboutSpecial-outro">
-            Our intention is to make traditional art-inspired experiences more
-            approachable while encouraging respect for the artists, communities,
-            and cultural heritage behind these craft forms.
-          </p>
+          <p className="AboutSpecial-outro">{activeOutro}</p>
         </div>
 
         {/* ---------------- Image ---------------- */}
@@ -181,7 +180,7 @@ const AboutSpecial = () => {
             <div className="AboutSpecial-imageWrap">
               <img
                 className="AboutSpecial-image"
-                src={aboutImage}
+                src={activeImg}
                 alt="Traditional Lippon-inspired raised texture and mirror work art on an MDF base"
                 loading="lazy"
               />

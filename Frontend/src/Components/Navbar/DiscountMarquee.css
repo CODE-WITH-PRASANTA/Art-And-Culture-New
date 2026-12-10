@@ -98,8 +98,14 @@
   align-items: center;
   white-space: nowrap;
   gap: 0;
-  animation: discountMarqueeSlide 38s linear infinite;
+  animation: discountMarqueeSlide 70s linear infinite;
   will-change: transform;
+}
+
+.DiscountMarquee-track--tagline {
+  min-width: 100%;
+  justify-content: flex-start;
+  animation: discountMarqueeTagline 55s linear infinite;
 }
 
 /* Pause scroll on hover so users can easily read or copy codes */
@@ -260,6 +266,15 @@
   }
   100% {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes discountMarqueeTagline {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
   }
 }
 

@@ -20,6 +20,7 @@ router.route("/:id")
   .delete(deleteComment);
 
 router.put("/:id/status", updateCommentStatus);
+router.patch("/:id/status", updateCommentStatus);
 
 module.exports = router;
 

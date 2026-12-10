@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./AboutMain.css";
+import { formatImageUrl } from "../../config/api";
 
 import imageOne from "../../assets/WhatsApp Image 2026-11-18 at 3.51.21 PM.jpeg";
 import imageTwo from "../../assets/WhatsApp Image 2026-11-18 at 3.51.24 PM.jpeg";
@@ -60,7 +61,16 @@ const AboutMainCounter = ({ end, decimals, suffix, start }) => {
   );
 };
 
-const AboutMain = () => {
+const AboutMain = ({ data }) => {
+  const activeEyebrow = data?.eyebrow || "OUR STORY & OUR PASSION";
+  const activeTitle = data?.title || "{activeTitle}";
+  const activeDescription = data?.description || "";
+  const activeValues = Array.isArray(data?.values) && data.values.length > 0 ? data.values : values;
+  const activeStats = Array.isArray(data?.stats) && data.stats.length > 0
+    ? data.stats.map((s, idx) => ({ ...s, id: idx + 1 }))
+    : stats;
+  const activeImg1 = data?.imageOne ? formatImageUrl(data.imageOne) : imageOne;
+  const activeImg2 = data?.imageTwo ? formatImageUrl(data.imageTwo) : imageTwo;
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -101,7 +111,7 @@ const AboutMain = () => {
       <div className="AboutMain-container">
         <div className="AboutMain-content">
           <span className="AboutMain-eyebrow">
-            OUR STORY &amp; OUR PASSION
+            {activeEyebrow}
           </span>
 
           <h2 id="AboutMain-heading" className="AboutMain-title">
@@ -110,18 +120,10 @@ const AboutMain = () => {
 
           <span className="AboutMain-titleLine" aria-hidden="true" />
 
-          <p className="AboutMain-text">
-          Our vision is to inspire a generation that values creativity,
-           appreciates cultural heritage, and finds joy in making things by hand.
-            We aspire to build Art & Cultures into a trusted destination for DIY art kits,
-            creative learning experiences, culturally inspired crafts, and thoughtful gifting.
-            We want children to discover their creative potential, families to spend meaningful time together,
-            and traditional art-inspired experiences to find a place in modern lifestyles
-
-          </p>
+          <p className="AboutMain-text">{activeDescription || "Inspiring creativity and preserving cultural heritage."}</p>
 
           <ul className="AboutMain-values">
-            {values.map((item, index) => (
+            {activeValues.map((item, index) => (
               <li
                 key={item}
                 className="AboutMain-valueItem"
@@ -148,7 +150,7 @@ const AboutMain = () => {
           </ul>
 
           <div className="AboutMain-stats">
-            {stats.map((stat, index) => (
+            {activeStats.map((stat, index) => (
               <div
                 key={stat.id}
                 className="AboutMain-statItem"
@@ -174,7 +176,7 @@ const AboutMain = () => {
             <div className="AboutMain-imageWrap">
               <img
                 className="AboutMain-image"
-                src={imageOne}
+                src={activeImg1}
                 alt="Artwork and colorful floral details"
                 loading="lazy"
                 decoding="async"
@@ -186,7 +188,7 @@ const AboutMain = () => {
             <div className="AboutMain-imageWrap">
               <img
                 className="AboutMain-image"
-                src={imageTwo}
+                src={activeImg2}
                 alt="Creative portrait surrounded by colorful nature"
                 loading="lazy"
                 decoding="async"

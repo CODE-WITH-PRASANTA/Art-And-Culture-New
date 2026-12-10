@@ -48,11 +48,11 @@ const Artwork = () => {
   const trackRef = useRef(null);
   const intervalRef = useRef(null);
 
-  const { isInWishlist, toggleWishlist } = useWishlist();
+  const { isInWishlist, toggleWishlist, removeFromWishlist } = useWishlist();
 
   const [artworkItems, setArtworkItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { isInCart, addToCart: addItemToCart } = useCart();
+  const { isInCart, getItemQuantity, addToCart: addItemToCart, removeFromCart, changeQuantity } = useCart();
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
@@ -175,11 +175,14 @@ const Artwork = () => {
   }, [scrollArtwork, artworkItems]);
 
   const addToCart = (item) => {
-    setCart((previous) =>
-      previous.includes(item.id) ? previous : [...previous, item.id]
-    );
-
-    setNotice(`${item.title} added to cart.`);
+    addItemToCart(item, 1);
+    const wasWishlisted = isInWishlist(item.id);
+    if (wasWishlisted) {
+      removeFromWishlist(item.id);
+      setNotice(`${item.title} moved to cart.`);
+    } else {
+      setNotice(`${item.title} added to cart.`);
+    }
     window.clearTimeout(addToCart.noticeTimer);
 
     addToCart.noticeTimer = window.setTimeout(() => {
@@ -227,6 +230,7 @@ const Artwork = () => {
             {artworkItems.map((item) => {
               const isWishlisted = isInWishlist(item.id);
               const isAdded = isInCart(item.id);
+              const cartQty = getItemQuantity(item.id);
 
               return (
                 <article
@@ -288,20 +292,52 @@ const Artwork = () => {
                       <span>Price:</span> {formatPrice(item.price)}
                     </p>
 
-                    <button
-                      type="button"
-                      className={`Artwork-buy-button ${
-                        isAdded ? "Artwork-buy-button-added" : ""
-                      }`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        addToCart(item);
-                      }}
-                      disabled={isAdded}
-                    >
-                      {isAdded ? <FaCheck /> : <FaShoppingCart />}
-                      <span>{isAdded ? "Added to Cart" : "Add to Cart"}</span>
-                    </button>
+                    {cartQty > 0 ? (
+                      <div
+                        className="ShopMain-qtyStepper"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Quantity for ${item.title}`}
+                      >
+                        <button
+                          type="button"
+                          className="ShopMain-qtyStepBtn"
+                          onClick={() => {
+                            if (cartQty <= 1) {
+                              removeFromCart(item.id);
+                              setNotice(`${item.title} removed from cart.`);
+                            } else {
+                              changeQuantity(item.id, -1);
+                            }
+                          }}
+                          aria-label="Decrease quantity"
+                        >
+                          −
+                        </button>
+                        <span className="ShopMain-qtyStepVal">{cartQty} in Cart</span>
+                        <button
+                          type="button"
+                          className="ShopMain-qtyStepBtn"
+                          onClick={() => changeQuantity(item.id, 1)}
+                          aria-label="Increase quantity"
+                        >
+                          +
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className={`Artwork-buy-button ${
+                          isWishlisted ? "ShopMain-moveToCartBtn" : ""
+                        }`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          addToCart(item);
+                        }}
+                      >
+                        <FaShoppingCart />
+                        <span>{isWishlisted ? "Move to Cart" : "Add to Cart"}</span>
+                      </button>
+                    )}
                   </div>
                 </article>
               );

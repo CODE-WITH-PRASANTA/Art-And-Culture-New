@@ -89,6 +89,8 @@ const feedbackRoutes = require("./src/routes/feedbackRoutes");
 const trainingCourseRoutes = require("./src/routes/trainingCourseRoutes");
 const courseEnquiryRoutes = require("./src/routes/courseEnquiryRoutes");
 const shippingRoutes = require("./src/routes/shippingRoutes");
+const aboutPageRoutes = require("./src/routes/aboutPageRoutes");
+const tagLineRoutes = require("./src/routes/tagLineRoutes");
 
 app.use("/api/admin/auth", adminAuthRoutes);
 app.use("/api/admin", adminAuthRoutes);
@@ -115,6 +117,8 @@ app.use("/api/training-courses", trainingCourseRoutes);
 app.use("/api/training-course", trainingCourseRoutes);
 app.use("/api/course-enquiries", courseEnquiryRoutes);
 app.use("/api/shipping", shippingRoutes);
+app.use("/api/about-page", aboutPageRoutes);
+app.use("/api/taglines", tagLineRoutes);
 
 /* ==============================
    404 HANDLER

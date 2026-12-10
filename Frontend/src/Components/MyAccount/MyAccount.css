@@ -3541,3 +3541,66 @@
 .MyAccount-google-icon {
   flex-shrink: 0;
 }
+
+.MyAccount-roleGroup {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 12px 20px;
+  background: #ffffff;
+  border: 1px solid #e6dfd5;
+  border-radius: 12px;
+  width: fit-content;
+  box-shadow: 0 2px 8px rgba(45, 36, 25, 0.04);
+  font-family: Arial, sans-serif;
+}
+
+.MyAccount-roleOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b4238;
+  transition: color 0.2s ease;
+}
+
+.MyAccount-roleOption--active {
+  color: #7c3213;
+}
+
+.MyAccount-roleRadio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.MyAccount-roleCircle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #b5aba0;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.MyAccount-roleOption--active .MyAccount-roleCircle {
+  border-color: #7c3213;
+}
+
+.MyAccount-roleOption--active .MyAccount-roleCircle::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7c3213;
+}

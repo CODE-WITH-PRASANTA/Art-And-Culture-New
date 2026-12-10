@@ -313,6 +313,7 @@ const MyAccount = ({ onAuthSuccess }) => {
     email: "",
     location: "",
     phone: "",
+    role: "Customer",
   });
   const [profileNotice, setProfileNotice] = useState("");
   const [profileBusy, setProfileBusy] = useState(false);
@@ -517,12 +518,20 @@ const MyAccount = ({ onAuthSuccess }) => {
   // Hydrate profile form when user changes
   useEffect(() => {
     if (user) {
+      const lowerRole = String(user.role || "").toLowerCase();
+      const normalizedRole =
+        lowerRole === "artiste" || lowerRole === "artist"
+          ? "Artiste"
+          : lowerRole === "wholesaler"
+          ? "Wholesaler"
+          : "Customer";
       setProfileForm({
         firstName: user.firstName || "",
         lastName: user.lastName || "",
         email: user.email || "",
         location: user.location || "",
         phone: user.phone || "",
+        role: normalizedRole,
       });
     }
   }, [user]);
@@ -1439,12 +1448,41 @@ const MyAccount = ({ onAuthSuccess }) => {
                   </div>
 
                   <div className="MyAccount-field">
+                    <label>Account Type</label>
+                    <div className="MyAccount-roleGroup" role="radiogroup" aria-label="Select account type">
+                      {["Artiste", "Customer", "Wholesaler"].map((typeOption) => (
+                        <label
+                          key={typeOption}
+                          className={`MyAccount-roleOption ${
+                            profileForm.role === typeOption ? "MyAccount-roleOption--active" : ""
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="role"
+                            value={typeOption}
+                            checked={profileForm.role === typeOption}
+                            onChange={handleProfileChange}
+                            className="MyAccount-roleRadio"
+                          />
+                          <span className="MyAccount-roleCircle" aria-hidden="true" />
+                          <span className="MyAccount-roleText">{typeOption}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="MyAccount-field">
                     <label>Account Role &amp; Membership</label>
                     <div className="MyAccount-input-wrapper" style={{ opacity: 0.85, background: "#f8f5f0" }}>
                       <ShieldCheck size={18} />
                       <input
                         type="text"
-                        value={`${user.role === "admin" ? "Administrator" : "Art Collector"} · Member since ${joinedDate}`}
+                        value={`${
+                          String(user.role || "").toLowerCase() === "admin"
+                            ? "Administrator"
+                            : profileForm.role || "Customer"
+                        } · Member since ${joinedDate}`}
                         disabled
                         readOnly
                       />

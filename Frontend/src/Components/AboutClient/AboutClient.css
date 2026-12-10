@@ -832,3 +832,5 @@
     transform: none;
   }
 }
+
+.AboutClient-review, .AboutClient-cardTitle { overflow-wrap: break-word; word-break: break-word; }
