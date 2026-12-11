@@ -38,13 +38,6 @@ const getArtImage = (art, fallbackIndex = 0) => {
   return shopImages[fallbackIndex % shopImages.length];
 };
 
-const priceOptions = [
-  { value: "under500", label: "Under ₹500", min: 0, max: 500 },
-  { value: "500to1500", label: "₹500 – ₹1,500", min: 500, max: 1500 },
-  { value: "1500to3000", label: "₹1,500 – ₹3,000", min: 1500, max: 3000 },
-  { value: "above3000", label: "Above ₹3,000", min: 3000, max: Infinity },
-];
-
 const sortOptions = [
   { value: "default", label: "Default Sorting" },
   { value: "priceLow", label: "Price: Low to High" },
@@ -52,8 +45,14 @@ const sortOptions = [
   { value: "az", label: "Title: A to Z" },
 ];
 
-const emptyFilters = { category: [], subCategory: [], artist: [], price: [] };
+/* price is now a slider (separate state), so it is no longer in `filters` */
+const emptyFilters = { category: [], subCategory: [], artist: [] };
 const ARTIST_PREVIEW = 8;
+
+/* Price slider is fixed: ₹0 to ₹15,000 */
+const PRICE_MIN = 0;
+const PRICE_MAX = 15000;
+const PRICE_STEP = 100;
 
 /* ---------------- Helpers ---------------- */
 const formatMoney = (value) =>
@@ -443,6 +442,73 @@ const ShopMainGroup = ({
   );
 };
 
+/* ---------------- Sidebar price slider (single line) ---------------- */
+const ShopMainPriceGroup = ({
+  id,
+  title,
+  min,
+  max,
+  step,
+  value,
+  onChange,
+  open,
+  onOpen,
+  index,
+}) => {
+  const pct = max > min ? ((value - min) / (max - min)) * 100 : 100;
+
+  return (
+    <div
+      className={`ShopMain-group ${open ? "ShopMain-groupOpen" : ""}`}
+      style={{ "--delay": `${0.2 + index * 0.08}s` }}
+    >
+      <button
+        type="button"
+        className="ShopMain-groupHead"
+        onClick={() => onOpen(id)}
+        aria-expanded={open}
+        aria-controls={`ShopMain-group-${id}`}
+      >
+        <h3 className="ShopMain-groupTitle">{title}</h3>
+        <span className="ShopMain-groupChevron">
+          <ChevronIcon />
+        </span>
+      </button>
+
+      <div className="ShopMain-groupPanel" id={`ShopMain-group-${id}`}>
+        <div className="ShopMain-groupInner">
+          <div className="ShopMain-price">
+            <div className="ShopMain-priceTop">
+              <span className="ShopMain-priceLabel">Price</span>
+              <span className="ShopMain-priceValue">
+                Up to {formatMoney(value)}
+              </span>
+            </div>
+
+            <input
+              className="ShopMain-range"
+              type="range"
+              min={min}
+              max={max}
+              step={step}
+              value={value}
+              style={{ "--pct": `${pct}%` }}
+              onChange={(e) => onChange(Number(e.target.value))}
+              aria-label="Maximum price"
+              aria-valuetext={`Up to ${formatMoney(value)}`}
+            />
+
+            <div className="ShopMain-priceEnds">
+              <span>{formatMoney(min)}</span>
+              <span>{formatMoney(max)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 /* =====================================================================
    Main component
    Optional props:  onAddToCart(item, added)   onView(item)
@@ -461,6 +527,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
 
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState(emptyFilters);
+  const [maxPrice, setMaxPrice] = useState(null); // null = no price limit
   const [sort, setSort] = useState("default");
   const [columns, setColumns] = useState(3);
   const [page, setPage] = useState(1);
@@ -566,9 +633,16 @@ const ShopMain = ({ onAddToCart, onView }) => {
     return Array.from(set).filter(Boolean);
   }, [artworks]);
 
+  /* Fixed price slider bounds (₹0 – ₹15,000) */
+  const priceMax = PRICE_MAX;
+  const priceStep = PRICE_STEP;
+
+  const priceValue = Math.min(maxPrice ?? priceMax, priceMax);
+  const priceActive = maxPrice !== null && priceValue < priceMax;
+
   /* Counters shown beside each filter option */
   const counts = useMemo(() => {
-    const result = { category: {}, subCategory: {}, artist: {}, price: {} };
+    const result = { category: {}, subCategory: {}, artist: {} };
     artworks.forEach((item) => {
       if (item.category) {
         result.category[item.category] = (result.category[item.category] || 0) + 1;
@@ -580,8 +654,6 @@ const ShopMain = ({ onAddToCart, onView }) => {
       if (item.artist) {
         result.artist[item.artist] = (result.artist[item.artist] || 0) + 1;
       }
-      const range = priceOptions.find((p) => item.price >= p.min && item.price < p.max);
-      if (range) result.price[range.value] = (result.price[range.value] || 0) + 1;
     });
     return result;
   }, [artworks, filters.category]);
@@ -589,7 +661,6 @@ const ShopMain = ({ onAddToCart, onView }) => {
   /* Filter + sort */
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
-    const ranges = priceOptions.filter((p) => filters.price.includes(p.value));
 
     const list = artworks.filter((item) => {
       if (
@@ -607,7 +678,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
         return false;
       if (filters.artist.length && !filters.artist.includes(item.artist))
         return false;
-      if (ranges.length && !ranges.some((r) => item.price >= r.min && item.price < r.max))
+      if (priceActive && item.price > priceValue)
         return false;
       return true;
     });
@@ -617,7 +688,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
     if (sort === "priceHigh") sorted.sort((a, b) => b.price - a.price);
     if (sort === "az") sorted.sort((a, b) => a.title.localeCompare(b.title));
     return sorted;
-  }, [artworks, search, filters, sort]);
+  }, [artworks, search, filters, sort, priceActive, priceValue]);
 
   const total = filtered.length;
   const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
@@ -630,7 +701,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
     filters.category.length +
     filters.subCategory.length +
     filters.artist.length +
-    filters.price.length;
+    (priceActive ? 1 : 0);
 
   /* Bring the results into view when the page changes */
   useEffect(() => {
@@ -676,8 +747,14 @@ const ShopMain = ({ onAddToCart, onView }) => {
     setPage(1);
   };
 
+  const handlePriceChange = (value) => {
+    setMaxPrice(value >= priceMax ? null : value);
+    setPage(1);
+  };
+
   const clearAll = () => {
     setFilters(emptyFilters);
+    setMaxPrice(null);
     setSearch("");
     setPage(1);
   };
@@ -774,12 +851,10 @@ const ShopMain = ({ onAddToCart, onView }) => {
     setPage(value);
   };
 
-  const labelFor = (group, value) =>
-    group === "price" ? priceOptions.find((o) => o.value === value)?.label || value : value;
-
   const chips = Object.keys(filters).flatMap((group) =>
     filters[group].map((value) => ({ group, value }))
   );
+  const hasChips = chips.length > 0 || priceActive;
 
   return (
     <section
@@ -869,14 +944,15 @@ const ShopMain = ({ onAddToCart, onView }) => {
               onOpen={toggleGroup}
               preview={ARTIST_PREVIEW}
             />
-            <ShopMainGroup
+            <ShopMainPriceGroup
               id="price"
               index={3}
               title="Price Range"
-              options={priceOptions}
-              selected={filters.price}
-              onToggle={toggleFilter}
-              counts={counts.price}
+              min={PRICE_MIN}
+              max={priceMax}
+              step={priceStep}
+              value={priceValue}
+              onChange={handlePriceChange}
               open={openGroups.price}
               onOpen={toggleGroup}
             />
@@ -962,7 +1038,7 @@ const ShopMain = ({ onAddToCart, onView }) => {
             </div>
           </div>
 
-          {chips.length > 0 && (
+          {hasChips && (
             <div className="ShopMain-chips">
               {chips.map(({ group, value }) => (
                 <button
@@ -971,10 +1047,20 @@ const ShopMain = ({ onAddToCart, onView }) => {
                   className="ShopMain-chip"
                   onClick={() => toggleFilter(group, value)}
                 >
-                  <span>{labelFor(group, value)}</span>
+                  <span>{value}</span>
                   <CloseIcon size={13} />
                 </button>
               ))}
+              {priceActive && (
+                <button
+                  type="button"
+                  className="ShopMain-chip"
+                  onClick={() => handlePriceChange(priceMax)}
+                >
+                  <span>Up to {formatMoney(priceValue)}</span>
+                  <CloseIcon size={13} />
+                </button>
+              )}
               <button type="button" className="ShopMain-chipsClear" onClick={clearAll}>
                 Clear all
               </button>

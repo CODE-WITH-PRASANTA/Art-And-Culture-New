@@ -19,7 +19,9 @@
   width: 100%;
   padding: clamp(58px, 7.5vw, 58px) 0;
   overflow: hidden;
-  background: var(--AboutMain-bg);
+   background:
+    radial-gradient(ellipse at 50% 5%, rgba(241, 219, 189, 0.22), transparent 42%),
+    var(--Gallary-cream);
   color: var(--AboutMain-ink);
   font-family: var(--font-family-primary);
   -webkit-font-smoothing: antialiased;

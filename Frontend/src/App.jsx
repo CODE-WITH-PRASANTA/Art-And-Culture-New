@@ -24,7 +24,7 @@ import Blog from "./Components/Blog/Blog";
 import Gallary from "./Pages/Gallary/Gallary";
 import Coupons from "./Pages/Coupons/Coupons";
 import Training from "./Pages/Training/Training";
-import TrainingDetails from "./Pages/Training/TrainingDetails";
+import TrainingDetails from "./Components/TrainingDetails/TrainingDetails";
 import ClassDetails from "./Pages/ClassDetails/ClassDetails";
 import RequestArtClass from "./Pages/RequestArtClass/RequestArtClass";
 import OrderDetails from "./Pages/OrderDetails/OrderDetails";

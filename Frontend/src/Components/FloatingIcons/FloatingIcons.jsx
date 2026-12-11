@@ -5,7 +5,7 @@ import "./FloatingIcons.css";
    ART & CULTURE CONTACT DETAILS
 ========================================= */
 
-const envWa = import.meta.env.VITE_WHATSAPP_NUMBER || "8117048317";
+const envWa = import.meta.env.VITE_WHATSAPP_NUMBER || "7302577395";
 const cleanWa = String(envWa).replace(/\D/g, "");
 const fullWa = cleanWa.length === 10 ? `91${cleanWa}` : cleanWa;
 

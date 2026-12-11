@@ -2552,9 +2552,18 @@ const MyAccount = ({ onAuthSuccess }) => {
             <span className="MyAccount-orb MyAccount-orb--4" />
 
             <div className="MyAccount-brand">
-              <img src={logo} alt="Art & Culture logo" />
+              <div className="MyAccount-logo-badge">
+                <span className="MyAccount-logo-ring" aria-hidden="true" />
+                <span
+                  className="MyAccount-logo-ring MyAccount-logo-ring--outer"
+                  aria-hidden="true"
+                />
+                <div className="MyAccount-logo-circle">
+                  <img src={logo} alt="Art & Culture logo" />
+                </div>
+              </div>
               <div className="MyAccount-brand-text">
-                <strong>Art &amp; Culture</strong>
+                <strong>The Art &amp; Culture Hub</strong>
                 <small>Discover Art. Celebrate Culture.</small>
               </div>
             </div>

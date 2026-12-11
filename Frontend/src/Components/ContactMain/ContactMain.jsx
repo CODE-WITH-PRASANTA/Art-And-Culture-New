@@ -49,41 +49,68 @@ const SendIcon = () => (
   </svg>
 );
 
+const ArrowIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M7 17L17 7M9 7h8v8" />
+  </svg>
+);
+
 /* ---------------- Contact details (edit freely) ---------------- */
-const MAP_QUERY = "Bhubaneswar, Odisha, India";
-const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(
-  MAP_QUERY
-)}&z=13&output=embed`;
-const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  MAP_QUERY
-)}`;
+const ADDRESS =
+  "House No. 92, Mansi Vihar, Sector 23, Sanjay Nagar, Ghaziabad, Uttar Pradesh 201002";
+
+/* Exact pin from the Google Maps location (latitude, longitude) */
+const MAP_LAT = 28.6990698;
+const MAP_LNG = 77.4544211;
+
+const MAP_EMBED = `https://www.google.com/maps?q=${MAP_LAT},${MAP_LNG}&z=17&output=embed`;
+
+const MAP_LINK =
+  "https://www.google.com/maps/place/92,+Jagriti+Vihar-2,+Mansi+Vihar,+Sector+23,+Sanjay+Nagar,+Ghaziabad,+Uttar+Pradesh+201017/@28.6990698,77.4518462,17z/data=!3m1!4b1!4m6!3m5!1s0x390cf17114cdcbbf:0xebece1e9820aac87!8m2!3d28.6990698!4d77.4544211!16s%2Fg%2F11csg0ghqn?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D";
 
 const details = [
   {
     id: 1,
     Icon: PinIcon,
     label: "Our Location",
-    value: "123 Art Gallery Street, Bhubaneswar, Odisha 751001",
+    lines: [{ text: ADDRESS, href: MAP_LINK, external: true }],
+    action: { label: "Get Directions", href: MAP_LINK },
   },
   {
     id: 2,
     Icon: PhoneIcon,
     label: "Call Us",
-    value: "+91 674 123 4567",
-    href: "tel:+916741234567",
+    lines: [
+      { text: "+91 73025 77395", href: "tel:+917302577395" },
+      { text: "+91 80762 25575", href: "tel:+918076225575" },
+    ],
   },
   {
     id: 3,
     Icon: MailIcon,
     label: "Email Us",
-    value: "support@artandculture.com",
-    href: "mailto:support@artandculture.com",
+    lines: [
+      {
+        text: "support@artandculture.com",
+        href: "mailto:support@artandculture.com",
+      },
+    ],
   },
   {
     id: 4,
     Icon: ClockIcon,
     label: "Working Hours",
-    value: "Mon - Sat: 9:00 AM - 6:00 PM",
+    lines: [{ text: "Mon - Sat: 9:00 AM - 6:00 PM" }],
   },
 ];
 
@@ -246,7 +273,7 @@ const ContactMain = ({ onSubmit }) => {
 
         {/* ---------------- Details ---------------- */}
         <ul className="ContactMain-info">
-          {details.map(({ id, Icon, label, value, href }, index) => (
+          {details.map(({ id, Icon, label, lines, action }, index) => (
             <li
               key={id}
               className="ContactMain-infoItem"
@@ -257,12 +284,38 @@ const ContactMain = ({ onSubmit }) => {
               </span>
               <div className="ContactMain-infoBody">
                 <h3 className="ContactMain-infoLabel">{label}</h3>
-                {href ? (
-                  <a className="ContactMain-infoValue" href={href}>
-                    {value}
+
+                <div className="ContactMain-infoLines">
+                  {lines.map((line) =>
+                    line.href ? (
+                      <a
+                        key={line.text}
+                        className="ContactMain-infoValue"
+                        href={line.href}
+                        {...(line.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {line.text}
+                      </a>
+                    ) : (
+                      <p key={line.text} className="ContactMain-infoValue">
+                        {line.text}
+                      </p>
+                    )
+                  )}
+                </div>
+
+                {action && (
+                  <a
+                    className="ContactMain-infoAction"
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{action.label}</span>
+                    <ArrowIcon />
                   </a>
-                ) : (
-                  <p className="ContactMain-infoValue">{value}</p>
                 )}
               </div>
             </li>
@@ -474,7 +527,7 @@ const ContactMain = ({ onSubmit }) => {
                 </div>
               </div>
               <figcaption className="ContactMain-plaque">
-                Art &amp; Culture &middot; Bhubaneswar
+                Art &amp; Culture &middot; Ghaziabad
               </figcaption>
             </figure>
           </div>
@@ -484,7 +537,7 @@ const ContactMain = ({ onSubmit }) => {
         <div className="ContactMain-map">
           <iframe
             className="ContactMain-mapFrame"
-            title="Art & Culture location in Bhubaneswar, Odisha"
+            title="Art & Culture location in Sanjay Nagar, Ghaziabad"
             src={MAP_EMBED}
             loading="lazy"
             allowFullScreen
@@ -497,7 +550,7 @@ const ContactMain = ({ onSubmit }) => {
             rel="noopener noreferrer"
           >
             <PinIcon />
-            <span>Bhubaneswar, Odisha &middot; View larger map</span>
+            <span>Sanjay Nagar, Ghaziabad &middot; View larger map</span>
           </a>
         </div>
       </div>

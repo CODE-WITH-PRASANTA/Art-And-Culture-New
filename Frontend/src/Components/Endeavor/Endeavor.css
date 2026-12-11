@@ -13,7 +13,9 @@
   overflow: hidden;
 
   color: var(--Endeavor-text);
-  background: #ffffff;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(241, 219, 189, 0.22), transparent 42%),
+    var(--Gallary-cream);
 
   font-family: var(--font-family-primary);
   box-sizing: border-box;
