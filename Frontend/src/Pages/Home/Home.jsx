@@ -7,7 +7,6 @@ import Collection from "../../Components/Collection/Collection";
 import Essence from "../../Components/Essence/Essence";
 import Endeavor from "../../Components/Endeavor/Endeavor";
 import ArtworkCategory from "../../Components/ArtworkCategory/ArtworkCategory";
-import SpecialUs from "../../Components/SpecialUs/SpecialUs";
 import Testimonial from "../../Components/Testimonial/Testimonial";
 import CustomerFeedback from "../../Components/CustomerFeedback/CustomerFeedback";
 import HomeBlog from "../../Components/HomeBlog/HomeBlog";
@@ -22,7 +21,6 @@ const Home = () => {
       <Essence />
       <Endeavor />
       <ArtworkCategory />
-      <SpecialUs />
       <Testimonial />
       <CustomerFeedback />
       <HomeBlog />

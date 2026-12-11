@@ -4,7 +4,7 @@ import "./Essence.css";
 
 // Import your artwork from the assets folder.
 // Replace this filename with your actual image filename.
-import essenceArtwork from "../../assets/WhatsApp Image 2026-11-18 at 3.51.17 PM.jpeg";
+import essenceArtwork from "../../assets/WhatsApp Image 2026-11-18 at 3.51.19 PM.jpeg";
 
 const Essence = () => {
   const sectionRef = useRef(null);
@@ -127,7 +127,7 @@ const Essence = () => {
           {/* RIGHT: CONTENT */}
           <div className="Essence-content">
             <h2 className="Essence-title" id="Essence-title">
-              Nurturing Every Child’s Imagination
+              Nurturing Every Child’s Imagination with “Every Creation Tells a Story”
             </h2>
 
             <p className="Essence-description">
@@ -170,12 +170,12 @@ const Essence = () => {
 
               {/* STARBURST BUTTON */}
               <Link
-                to="/about-us"
+                to="/training-and-course"
                 className="Essence-learn-more"
                 aria-label="Learn more about Art & Cultures"
               >
                 <span>
-                  Learn
+                 Explore
                   <br />
                   More
                 </span>

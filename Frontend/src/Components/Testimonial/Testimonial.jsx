@@ -1,192 +1,332 @@
+
 import React, { useEffect, useState } from "react";
+
 import {
   FaQuoteRight,
-  FaChevronUp,
-  FaChevronDown,
+  FaChevronLeft,
+  FaChevronRight,
   FaStar,
 } from "react-icons/fa";
+
 import { FEEDBACK_API_URL } from "../../config/api";
 import "./Testimonial.css";
-import testimonialImage from "../../assets/WhatsApp Image 2026-11-18 at 3.51.19 PM.jpeg";
+
+// ==========================================
+// TESTIMONIAL IMAGES
+// ==========================================
+
+import image1 from "../../assets/testimonial-1.png";
+import image2 from "../../assets/testimonial-2.png";
+import image3 from "../../assets/testimonial-3.png";
+
+const testimonialImages = [image1, image2, image3];
 
 const Testimonial = () => {
   const [testimonials, setTestimonials] = useState([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  // Fetch only real approved testimonials from database
+  // ==========================================
+  // FETCH CUSTOMER REVIEWS
+  // ==========================================
+
   useEffect(() => {
     let isMounted = true;
 
-    const fetchApprovedReviews = async () => {
+    const fetchTestimonials = async () => {
       try {
         setLoading(true);
-        // 1. Fetch approved feedbacks with cache buster
-        const res = await fetch(`${FEEDBACK_API_URL}?status=Approved&_t=${Date.now()}`);
-        const data = await res.json();
-        let rawFeedbacks =
-          data && data.success && Array.isArray(data.data) && data.data.length > 0
-            ? data.data
-            : [];
 
-        // 2. If no approved feedbacks found, load all feedbacks from database
-        if (rawFeedbacks.length === 0) {
+        let feedbacks = [];
+
+        // Fetch approved reviews
+        const response = await fetch(
+          `${FEEDBACK_API_URL}?status=Approved&_t=${Date.now()}`
+        );
+
+        const result = await response.json();
+
+        if (
+          result?.success &&
+          Array.isArray(result.data) &&
+          result.data.length > 0
+        ) {
+          feedbacks = result.data;
+        }
+
+        // Fallback: Fetch all reviews
+        if (feedbacks.length === 0) {
           try {
-            const allRes = await fetch(`${FEEDBACK_API_URL}?_t=${Date.now()}`);
-            const allData = await allRes.json();
+            const allResponse = await fetch(
+              `${FEEDBACK_API_URL}?_t=${Date.now()}`
+            );
+
+            const allResult = await allResponse.json();
+
             if (
-              allData &&
-              allData.success &&
-              Array.isArray(allData.data) &&
-              allData.data.length > 0
+              allResult?.success &&
+              Array.isArray(allResult.data)
             ) {
-              rawFeedbacks = allData.data;
+              feedbacks = allResult.data;
             }
-          } catch (e) {
-            console.warn("Could not fetch all feedbacks:", e);
+          } catch (error) {
+            console.warn("Unable to fetch all reviews:", error);
           }
         }
 
-        if (isMounted && rawFeedbacks.length > 0) {
-          const mapped = rawFeedbacks.map((c, idx) => {
-            const authorName = c.name || c.author || "Art Connoisseur";
-            const initials = authorName
-              .split(/\s+/)
-              .slice(0, 2)
-              .map((n) => n[0].toUpperCase())
-              .join("");
+        if (!isMounted) return;
 
-            let formattedDate = "";
-            if (c.date) {
-              formattedDate = c.date;
-            } else if (c.createdAt) {
-              const d = new Date(c.createdAt);
-              formattedDate = !isNaN(d.getTime()) ? d.toISOString().slice(0, 10) : "";
-            }
+        const mappedReviews = feedbacks.map((item, index) => {
+          const name =
+            item.name || item.author || "Art Connoisseur";
 
-            return {
-              id: c._id || c.id || idx,
-              title: c.title || "Beautiful Art Collection!",
-              message: `"${c.comment}"`,
-              name: authorName,
-              role: "Verified Art Collector",
-              rating: typeof c.rating === "number" ? c.rating : 5,
-              date: formattedDate,
-              initials: initials || "AC",
-              avatar:
-                c.avatar && (c.avatar.startsWith("http") || c.avatar.startsWith("/"))
-                  ? c.avatar
-                  : "",
-            };
-          });
+          const initials = name
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((word) => word.charAt(0).toUpperCase())
+            .join("");
 
-          setTestimonials(mapped);
-        } else if (isMounted) {
+          let formattedDate = "";
+
+          if (item.date) {
+            formattedDate = item.date;
+          } else if (item.createdAt) {
+            const date = new Date(item.createdAt);
+
+            formattedDate = !isNaN(date.getTime())
+              ? date.toISOString().slice(0, 10)
+              : "";
+          }
+
+          return {
+            id: item._id || item.id || index,
+
+            title:
+              item.title || "Beautiful Art Collection",
+
+            message:
+              item.comment ||
+              "Beautiful collection and excellent quality.",
+
+            name,
+
+            role: "Verified Art Collector",
+
+            rating: Math.min(
+              5,
+              Math.max(0, Number(item.rating) || 5)
+            ),
+
+            date: formattedDate,
+
+            initials: initials || "AC",
+
+            avatar:
+              item.avatar &&
+              (item.avatar.startsWith("http") ||
+                item.avatar.startsWith("/"))
+                ? item.avatar
+                : "",
+          };
+        });
+
+        setTestimonials(mappedReviews);
+        setSlideIndex(0);
+
+      } catch (error) {
+        console.error("Failed to load testimonials:", error);
+
+        if (isMounted) {
           setTestimonials([]);
         }
-      } catch (err) {
-        console.error("Failed to load approved feedback for Testimonial:", err);
-        if (isMounted) setTestimonials([]);
       } finally {
-        if (isMounted) setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
-    fetchApprovedReviews();
+    fetchTestimonials();
 
     return () => {
       isMounted = false;
     };
   }, []);
 
-  const totalTestimonials = testimonials.length;
-
-  const showNext = () => {
-    if (totalTestimonials === 0) return;
-    setActiveIndex((current) => (current + 1) % totalTestimonials);
-  };
-
-  const showPrevious = () => {
-    if (totalTestimonials === 0) return;
-    setActiveIndex(
-      (current) => (current - 1 + totalTestimonials) % totalTestimonials
-    );
-  };
+  // ==========================================
+  // AUTOMATIC SLIDER
+  // BOTH SIDES MOVE EVERY 3 SECONDS
+  // ==========================================
 
   useEffect(() => {
-    if (isPaused || totalTestimonials <= 1) return undefined;
-
     const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % totalTestimonials);
-    }, 4500);
+      setSlideIndex((current) => current + 1);
+    }, 3000);
 
     return () => window.clearInterval(interval);
-  }, [isPaused, totalTestimonials]);
+  }, []);
+
+  // ==========================================
+  // NEXT SLIDE
+  // ==========================================
+
+  const showNext = () => {
+    setSlideIndex((current) => current + 1);
+  };
+
+  // ==========================================
+  // PREVIOUS SLIDE
+  // ==========================================
+
+  const showPrevious = () => {
+    setSlideIndex((current) => Math.max(0, current - 1));
+  };
+
+  // ==========================================
+  // CURRENT IMAGE AND REVIEW
+  // ==========================================
+
+  const imageIndex = slideIndex % testimonialImages.length;
+
+  const reviewIndex =
+    testimonials.length > 0
+      ? slideIndex % testimonials.length
+      : 0;
+
+  const currentReview = testimonials[reviewIndex];
+
+  // ==========================================
+  // RENDER
+  // ==========================================
 
   return (
-    <section className="Testimonial" aria-label="Customer Testimonials">
+    <section
+      className="Testimonial"
+      aria-label="Customer Testimonials"
+    >
       <div className="Testimonial-container">
-        {/* Left artist photograph */}
-        <div className="Testimonial-visual">
-          <img
-            src={testimonialImage}
-            alt="Artist painting a landscape outdoors"
-            className="Testimonial-image"
-            loading="lazy"
-          />
-        </div>
 
-        {/* Right testimonial carousel */}
-        <div className="Testimonial-content">
+        {/* =====================================
+            LEFT IMAGE SLIDER
+        ===================================== */}
+
+        <div className="Testimonial-visual">
+
           <div
-            className="Testimonial-viewport"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocus={() => setIsPaused(true)}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setIsPaused(false);
-              }
+            className="Testimonial-image-track"
+            style={{
+              transform: `translateX(-${imageIndex * 100}%)`,
             }}
           >
-            {totalTestimonials > 0 ? (
+            {testimonialImages.map((image, index) => (
               <div
-                className="Testimonial-track"
+                className="Testimonial-image-slide"
+                key={index}
+              >
+                <img
+                  src={image}
+                  alt={`Artwork collection ${index + 1}`}
+                  className="Testimonial-image"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* IMAGE DOTS */}
+
+          <div className="Testimonial-image-dots">
+            {testimonialImages.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                className={`Testimonial-dot ${
+                  imageIndex === index ? "active" : ""
+                }`}
+                onClick={() => {
+                  setSlideIndex(index);
+                }}
+                aria-label={`Show image ${index + 1}`}
+              />
+            ))}
+          </div>
+
+          {/* IMAGE COUNTER */}
+
+          <div className="Testimonial-image-count">
+            0{imageIndex + 1} / 0{testimonialImages.length}
+          </div>
+
+        </div>
+
+        {/* =====================================
+            RIGHT REVIEW SLIDER
+        ===================================== */}
+
+        <div className="Testimonial-content">
+
+          <div className="Testimonial-review-viewport">
+
+            {loading ? (
+
+              <div className="Testimonial-loading">
+                <span className="Testimonial-spinner" />
+                <p>Loading customer reviews...</p>
+              </div>
+
+            ) : testimonials.length > 0 ? (
+
+              <div
+                className="Testimonial-review-track"
                 style={{
-                  transform: `translateY(-${activeIndex * 399}px)`,
-                  transition: "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
-                  willChange: "transform",
+                  transform: `translateX(-${reviewIndex * 100}%)`,
                 }}
               >
+
                 {testimonials.map((testimonial) => (
+
                   <article
                     className="Testimonial-card"
                     key={testimonial.id}
-                    aria-label={`Testimonial from ${testimonial.name}`}
                   >
+
+                    {/* QUOTE ICON */}
+
                     <FaQuoteRight
                       className="Testimonial-quote-icon"
-                      aria-hidden="true"
                     />
 
+                    {/* STAR RATING */}
+
                     <div className="Testimonial-stars">
-                      {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
-                        <FaStar key={i} />
+                      {Array.from({
+                        length: testimonial.rating,
+                      }).map((_, index) => (
+                        <FaStar key={index} />
                       ))}
                     </div>
+
+                    {/* TITLE */}
 
                     <h3 className="Testimonial-card-title">
                       {testimonial.title}
                     </h3>
 
+                    {/* CUSTOMER MESSAGE */}
+
                     <p className="Testimonial-message">
-                      {testimonial.message}
+                      "{testimonial.message}"
                     </p>
+
+                    {/* DIVIDER */}
 
                     <div className="Testimonial-card-divider" />
 
+                    {/* CUSTOMER DETAILS */}
+
                     <div className="Testimonial-reviewer">
+
                       {testimonial.avatar ? (
                         <img
                           className="Testimonial-avatar"
@@ -204,6 +344,7 @@ const Testimonial = () => {
                       )}
 
                       <div className="Testimonial-reviewer-info">
+
                         <h4 className="Testimonial-reviewer-name">
                           {testimonial.name}
                         </h4>
@@ -211,6 +352,7 @@ const Testimonial = () => {
                         <p className="Testimonial-reviewer-role">
                           {testimonial.role}
                         </p>
+
                       </div>
 
                       {testimonial.date && (
@@ -218,48 +360,108 @@ const Testimonial = () => {
                           {testimonial.date}
                         </time>
                       )}
+
                     </div>
+
                   </article>
+
                 ))}
+
               </div>
+
             ) : (
+
               <div className="Testimonial-empty-state">
-                <FaQuoteRight className="Testimonial-quote-icon" aria-hidden="true" />
+
+                <FaQuoteRight className="Testimonial-quote-icon" />
+
+                <div className="Testimonial-stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <FaStar key={star} />
+                  ))}
+                </div>
+
                 <h3 className="Testimonial-card-title">
-                  Beautiful Art Collection!
+                  Beautiful Art Collection
                 </h3>
+
                 <p className="Testimonial-message">
-                  Curated reflections and celebrations of timeless heritage and master craftsmanship from discerning art collectors across India.
+                  Discover our beautiful art collection,
+                  premium craftsmanship and timeless heritage.
                 </p>
+
+                <div className="Testimonial-card-divider" />
+
+                <div className="Testimonial-reviewer">
+                  <div className="Testimonial-avatar-initials">
+                    AC
+                  </div>
+
+                  <div className="Testimonial-reviewer-info">
+                    <h4 className="Testimonial-reviewer-name">
+                      Art Collectors
+                    </h4>
+
+                    <p className="Testimonial-reviewer-role">
+                      Our Valued Customers
+                    </p>
+                  </div>
+                </div>
+
               </div>
+
             )}
+
           </div>
 
-          {/* Vertical navigation controls (only shown if more than 1 testimonial) */}
-          {totalTestimonials > 1 && (
-            <div className="Testimonial-controls">
-              <button
-                type="button"
-                className="Testimonial-control"
-                onClick={showPrevious}
-                aria-label="Previous testimonial"
-                title="Previous testimonial"
-              >
-                <FaChevronUp />
-              </button>
+          {/* =====================================
+              NAVIGATION BUTTONS
+          ===================================== */}
 
-              <button
-                type="button"
-                className="Testimonial-control"
-                onClick={showNext}
-                aria-label="Next testimonial"
-                title="Next testimonial"
-              >
-                <FaChevronDown />
-              </button>
+          <div className="Testimonial-controls">
+
+            <button
+              type="button"
+              className="Testimonial-control"
+              onClick={showPrevious}
+              aria-label="Previous testimonial"
+              title="Previous testimonial"
+            >
+              <FaChevronLeft />
+            </button>
+
+            <button
+              type="button"
+              className="Testimonial-control"
+              onClick={showNext}
+              aria-label="Next testimonial"
+              title="Next testimonial"
+            >
+              <FaChevronRight />
+            </button>
+
+          </div>
+
+          {/* REVIEW COUNTER */}
+
+          {testimonials.length > 0 && (
+            <div className="Testimonial-counter">
+
+              <span>
+                {String(reviewIndex + 1).padStart(2, "0")}
+              </span>
+
+              <span className="Testimonial-counter-line" />
+
+              <span>
+                {String(testimonials.length).padStart(2, "0")}
+              </span>
+
             </div>
           )}
+
         </div>
+
       </div>
     </section>
   );

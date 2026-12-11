@@ -20,7 +20,6 @@ import MyAccount from "./Components/MyAccount/MyAccount";
 import FloatingIcons from "./Components/FloatingIcons/FloatingIcons";
 import TermAndCondition from "./Pages/TermAndCondition/TermAndCondition";
 import PrivacyPolicy from "./Pages/PrivacyPolicy/PrivacyPolicy";
-import SupportMain from "./Components/SupportMain/SupportMain";
 import Blog from "./Components/Blog/Blog";
 import Gallary from "./Pages/Gallary/Gallary";
 import Coupons from "./Pages/Coupons/Coupons";
@@ -70,7 +69,6 @@ const App = () => {
                 element={<TermAndCondition />}
               />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-              <Route path="/support" element={<SupportMain />} />
 
               {/* Blog and Collection Pages */}
               <Route path="/blog" element={<Blog />} />

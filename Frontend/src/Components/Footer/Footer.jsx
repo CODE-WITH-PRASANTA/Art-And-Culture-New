@@ -1,12 +1,9 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
-  FaLinkedinIn,
   FaFacebookF,
   FaInstagram,
-  FaXTwitter,
   FaYoutube,
   FaCcVisa,
   FaCcMastercard,
@@ -16,51 +13,45 @@ import {
 
 import "./Footer.css";
 import logo from "../../assets/Art and Culture logo.webp";
+import { FaWhatsapp } from "react-icons/fa";
 
-const BRAND_NAME = "Art & Culture";
-const BRAND_TAGLINE = "Discover Art. Celebrate Culture.";
+const BRAND_NAME = "The Art & Culture Hub";
+const BRAND_TAGLINE = "Don’t hold it - Live it - Spread it.";
 
 const menuLinks = [
   { title: "Home", path: "/" },
   { title: "About Us", path: "/about-us" },
   { title: "Shop", path: "/shop" },
   { title: "Training & Course", path: "/training-and-course" },
-  { title: "FAQ", path: "/faq" },
   { title: "Contact", path: "/contact" },
 ];
 
 const resourceLinks = [
   { title: "Blog", path: "/blog" },
-  { title: "How to Buy", path: "/how-to-buy" },
-  { title: "How to Sell", path: "/how-to-sell" },
+  { title: "Gallery", path: "/gallery" },
   { title: "FAQs", path: "/faq" },
-  { title: "Support Center", path: "/support" },
+  { title: "Support Center", path: "/contact" },
 ];
 
 const socialLinks = [
   {
-    title: "LinkedIn",
-    path: "https://www.linkedin.com/",
-    icon: <FaLinkedinIn />,
-  },
-  {
     title: "Facebook",
-    path: "https://www.facebook.com/",
+    path: "https://www.facebook.com/profile.php?id=61583903331260&rdid=3jpywfKXGa9FByto&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19fpzCPwLG%2F#",
     icon: <FaFacebookF />,
   },
   {
-    title: "Twitter / X",
-    path: "https://x.com/",
-    icon: <FaXTwitter />,
+    title: "WhatsApp",
+    path: "https://wa.me/917302577395",
+    icon: <FaWhatsapp />,
   },
   {
     title: "Instagram",
-    path: "https://www.instagram.com/",
+    path: "https://www.instagram.com/theartandculturehub?stkn=bjRzemdzN3hmcnJu",
     icon: <FaInstagram />,
   },
   {
     title: "YouTube",
-    path: import.meta.env.VITE_YOUTUBE_URL || "https://www.youtube.com/@theartandculturehub",
+    path: "https://www.youtube.com/@artandculturehub-v4o",
     icon: <FaYoutube />,
   },
 ];
@@ -126,10 +117,8 @@ const Footer = () => {
       className={`Footer ${visible ? "Footer--visible" : ""}`}
     >
       <div className="Footer-container">
-
         {/* Main Footer */}
         <div className="Footer-main">
-
           {/* Brand Section */}
           <div
             className="Footer-brand Footer-reveal"
@@ -301,7 +290,7 @@ const Footer = () => {
             className="Footer-legal-links"
             aria-label="Legal"
           >
-            <Link to="/support" className="Footer-legal-link">
+            <Link to="/contact" className="Footer-legal-link">
               Support Center
             </Link>
 
@@ -320,7 +309,6 @@ const Footer = () => {
             </Link>
           </nav>
         </div>
-
       </div>
     </footer>
   );
