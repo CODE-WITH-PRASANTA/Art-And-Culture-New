@@ -20,7 +20,9 @@
   width: 100%;
   padding: clamp(48px, 5.5vw, 76px) 0;
   overflow: hidden;
-  background: var(--FaqMain-bg);
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(241, 219, 189, 0.22), transparent 42%),
+    var(--Gallary-cream);
   color: var(--FaqMain-ink);
   font-family: var(--font-family-primary);
   -webkit-font-smoothing: antialiased;

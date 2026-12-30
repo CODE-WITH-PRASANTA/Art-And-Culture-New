@@ -1,12 +1,10 @@
-
-
 /* ==========================================
    HomeCard Section Container
 ========================================== */
 
 .HomeCard {
   width: 100%;
-  padding: 100px 24px;
+  padding: 70px 24px;
 
   /* Background inherited from Home.css */
   background: transparent;
@@ -58,12 +56,13 @@
 
 .HomeCard-title {
   font-family: var(--font-family-primary);
-  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
   font-weight: 400;
   color: #222222;
-  margin: 0 0 24px 0;
-  line-height: 1.15;
+  margin: 0 0 28px 0;
+  line-height: 1.18;
   letter-spacing: -0.5px;
+  max-width: 780px;
 }
 
 .HomeCard-title span {
@@ -72,14 +71,21 @@
   font-weight: 400;
 }
 
+.HomeCard-descriptionWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 740px;
+  margin: 0 auto 60px auto;
+}
+
 .HomeCard-description {
   font-family: var(--font-family-primary);
   font-style: italic;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.65;
+  font-size: clamp(1.05rem, 1.85vw, 1.25rem);
+  line-height: 1.7;
   color: #666666;
-  max-width: 680px;
-  margin: 0 auto 60px auto;
+  margin: 0;
   font-weight: 400;
 }
 
@@ -92,7 +98,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 40px;
   width: 100%;
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
 }
 
@@ -126,7 +132,7 @@
 .HomeCard-icon {
   font-size: 22px;
   color: #2c2c2c;
-  stroke-width: 0.5px;
+  stroke-width: 1.5px;
 }
 
 .HomeCard-featureTitle {
@@ -138,7 +144,7 @@
   text-transform: uppercase;
   line-height: 1.4;
   text-align: center;
-  max-width: 110px;
+  max-width: 130px;
 }
 
 /* ==========================================
@@ -150,7 +156,7 @@
     padding: 70px 20px;
   }
 
-  .HomeCard-description {
+  .HomeCard-descriptionWrapper {
     margin-bottom: 48px;
   }
 
@@ -170,7 +176,8 @@
     margin-bottom: 16px;
   }
 
-  .HomeCard-description {
+  .HomeCard-descriptionWrapper {
+    gap: 14px;
     margin-bottom: 40px;
   }
 

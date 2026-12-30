@@ -1,4 +1,3 @@
-
 /* ================= Tokens ================= */
 .ContactMain {
   --ContactMain-bg: #fbf8f2;
@@ -126,18 +125,50 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 22px;
+  gap: 14px;
   align-content: start;
 }
 
 .ContactMain-infoItem {
+  position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--ContactMain-border);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf2 100%);
+  box-shadow: 0 10px 24px -20px rgba(110, 70, 20, 0.5);
   opacity: 0;
   transform: translateX(-24px);
   transition: opacity 0.8s var(--ContactMain-ease) var(--delay, 0s),
-    transform 0.8s var(--ContactMain-ease) var(--delay, 0s);
+    transform 0.8s var(--ContactMain-ease) var(--delay, 0s),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* gold accent bar that grows on hover */
+.ContactMain-infoItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #e8b155, var(--ContactMain-gold));
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.45s var(--ContactMain-ease);
+}
+
+.ContactMain-infoItem:hover {
+  border-color: #e7cfa4;
+  box-shadow: 0 18px 32px -20px rgba(194, 119, 18, 0.55);
+}
+
+.ContactMain-infoItem:hover::before {
+  transform: scaleY(1);
 }
 
 .ContactMain-infoIcon {
@@ -166,16 +197,22 @@
 }
 
 .ContactMain-infoLabel {
-  margin: 0 0 3px;
+  margin: 0 0 4px;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--ContactMain-ink);
 }
 
+.ContactMain-infoLines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .ContactMain-infoValue {
   margin: 0;
   font-size: 0.93rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ContactMain-muted);
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -184,6 +221,52 @@
 
 a.ContactMain-infoValue:hover {
   color: var(--ContactMain-gold);
+}
+
+/* phone numbers get slightly stronger weight so they are easy to tap */
+a.ContactMain-infoValue[href^="tel:"] {
+  font-weight: 600;
+  color: #4b3d30;
+  letter-spacing: 0.01em;
+}
+
+a.ContactMain-infoValue[href^="tel:"]:hover {
+  color: var(--ContactMain-gold);
+}
+
+/* "Get Directions" pill */
+.ContactMain-infoAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid #efd7ac;
+  border-radius: 999px;
+  background: var(--ContactMain-peach);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ContactMain-goldDeep);
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease,
+    transform 0.35s var(--ContactMain-ease),
+    box-shadow 0.3s ease;
+}
+
+.ContactMain-infoAction svg {
+  transition: transform 0.35s var(--ContactMain-ease);
+}
+
+.ContactMain-infoAction:hover {
+  background: var(--ContactMain-gold);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px -10px rgba(194, 119, 18, 0.8);
+}
+
+.ContactMain-infoAction:hover svg {
+  transform: translate(2px, -2px);
 }
 
 /* ================= Form ================= */
@@ -746,6 +829,11 @@ a.ContactMain-infoValue:hover {
 
   .ContactMain-eyebrow {
     letter-spacing: 0.22em;
+  }
+
+  .ContactMain-infoItem {
+    padding: 14px 14px;
+    gap: 14px;
   }
 
   .ContactMain-frame {

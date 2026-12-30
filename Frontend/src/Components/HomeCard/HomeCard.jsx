@@ -1,41 +1,39 @@
-
 import React from 'react';
 import './HomeCard.css';
 
 // React Icons
 import { LiaHandPaper } from 'react-icons/lia';
-import { FiTruck } from 'react-icons/fi';
-import { PiLeafLight } from 'react-icons/pi';
-import { GoArrowSwitch } from 'react-icons/go';
+import { FiCheckCircle, FiTruck } from 'react-icons/fi';
+import { PiUsersThreeLight } from 'react-icons/pi';
 
 const HomeCard = () => {
   const features = [
     {
       id: 1,
       icon: <LiaHandPaper className="HomeCard-icon" />,
-      title: 'HAND CRAFTED',
+      title: 'CRAFTED WITH LOVE',
     },
     {
       id: 2,
-      icon: <FiTruck className="HomeCard-icon" />,
-      title: 'SHIPS IN 24 HRS',
+      icon: <FiCheckCircle className="HomeCard-icon" />,
+      title: 'QUALITY ASSURED',
     },
     {
       id: 3,
-      icon: <PiLeafLight className="HomeCard-icon" />,
-      title: '2M+ COMMUNITY',
+      icon: <FiTruck className="HomeCard-icon" />,
+      title: 'SAME-DAY DISPATCH',
     },
     {
       id: 4,
-      icon: <GoArrowSwitch className="HomeCard-icon" />,
-      title: '7-DAY EASY RETURN',
+      icon: <PiUsersThreeLight className="HomeCard-icon" />,
+      title: 'CREATIVE COMMUNITY',
     },
   ];
 
   return (
     <section
       className="HomeCard"
-      aria-label="Handmade Heritage Art and Idols Introduction"
+      aria-label="Art & Cultures Introduction"
     >
       <div className="HomeCard-container">
 
@@ -71,18 +69,21 @@ const HomeCard = () => {
         </div>
 
         <span className="HomeCard-tagline">
-          HANDMADE WITH INTENTION
+          CREATIVITY, MADE TO BE EXPERIENCED
         </span>
 
         <h2 className="HomeCard-title">
-          Made to be felt, <span>not just seen.</span>
+          Where creativity comes alive <span>and culture finds expression.</span>
         </h2>
 
-        <p className="HomeCard-description">
-          Idols, diyas, urlis, everyday gifts — each shaped by hand, with real care.
-          Not made to promise luck. Made to bring a little calm home.
-          Because what surrounds us shapes how we feel.
-        </p>
+        <div className="HomeCard-descriptionWrapper">
+          <p className="HomeCard-description">
+            At Art &amp; Cultures, we bring this spirit into contemporary experiences — from DIY art kits and traditional art-inspired creations to hands-on activities that encourage people of all ages to explore their imagination. We believe every individual has an artist within, and every handmade creation is an opportunity to learn, express, connect, and share.
+          </p>
+          <p className="HomeCard-description">
+            Our endeavor is to bring traditional inspiration and modern creativity closer together, making art an experience that families can enjoy, children can learn from, and communities can celebrate.
+          </p>
+        </div>
 
         <div className="HomeCard-featuresGrid">
           {features.map((item) => (

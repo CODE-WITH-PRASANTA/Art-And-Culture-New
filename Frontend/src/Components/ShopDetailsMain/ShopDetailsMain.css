@@ -16,7 +16,9 @@
   --ShopDetailsMain-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
-  background: var(--ShopDetailsMain-bg);
+    background:
+    radial-gradient(ellipse at 50% 5%, rgba(241, 219, 189, 0.22), transparent 42%),
+    var(--Gallary-cream);
   color: var(--ShopDetailsMain-ink);
   font-family: var(--font-family-primary);
   padding: clamp(36px, 5vw, 72px) 0 clamp(56px, 7vw, 100px);

@@ -17,7 +17,9 @@
   overflow: hidden;
 
   color: var(--Collection-text);
-  background: var(--Collection-background);
+   background:
+    radial-gradient(ellipse at 50% 5%, rgba(241, 219, 189, 0.22), transparent 42%),
+    var(--Gallary-cream);
 
   font-family: var(--font-family-primary);
   box-sizing: border-box;

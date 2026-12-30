@@ -1,33 +1,75 @@
+
 :root {
   --font-family-primary: Arial;
   --font-primary: var(--font-family-primary);
   --font-family: var(--font-family-primary);
+
+  /* Global Website Colors */
+  --Gallary-cream: #fbf7ef;
+  --Gallary-glow: rgba(241, 219, 189, 0.22);
 }
 
-/* Global CSS Reset & Overflow Safety */
-*, *::before, *::after {
+/* Global CSS Reset */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100%;
   max-width: 100%;
+  min-height: 100%;
   overflow-x: clip;
+
   font-family: var(--font-family-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Premium Global Background */
+  background:
+    radial-gradient(
+      ellipse at 50% 5%,
+      var(--Gallary-glow),
+      transparent 42%
+    ),
+    var(--Gallary-cream);
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
+/* React Root */
 #root {
   width: 100%;
   max-width: 100%;
   min-height: 100vh;
   overflow-x: clip;
   font-family: var(--font-family-primary);
+
+  background: transparent;
 }
 
-button, input, select, textarea, optgroup {
+/* Form Elements */
+button,
+input,
+select,
+textarea,
+optgroup {
   font-family: var(--font-family-primary);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Links */
+a {
+  text-decoration: none;
 }

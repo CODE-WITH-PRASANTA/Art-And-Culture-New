@@ -5,7 +5,9 @@
 .CustomerFeedback {
   width: 100%;
   padding: 85px 0 95px;
-  background: #fbf9f6;
+    background:
+    radial-gradient(ellipse at 50% 5%, rgba(241, 219, 189, 0.22), transparent 42%),
+    var(--Gallary-cream);
   color: #1a1613;
   font-family: var(--font-family-primary);
   box-sizing: border-box;
