@@ -1,4 +1,5 @@
-import { PAYMENT_API_URL } from "../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const PAYMENT_API_URL = `${API_BASE_URL}/api/payment`;
 
 /**
  * Ensures Razorpay checkout.js script is loaded on the page

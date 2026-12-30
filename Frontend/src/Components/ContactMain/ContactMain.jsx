@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import contactImage from "../../assets/about-us-1.webp";
-import { ENQUIRIES_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const ENQUIRIES_API_URL = `${API_BASE_URL}/api/enquiries`;
 import "./ContactMain.css";
 
 /* ---------------- Inline icons (no extra packages needed) ---------------- */

@@ -20,7 +20,8 @@ const formatPrice = (price) =>
     maximumFractionDigits: 0,
   }).format(price);
 
-import { API_BASE_URL, ARTS_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
 import { useWishlist } from "../../context/WishlistContext";
 
 const toArtSlug = (title, id) => {

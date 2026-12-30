@@ -19,7 +19,8 @@ import {
   FiMessageSquare,
   FiExternalLink,
 } from "react-icons/fi";
-import { COURSE_ENQUIRIES_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const COURSE_ENQUIRIES_API_URL = `${API_BASE_URL}/api/course-enquiries`;
 import "./TrainingCourseEnquiries.css";
 
 const TrainingCourseEnquiries = () => {

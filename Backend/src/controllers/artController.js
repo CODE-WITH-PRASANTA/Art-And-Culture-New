@@ -1,40 +1,11 @@
 const Art = require("../models/Art");
-const sharp = require("sharp");
-const path = require("path");
-const fs = require("fs");
-
-// Ensure upload directory exists
-const artsUploadDir = path.resolve(__dirname, "../../uploads/arts");
-if (!fs.existsSync(artsUploadDir)) {
-  fs.mkdirSync(artsUploadDir, { recursive: true });
-}
+const { uploadBase64ToR2, removeUploadedFile } = require("../middleware/upload");
 
 /**
- * Helper: Save base64 dataUrl to /uploads/arts/*.webp
+ * Helper: Save base64 dataUrl to Cloudflare R2 under uploads/arts/*.webp
  */
 const saveBase64Image = async (dataUrl, prefix = "art") => {
-  if (!dataUrl || typeof dataUrl !== "string") return "";
-  if (!dataUrl.startsWith("data:image/")) {
-    return dataUrl; // Already a URL or path
-  }
-
-  try {
-    const matches = dataUrl.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if (!matches || matches.length < 3) return dataUrl;
-
-    const buffer = Buffer.from(matches[2], "base64");
-    const filename = `${prefix}-${Date.now()}-${Math.round(Math.random() * 1e9)}.webp`;
-    const filepath = path.join(artsUploadDir, filename);
-
-    await sharp(buffer)
-      .webp({ quality: 85 })
-      .toFile(filepath);
-
-    return `/uploads/arts/${filename}`;
-  } catch (err) {
-    console.error("Error saving base64 image:", err);
-    return dataUrl;
-  }
+  return uploadBase64ToR2(dataUrl, "arts", prefix);
 };
 
 /**
@@ -690,27 +661,17 @@ exports.deleteArt = async (req, res) => {
       });
     }
 
-    // Optionally cleanup file uploads
+    // Cleanup R2 uploads
     if (Array.isArray(art.photos)) {
       for (const p of art.photos) {
-        if (p.url && p.url.startsWith("/uploads/arts/")) {
-          const filePath = path.join(__dirname, "../..", p.url);
-          if (fs.existsSync(filePath)) {
-            try {
-              fs.unlinkSync(filePath);
-            } catch (e) {}
-          }
+        if (p.url) {
+          await removeUploadedFile(p.url);
         }
       }
     }
 
-    if (art.signature && art.signature.url && art.signature.url.startsWith("/uploads/arts/")) {
-      const sigPath = path.join(__dirname, "../..", art.signature.url);
-      if (fs.existsSync(sigPath)) {
-        try {
-          fs.unlinkSync(sigPath);
-        } catch (e) {}
-      }
+    if (art.signature && art.signature.url) {
+      await removeUploadedFile(art.signature.url);
     }
 
     await art.deleteOne();

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FiSave, FiCheckCircle, FiAlertCircle, FiLoader, FiInfo } from "react-icons/fi";
-import { ABOUT_PAGE_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const ABOUT_PAGE_API_URL = `${API_BASE_URL}/api/about-page`;
 import "./AboutManagement.css";
 
 const defaultAboutData = {

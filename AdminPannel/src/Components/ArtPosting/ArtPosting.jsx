@@ -23,7 +23,10 @@ import {
 
 import "./ArtPosting.css";
 
-import { API_BASE_URL, ARTS_API_URL, CATEGORIES_API_URL, SUBCATEGORIES_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
+const CATEGORIES_API_URL = `${API_BASE_URL}/api/categories`;
+const SUBCATEGORIES_API_URL = `${API_BASE_URL}/api/subcategories`;
 
 const emptyForm = {
   artNo: "",

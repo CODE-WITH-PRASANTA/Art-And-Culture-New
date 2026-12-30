@@ -12,7 +12,8 @@ import {
 
 import "./Gallary.css";
 
-import { API_BASE_URL, GALLERY_API_URL as API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const GALLERY_API_URL = `${API_BASE_URL}/api/gallery`;
 
 const formatImageUrl = (url) => {
   if (!url) return "";

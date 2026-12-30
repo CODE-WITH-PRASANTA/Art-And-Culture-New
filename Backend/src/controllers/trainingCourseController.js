@@ -1,40 +1,11 @@
 const TrainingCourse = require("../models/TrainingCourse");
-const sharp = require("sharp");
-const path = require("path");
-const fs = require("fs");
-
-// Ensure upload directory exists
-const coursesUploadDir = path.resolve(__dirname, "../../uploads/courses");
-if (!fs.existsSync(coursesUploadDir)) {
-  fs.mkdirSync(coursesUploadDir, { recursive: true });
-}
+const { uploadBase64ToR2 } = require("../middleware/upload");
 
 /**
- * Helper: Save base64 dataUrl to /uploads/courses/*.webp
+ * Helper: Save base64 dataUrl to Cloudflare R2 under uploads/courses/*.webp
  */
 const saveCourseImage = async (dataUrl, prefix = "course") => {
-  if (!dataUrl || typeof dataUrl !== "string") return "";
-  if (!dataUrl.startsWith("data:image/")) {
-    return dataUrl; // Already a URL or path
-  }
-
-  try {
-    const matches = dataUrl.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if (!matches || matches.length < 3) return dataUrl;
-
-    const buffer = Buffer.from(matches[2], "base64");
-    const filename = `${prefix}-${Date.now()}-${Math.round(Math.random() * 1e9)}.webp`;
-    const filepath = path.join(coursesUploadDir, filename);
-
-    await sharp(buffer)
-      .webp({ quality: 85 })
-      .toFile(filepath);
-
-    return `/uploads/courses/${filename}`;
-  } catch (err) {
-    console.error("Error saving course image:", err);
-    return dataUrl;
-  }
+  return uploadBase64ToR2(dataUrl, "courses", prefix);
 };
 
 // @desc    Get all training courses

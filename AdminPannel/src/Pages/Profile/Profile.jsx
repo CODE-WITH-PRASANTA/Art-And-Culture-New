@@ -15,7 +15,8 @@ import {
   EyeOff,
   UserCheck,
 } from "lucide-react";
-import { ADMIN_AUTH_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const ADMIN_AUTH_API_URL = `${API_BASE_URL}/api/admin/auth`;
 import { getAdminToken, setAdminSession, getAdminUser } from "../../utils/adminAuth";
 import "./Profile.css";
 

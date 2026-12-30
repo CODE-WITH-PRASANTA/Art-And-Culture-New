@@ -16,7 +16,8 @@ import {
 
 import "./ArtCatagory.css";
 
-import { CATEGORIES_API_URL as API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const CATEGORIES_API_URL = `${API_BASE_URL}/api/categories`;
 
 const ArtCatagory = () => {
   const navigate = useNavigate();

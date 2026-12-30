@@ -1,31 +1,8 @@
-const fs = require("fs");
-const path = require("path");
-const sharp = require("sharp");
 const AboutPage = require("../models/AboutPage");
+const { uploadBase64ToR2 } = require("../middleware/upload");
 
 const saveAboutImage = async (dataUrl, prefix) => {
-  if (!dataUrl || typeof dataUrl !== "string") return "";
-  if (!dataUrl.startsWith("data:image/")) return dataUrl;
-
-  try {
-    const matches = dataUrl.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/);
-    if (!matches || matches.length !== 3) return dataUrl;
-
-    const buffer = Buffer.from(matches[2], "base64");
-    const uploadDir = path.join(__dirname, "..", "..", "uploads", "about");
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-
-    const filename = `${prefix}-${Date.now()}-${Math.round(Math.random() * 1e4)}.webp`;
-    const filepath = path.join(uploadDir, filename);
-
-    await sharp(buffer).webp({ quality: 85 }).toFile(filepath);
-    return `/uploads/about/${filename}`;
-  } catch (err) {
-    console.error("Error saving about page image:", err);
-    return dataUrl;
-  }
+  return uploadBase64ToR2(dataUrl, "about", prefix);
 };
 
 const INITIAL_ABOUT_DATA = {

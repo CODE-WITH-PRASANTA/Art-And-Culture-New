@@ -28,7 +28,9 @@ import {
 
 import "./ArtManage.css";
 
-import { API_BASE_URL, ARTS_API_URL, CATEGORIES_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
+const CATEGORIES_API_URL = `${API_BASE_URL}/api/categories`;
 
 const formatPrice = (price) =>
   new Intl.NumberFormat("en-IN", {

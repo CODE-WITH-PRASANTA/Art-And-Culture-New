@@ -46,11 +46,6 @@ app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 app.use(cookieParser());
 
 /* ==============================
-   STATIC UPLOADS
-============================== */
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-
-/* ==============================
    HEALTH CHECK ROUTE
 ============================== */
 app.get("/", (req, res) => {

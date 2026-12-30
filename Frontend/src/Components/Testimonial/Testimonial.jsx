@@ -5,7 +5,8 @@ import {
   FaChevronDown,
   FaStar,
 } from "react-icons/fa";
-import { FEEDBACK_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const FEEDBACK_API_URL = `${API_BASE_URL}/api/feedback`;
 import "./Testimonial.css";
 import testimonialImage from "../../assets/WhatsApp Image 2026-11-18 at 3.51.19 PM.jpeg";
 

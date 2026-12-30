@@ -17,7 +17,20 @@ import {
   FiX,
   FiStar,
 } from "react-icons/fi";
-import { TRAINING_COURSES_API_URL, formatImageUrl } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const R2_PUBLIC_URL = (import.meta.env.VITE_R2_PUBLIC_URL || "").replace(/\/+$/, "");
+const TRAINING_COURSES_API_URL = `${API_BASE_URL}/api/training-courses`;
+const formatImageUrl = (img) => {
+  if (!img) return "";
+  if (typeof img === "object") img = img.url || img.preview || img.dataUrl || "";
+  if (!img || typeof img !== "string") return "";
+  const cleanPath = img.replace(/\\/g, "/").trim();
+  const baseOrigin = R2_PUBLIC_URL || API_BASE_URL;
+  const localhostUploadsMatch = cleanPath.match(/^https?:\/\/localhost:\d+(\/uploads\/.+)$/i);
+  if (localhostUploadsMatch && localhostUploadsMatch[1]) return `${baseOrigin}${localhostUploadsMatch[1]}`;
+  if (cleanPath.startsWith("http://") || cleanPath.startsWith("https://") || cleanPath.startsWith("data:") || cleanPath.startsWith("blob:")) return cleanPath;
+  return `${baseOrigin}${cleanPath.startsWith("/") ? "" : "/"}${cleanPath}`;
+};
 import "./TrainingCourseManagement.css";
 
 const TrainingCourseManagement = () => {

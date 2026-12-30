@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { AUTH_API_URL } from "../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const AUTH_API_URL = `${API_BASE_URL}/api/auth`;
 
 const ACCESS_TOKEN_KEY = "art_culture_access_token";
 const REFRESH_TOKEN_KEY = "art_culture_refresh_token";

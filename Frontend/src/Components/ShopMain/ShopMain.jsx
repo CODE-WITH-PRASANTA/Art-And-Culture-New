@@ -15,7 +15,9 @@ import "./ShopMain.css";
 ===================================================================== */
 const shopImages = [shop1, shop2, shop3, shop4, shop5, shop6];
 const PER_PAGE = 6;
-import { API_BASE_URL, ARTS_API_URL, CATEGORIES_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
+const CATEGORIES_API_URL = `${API_BASE_URL}/api/categories`;
 import { useWishlist } from "../../context/WishlistContext";
 import { useCart } from "../../context/CartContext";
 

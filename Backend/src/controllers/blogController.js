@@ -1,47 +1,14 @@
 const Blog = require("../models/Blog");
-const sharp = require("sharp");
-const path = require("path");
-const fs = require("fs");
-
-// Ensure blog uploads directory exists
-const blogsUploadDir = path.resolve(__dirname, "../../uploads/blogs");
-if (!fs.existsSync(blogsUploadDir)) {
-  fs.mkdirSync(blogsUploadDir, { recursive: true });
-}
+const { uploadBase64ToR2, removeUploadedFile } = require("../middleware/upload");
 
 /**
- * Helper: Save base64 or buffer image to /uploads/blogs/*.webp
+ * Helper: Save base64 or buffer image to Cloudflare R2 under uploads/blogs/*.webp
  */
 const saveBase64ImageToWebp = async (imageInput, prefix = "blog") => {
   if (!imageInput) return "";
-
-  // If it's an object with { preview, dataUrl, url }
-  let dataUrl = typeof imageInput === "string" ? imageInput : (imageInput.preview || imageInput.dataUrl || imageInput.url || "");
-
+  const dataUrl = typeof imageInput === "string" ? imageInput : (imageInput.preview || imageInput.dataUrl || imageInput.url || "");
   if (!dataUrl || typeof dataUrl !== "string") return "";
-
-  // If already a relative path or remote URL, return as is
-  if (!dataUrl.startsWith("data:image/")) {
-    return dataUrl;
-  }
-
-  try {
-    const matches = dataUrl.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if (!matches || matches.length < 3) return dataUrl;
-
-    const buffer = Buffer.from(matches[2], "base64");
-    const filename = `${prefix}-${Date.now()}-${Math.round(Math.random() * 1e9)}.webp`;
-    const filepath = path.join(blogsUploadDir, filename);
-
-    await sharp(buffer)
-      .webp({ quality: 85 })
-      .toFile(filepath);
-
-    return `/uploads/blogs/${filename}`;
-  } catch (err) {
-    console.error("Error converting image to WebP:", err);
-    return dataUrl;
-  }
+  return uploadBase64ToR2(dataUrl, "blogs", prefix);
 };
 
 /**
@@ -475,23 +442,10 @@ exports.deleteBlog = async (req, res) => {
       });
     }
 
-    // Try deleting uploaded files if in /uploads/blogs/
-    const removeLocalFile = (relPath) => {
-      if (!relPath || typeof relPath !== "string" || !relPath.startsWith("/uploads/blogs/")) return;
-      const fileName = path.basename(relPath);
-      const fullPath = path.join(blogsUploadDir, fileName);
-      if (fs.existsSync(fullPath)) {
-        try {
-          fs.unlinkSync(fullPath);
-        } catch (e) {
-          console.warn("Could not delete file:", fullPath, e.message);
-        }
-      }
-    };
-
-    removeLocalFile(blog.mainImage);
+    // Delete uploaded files from R2
+    await removeUploadedFile(blog.mainImage);
     if (Array.isArray(blog.bodyImages)) {
-      blog.bodyImages.forEach(removeLocalFile);
+      await Promise.all(blog.bodyImages.map((img) => removeUploadedFile(img)));
     }
 
     await Blog.findByIdAndDelete(blog._id);

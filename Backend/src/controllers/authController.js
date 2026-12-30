@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const { removeUploadedFile } = require("../middleware/upload");
 const {
   generateAccessToken,
   generateRefreshToken,
@@ -397,7 +398,10 @@ exports.uploadAvatar = async (req, res) => {
       });
     }
 
-    const avatarUrl = req.file.relativeUrl || `/uploads/avatars/${req.file.filename}`;
+    const avatarUrl = req.file.url || req.file.relativeUrl;
+    if (user.avatar && user.avatar !== avatarUrl) {
+      await removeUploadedFile(user.avatar);
+    }
     user.avatar = avatarUrl;
     await user.save();
 

@@ -16,7 +16,8 @@ import {
   FiCalendar,
   FiAlertTriangle,
 } from "react-icons/fi";
-import { FEEDBACK_API_URL } from "../../config/api";
+const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const FEEDBACK_API_URL = `${API_BASE_URL}/api/feedback`;
 import "./Feedback.css";
 
 const Feedback = () => {

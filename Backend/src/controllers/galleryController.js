@@ -1,6 +1,5 @@
 const Gallery = require("../models/Gallery");
-const fs = require("fs");
-const path = require("path");
+const { removeUploadedFile } = require("../middleware/upload");
 
 // @desc    Get all gallery items
 // @route   GET /api/gallery
@@ -87,7 +86,7 @@ const createGalleryItem = async (req, res) => {
 
     let photoUrl = "";
     if (req.file) {
-      photoUrl = `/uploads/gallery/${req.file.filename}`;
+      photoUrl = req.file.url || req.file.relativeUrl;
     } else if (photo) {
       photoUrl = photo.trim();
     }
@@ -144,18 +143,11 @@ const updateGalleryItem = async (req, res) => {
     if (category !== undefined) updates.category = category.trim();
 
     if (req.file) {
-      // Remove previous local uploaded file if exists
-      if (existingItem.photo && existingItem.photo.startsWith("/uploads/")) {
-        const oldPath = path.resolve(__dirname, "../../", existingItem.photo.replace(/^\//, ""));
-        if (fs.existsSync(oldPath)) {
-          try {
-            fs.unlinkSync(oldPath);
-          } catch (e) {
-            console.warn("Could not delete old upload file:", e.message);
-          }
-        }
+      // Remove previous uploaded file from R2 if exists
+      if (existingItem.photo) {
+        await removeUploadedFile(existingItem.photo);
       }
-      updates.photo = `/uploads/gallery/${req.file.filename}`;
+      updates.photo = req.file.url || req.file.relativeUrl;
     } else if (photo) {
       updates.photo = photo.trim();
     }
@@ -195,16 +187,9 @@ const deleteGalleryItem = async (req, res) => {
       });
     }
 
-    // Delete local upload file if exists
-    if (item.photo && item.photo.startsWith("/uploads/")) {
-      const filePath = path.resolve(__dirname, "../../", item.photo.replace(/^\//, ""));
-      if (fs.existsSync(filePath)) {
-        try {
-          fs.unlinkSync(filePath);
-        } catch (e) {
-          console.warn("Could not delete file from disk:", e.message);
-        }
-      }
+    // Delete upload file from R2 if exists
+    if (item.photo) {
+      await removeUploadedFile(item.photo);
     }
 
     await Gallery.findByIdAndDelete(id);
