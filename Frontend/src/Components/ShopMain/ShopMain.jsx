@@ -24,6 +24,7 @@ const shop6 =
 const shopImages = [shop1, shop2, shop3, shop4, shop5, shop6];
 const PER_PAGE = 6;
 
+
 /* ---------------- API Configuration ---------------- */
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL ||
@@ -31,7 +32,8 @@ const API_BASE_URL = (
   ""
 ).replace(/\/+$/, "");
 
-const ARTS_API_URL = `${API_BASE_URL}/api/arts`; 
+const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
+const CATEGORIES_API_URL = `${API_BASE_URL}/api/categories`;
 
 const getArtImage = (art, fallbackIndex = 0) => {
   if (art.photos && art.photos.length > 0) {
