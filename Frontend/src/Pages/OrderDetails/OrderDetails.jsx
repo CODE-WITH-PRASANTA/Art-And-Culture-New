@@ -30,6 +30,7 @@ import { useAuth } from "../../context/AuthContext";
 import { downloadInvoicePdf } from "../../utils/generateInvoice";
 import "./OrderDetails.css";
 
+import getWhatsAppUrl from "../../utils/getWhatsAppUrl";
 const heroFallback =
   "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/my-account.webp";
 

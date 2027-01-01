@@ -39,7 +39,7 @@ import {
   Download,
 } from "lucide-react";
 import formatImageUrl from "../../utils/formatImageUrl";
-
+import getWhatsAppUrl from "../../utils/getWhatsAppUrl";
 import { useAuth } from "../../context/AuthContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { useCart } from "../../context/CartContext";
