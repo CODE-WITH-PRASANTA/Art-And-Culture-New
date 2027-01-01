@@ -38,6 +38,7 @@ import {
   Camera,
   Download,
 } from "lucide-react";
+import formatImageUrl from "../../utils/formatImageUrl";
 
 import { useAuth } from "../../context/AuthContext";
 import { useWishlist } from "../../context/WishlistContext";

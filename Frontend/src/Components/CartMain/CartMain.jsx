@@ -16,6 +16,7 @@ import {
   Loader2,
   Gift,
 } from "lucide-react";
+import formatImageUrl from "../../utils/formatImageUrl";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
