@@ -1,19 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import aboutImage from "../../assets/about-us-5.webp";
 import "./AboutSpecial.css";
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const R2_PUBLIC_URL = (import.meta.env.VITE_R2_PUBLIC_URL || "").replace(/\/+$/, "");
-const formatImageUrl = (img) => {
-  if (!img) return "";
-  if (typeof img === "object") img = img.url || img.preview || img.dataUrl || "";
-  if (!img || typeof img !== "string") return "";
-  const cleanPath = img.replace(/\\/g, "/").trim();
-  const baseOrigin = R2_PUBLIC_URL || API_BASE_URL;
-  const localhostUploadsMatch = cleanPath.match(/^https?:\/\/localhost:\d+(\/uploads\/.+)$/i);
-  if (localhostUploadsMatch && localhostUploadsMatch[1]) return `${baseOrigin}${localhostUploadsMatch[1]}`;
-  if (cleanPath.startsWith("http://") || cleanPath.startsWith("https://") || cleanPath.startsWith("data:") || cleanPath.startsWith("blob:")) return cleanPath;
-  return `${baseOrigin}${cleanPath.startsWith("/") ? "" : "/"}${cleanPath}`;
-};
+
+
+const ABOUT_IMAGE_URL =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/about-us-5.webp";
 
 /* Small inline icons (no extra packages needed) */
 const iconProps = {
@@ -114,7 +104,7 @@ const AboutSpecial = ({ data }) => {
   const activeFeatures = Array.isArray(data?.features) && data.features.length > 0
     ? data.features.map((f, idx) => ({ ...f, id: idx + 1, Icon: iconPool[idx % iconPool.length] }))
     : features;
-  const activeImg = data?.image ? formatImageUrl(data.image) : aboutImage;
+  const activeImg = data?.image ? formatImageUrl(data.image) : ABOUT_IMAGE_URL;
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 

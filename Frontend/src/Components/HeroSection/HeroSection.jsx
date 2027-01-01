@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -8,11 +7,15 @@ import {
 } from 'react-icons/fi';
 import './HeroSection.css';
 
-// Import slider images only
-import slide1Img from '../../assets/Priyanka_Svastika_Banner.webp';
-import slide2Img from '../../assets/Ganesha_Banner_2.webp';
-import slide3Img from '../../assets/mayur.webp';
-import slide4Img from '../../assets/Meenakari_Elephant_Banner.webp';
+// Slider image URLs
+const slide1Img =
+  'https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Priyanka_Svastika_Banner.webp';
+const slide2Img =
+  'https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Ganesha_Banner_2.webp';
+const slide3Img =
+  'https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/mayur.webp';
+const slide4Img =
+  'https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Meenakari_Elephant_Banner.webp';
 
 const SLIDE_DURATION = 6000;
 

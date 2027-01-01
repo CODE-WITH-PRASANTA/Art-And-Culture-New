@@ -4,8 +4,10 @@ import { FaArrowRight } from "react-icons/fa";
 
 import "./Endeavor.css";
 
-import endeavorImage from "../../assets/WhatsApp Image 2026-11-18 at 3.51.48 PM.jpeg";
-import endeavorBanner from "../../assets/77d40989-01fd-4c04-ac57-48e310aca577.png";
+const endeavorImage =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/WhatsApp%20Image%202026-11-18%20at%203.51.48%20PM.webp";
+const endeavorBanner =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/frame.webp";
 
 const Endeavor = () => {
   const specialPoints = [

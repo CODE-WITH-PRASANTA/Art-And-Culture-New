@@ -1,25 +1,28 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import shop1 from "../../assets/shop-1.webp";
-import shop2 from "../../assets/shop-2.webp";
-import shop3 from "../../assets/shop-3.webp";
-import shop4 from "../../assets/shop-4.webp";
-import shop5 from "../../assets/shop-5.webp";
-import shop6 from "../../assets/shop-6.webp";
 import "./ShopMain.css";
-
-/* =====================================================================
-   IMAGES  (src/assets/shop-1.webp ... shop-6.webp)
-   The 18 sample artworks below cycle through these 6 images.
-   To add more images: import them above and add them to `shopImages`.
-===================================================================== */
-const shopImages = [shop1, shop2, shop3, shop4, shop5, shop6];
-const PER_PAGE = 6;
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
-const CATEGORIES_API_URL = `${API_BASE_URL}/api/categories`;
 import { useWishlist } from "../../context/WishlistContext";
 import { useCart } from "../../context/CartContext";
+
+/* =====================================================================
+   IMAGES (R2 CDN URLs)
+   The sample artworks cycle through these 6 images.
+===================================================================== */
+const shop1 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-1.webp";
+const shop2 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-2.webp";
+const shop3 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-3.webp";
+const shop4 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-4.webp";
+const shop5 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-5.webp";
+const shop6 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-6.webp";
+
+const shopImages = [shop1, shop2, shop3, shop4, shop5, shop6];
+const PER_PAGE = 6;
 
 const getArtImage = (art, fallbackIndex = 0) => {
   if (art.photos && art.photos.length > 0) {

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import contactImage from "../../assets/about-us-1.webp";
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const ENQUIRIES_API_URL = `${API_BASE_URL}/api/enquiries`;
 import "./ContactMain.css";
+
+const CONTACT_IMAGE_URL =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/about-us-1.webp";
 
 /* ---------------- Inline icons (no extra packages needed) ---------------- */
 const iconProps = {
@@ -519,7 +519,7 @@ const ContactMain = ({ onSubmit }) => {
                   <div className="ContactMain-imageWrap">
                     <img
                       className="ContactMain-image"
-                      src={contactImage}
+                      src={CONTACT_IMAGE_URL}
                       alt="Framed landscape painting displayed in the Art & Culture gallery"
                       loading="lazy"
                     />

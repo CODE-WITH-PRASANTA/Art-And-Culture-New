@@ -13,13 +13,15 @@ import {
   Layers,
   Sparkle,
 } from "lucide-react";
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const ADMIN_AUTH_API_URL = `${API_BASE_URL}/api/admin/auth`;
 import { setAdminSession, isAdminAuthenticated } from "../../utils/adminAuth";
-import logoImg from "../../assets/logo.png";
-import artBannerImg from "../../assets/login-art-banner.webp";
-import artCardImg from "../../assets/login-art-card.webp";
 import "./Login.css";
+
+const logoImg =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Art_and_Culture_logo-removebg-preview.webp";
+const artBannerImg =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/login-art-banner.webp";
+const artCardImg =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/login-art-card.webp";
 
 const Login = () => {
   const navigate = useNavigate();

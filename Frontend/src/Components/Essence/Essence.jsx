@@ -2,9 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Essence.css";
 
-// Import your artwork from the assets folder.
-// Replace this filename with your actual image filename.
-import essenceArtwork from "../../assets/WhatsApp Image 2026-11-18 at 3.51.19 PM.jpeg";
+const essenceArtwork =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/WhatsApp%20Image%202026-11-18%20at%203.51.19%20PM.webp";
 
 const Essence = () => {
   const sectionRef = useRef(null);

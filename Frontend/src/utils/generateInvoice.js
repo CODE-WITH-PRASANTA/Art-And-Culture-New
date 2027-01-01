@@ -1,4 +1,5 @@
-import brandLogo from "../assets/Art_and_Culture_logo-removebg-preview.png";
+const BRAND_LOGO_URL =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Art_and_Culture_logo-removebg-preview.webp";
 
 /**
  * Convert number to Indian currency words
@@ -186,7 +187,7 @@ export async function downloadInvoicePdf(order) {
         <tr>
           <td style="vertical-align: middle; width: 60%;">
             <div style="display: flex; align-items: center; gap: 14px;">
-              <img src="${brandLogo}" alt="Art & Culture Logo" style="height: 68px; width: auto; object-fit: contain;" />
+              <img src="${BRAND_LOGO_URL}" alt="Art & Culture Logo" style="height: 68px; width: auto; object-fit: contain;" />
               <div>
                 <div style="font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #8a5524; text-transform: uppercase;">
                   Art &amp; Culture
@@ -385,4 +386,3 @@ export async function downloadInvoicePdf(order) {
     }
   }
 }
-
