@@ -21,6 +21,15 @@ const CARE_GUIDELINES = [
   "Dust the surface gently with a soft dry brush or cloth",
 ];
 
+/* ---------------- API Configuration ---------------- */
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_BACKEND_URL ||
+  ""
+).replace(/\/+$/, "");
+
+const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
+
 /* ---------------- Helpers ---------------- */
 const formatINR = (value) =>
   Number(value).toLocaleString("en-IN", {
