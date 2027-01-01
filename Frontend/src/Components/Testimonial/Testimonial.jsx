@@ -10,7 +10,6 @@ import {
 const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
 const FEEDBACK_API_URL = `${API_BASE_URL}/api/feedback`;
 
-import { FEEDBACK_API_URL } from "../../config/api";
 import "./Testimonial.css";
 
 // ==========================================
