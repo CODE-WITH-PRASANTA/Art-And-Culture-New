@@ -10,10 +10,12 @@ import {
   FaCcAmex,
   FaCcDiscover,
 } from "react-icons/fa6";
+import { FaWhatsapp } from "react-icons/fa";
 
 import "./Footer.css";
-import logo from "../../assets/Art and Culture logo.webp";
-import { FaWhatsapp } from "react-icons/fa";
+
+const logo =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Art%20and%20Culture%20logo.webp";
 
 const BRAND_NAME = "The Art & Culture Hub";
 const BRAND_TAGLINE = "Don’t hold it - Live it - Spread it.";

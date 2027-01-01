@@ -1,21 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./AboutMain.css";
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const R2_PUBLIC_URL = (import.meta.env.VITE_R2_PUBLIC_URL || "").replace(/\/+$/, "");
-const formatImageUrl = (img) => {
-  if (!img) return "";
-  if (typeof img === "object") img = img.url || img.preview || img.dataUrl || "";
-  if (!img || typeof img !== "string") return "";
-  const cleanPath = img.replace(/\\/g, "/").trim();
-  const baseOrigin = R2_PUBLIC_URL || API_BASE_URL;
-  const localhostUploadsMatch = cleanPath.match(/^https?:\/\/localhost:\d+(\/uploads\/.+)$/i);
-  if (localhostUploadsMatch && localhostUploadsMatch[1]) return `${baseOrigin}${localhostUploadsMatch[1]}`;
-  if (cleanPath.startsWith("http://") || cleanPath.startsWith("https://") || cleanPath.startsWith("data:") || cleanPath.startsWith("blob:")) return cleanPath;
-  return `${baseOrigin}${cleanPath.startsWith("/") ? "" : "/"}${cleanPath}`;
-};
 
-import imageOne from "../../assets/WhatsApp Image 2026-11-18 at 3.51.21 PM.jpeg";
-import imageTwo from "../../assets/WhatsApp Image 2026-11-18 at 3.51.24 PM.jpeg";
+const imageOne =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/WhatsApp%20Image%202026-11-18%20at%203.51.21%20PM.webp";
+const imageTwo =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/WhatsApp%20Image%202026-11-18%20at%203.51.24%20PM.webp";
 
 const values = ["Integrity", "Diversity", "Accessibility", "Support"];
 

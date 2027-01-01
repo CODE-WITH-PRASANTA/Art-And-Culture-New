@@ -16,22 +16,24 @@ import {
 
 import "./Navbar.css";
 import DiscountMarquee from "./DiscountMarquee";
-import logo from "../../assets/Art and Culture logo.webp";
 import { useWishlist } from "../../context/WishlistContext";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const R2_PUBLIC_URL = (import.meta.env.VITE_R2_PUBLIC_URL || "").replace(/\/+$/, "");
-const formatImageUrl = (img) => {
-  if (!img) return "";
-  if (typeof img === "object") img = img.url || img.preview || img.dataUrl || "";
-  if (!img || typeof img !== "string") return "";
-  const cleanPath = img.replace(/\\/g, "/").trim();
-  const baseOrigin = R2_PUBLIC_URL || API_BASE_URL;
-  const localhostUploadsMatch = cleanPath.match(/^https?:\/\/localhost:\d+(\/uploads\/.+)$/i);
-  if (localhostUploadsMatch && localhostUploadsMatch[1]) return `${baseOrigin}${localhostUploadsMatch[1]}`;
-  if (cleanPath.startsWith("http://") || cleanPath.startsWith("https://") || cleanPath.startsWith("data:") || cleanPath.startsWith("blob:")) return cleanPath;
-  return `${baseOrigin}${cleanPath.startsWith("/") ? "" : "/"}${cleanPath}`;
+
+const logo =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Art%20and%20Culture%20logo.webp";
+
+// Format user profile image URL
+const formatImageUrl = (image) => {
+  if (!image || typeof image !== "string") return "";
+
+  if (/^(https?:\/\/|data:|blob:)/i.test(image)) {
+    return image;
+  }
+
+  const baseURL = import.meta.env.VITE_API_URL || "";
+
+  return `${baseURL.replace(/\/+$/, "")}/${image.replace(/^\/+/, "")}`;
 };
 
 const Navbar = () => {

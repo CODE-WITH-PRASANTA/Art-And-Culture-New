@@ -8,10 +8,10 @@ import {
   FaQuoteLeft,
 } from "react-icons/fa";
 import { FiMessageSquare, FiAlertCircle } from "react-icons/fi";
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const FEEDBACK_API_URL = `${API_BASE_URL}/api/feedback`;
 import "./CustomerFeedback.css";
-import feedbackVisualImg from "../../assets/home2-artistic-banner-img.webp";
+
+const feedbackVisualImg =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/home2-artistic-banner-img.webp";
 
 const ratingLabels = {
   1: "Poor Experience",
@@ -339,4 +339,3 @@ const CustomerFeedback = () => {
 };
 
 export default CustomerFeedback;
-

@@ -24,7 +24,9 @@ import {
 } from "react-icons/fi";
 
 import "./Sidebar.css";
-import brandLogo from "../../assets/logo.png";
+
+const brandLogo =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Art_and_Culture_logo-removebg-preview.webp";
 
 const menuItems = [
   {

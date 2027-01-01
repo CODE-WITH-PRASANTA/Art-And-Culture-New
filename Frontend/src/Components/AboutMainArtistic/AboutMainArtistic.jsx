@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import aboutImage from "../../assets/about-us-3.webp";
 import "./AboutMainArtistic.css";
+
+const ABOUT_IMAGE_URL =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/about-us-3.webp";
+
 const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
 const R2_PUBLIC_URL = (import.meta.env.VITE_R2_PUBLIC_URL || "").replace(/\/+$/, "");
 const formatImageUrl = (img) => {
@@ -55,7 +58,7 @@ const AboutMainArtistic = ({ data }) => {
   const activeIntro = data?.intro || "At Art & Cultures, we want to make creativity a part of everyday life rather than an activity reserved for special occasions.";
   const activeListHeading = data?.listHeading || "{activeListHeading}";
   const activeSettings = Array.isArray(data?.settingsList) && data.settingsList.length > 0 ? data.settingsList : settingsList;
-  const activeImg = data?.image ? formatImageUrl(data.image) : aboutImage;
+  const activeImg = data?.image ? formatImageUrl(data.image) : ABOUT_IMAGE_URL;
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 

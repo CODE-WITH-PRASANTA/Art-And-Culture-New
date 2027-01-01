@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 
 import {
@@ -7,8 +6,6 @@ import {
   FaChevronRight,
   FaStar,
 } from "react-icons/fa";
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const FEEDBACK_API_URL = `${API_BASE_URL}/api/feedback`;
 
 import "./Testimonial.css";
 
@@ -16,9 +13,12 @@ import "./Testimonial.css";
 // TESTIMONIAL IMAGES
 // ==========================================
 
-import image1 from "../../assets/testimonial-1.png";
-import image2 from "../../assets/testimonial-2.png";
-import image3 from "../../assets/testimonial-3.png";
+const image1 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/testimonial-1.webp";
+const image2 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/testimonial-2.webp";
+const image3 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/testimonial-3.webp";
 
 const testimonialImages = [image1, image2, image3];
 

@@ -10,8 +10,10 @@ import {
   X,
 } from "lucide-react";
 import "./ShopDetailsSimilar.css";
+import { useWishlist } from "../../context/WishlistContext";
 
-import shopMain1 from "../../assets/shop-details-1.webp";
+const shopMain1 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-details-1.webp";
 
 const formatPrice = (price) =>
   new Intl.NumberFormat("en-IN", {
@@ -19,10 +21,6 @@ const formatPrice = (price) =>
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(price);
-
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
-import { useWishlist } from "../../context/WishlistContext";
 
 const toArtSlug = (title, id) => {
   if (!title) return id || "";

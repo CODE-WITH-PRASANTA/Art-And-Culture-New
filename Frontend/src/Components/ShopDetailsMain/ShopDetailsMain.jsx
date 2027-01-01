@@ -1,16 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import shop1 from "../../assets/shop-1.webp";
-import shop2 from "../../assets/shop-2.webp";
-import shop3 from "../../assets/shop-3.webp";
-import shop4 from "../../assets/shop-4.webp";
 import "./ShopDetailsMain.css";
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
-const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
 import { useWishlist } from "../../context/WishlistContext";
 import { useCart, getBulkDiscountPercent } from "../../context/CartContext";
+
+const shop1 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-1.webp";
+const shop2 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-2.webp";
+const shop3 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-3.webp";
+const shop4 =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/shop-4.webp";
 
 const CARE_GUIDELINES = [
   "Frame the artwork behind UV-protective glass",

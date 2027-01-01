@@ -1,18 +1,22 @@
+
 import React, { useState, useEffect } from "react";
-import logo from "../../assets/Art_and_Culture_logo-removebg-preview.png";
 import "./Preloader.css";
+
+const LOGO_URL =
+  "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/Art_and_Culture_logo-removebg-preview.webp";
 
 const Preloader = () => {
   const [loading, setLoading] = useState(true);
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    // Elegant duration for the luxury golden logo presentation
     const timer = setTimeout(() => {
       setFadeOut(true);
+
       const removeTimer = setTimeout(() => {
         setLoading(false);
       }, 600);
+
       return () => clearTimeout(removeTimer);
     }, 1300);
 
@@ -34,10 +38,10 @@ const Preloader = () => {
         <div className="preloader-orbit-ring outer" />
         <div className="preloader-orbit-ring inner" />
 
-        {/* Brand Golden Logo (Transparent PNG) */}
+        {/* Brand Golden Logo */}
         <div className="preloader-logo-frame">
           <img
-            src={logo}
+            src={LOGO_URL}
             alt="Art & Culture"
             className="preloader-luxury-logo"
           />
