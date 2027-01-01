@@ -54,6 +54,9 @@ const logo =
 const heroImage =
   "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/my-account.webp";
 
+  const WHATSAPP_NUMBER =
+  import.meta.env.VITE_WHATSAPP_NUMBER || "7302577395";
+
 const CODE_LENGTH = 6;
 const CODE_TTL_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;

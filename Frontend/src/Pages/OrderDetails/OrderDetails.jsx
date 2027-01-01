@@ -34,6 +34,9 @@ import getWhatsAppUrl from "../../utils/getWhatsAppUrl";
 const heroFallback =
   "https://pub-676176536d1343bc95e0e86ff7efab61.r2.dev/assets/my-account.webp";
 
+  const WHATSAPP_NUMBER =
+  import.meta.env.VITE_WHATSAPP_NUMBER || "7302577395";
+
 const OrderDetails = () => {
   const { orderId } = useParams();
   const navigate = useNavigate();
