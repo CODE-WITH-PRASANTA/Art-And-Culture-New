@@ -33,6 +33,14 @@ const toArtSlug = (title, id) => {
   );
 };
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_BACKEND_URL ||
+  ""
+).replace(/\/+$/, "");
+
+const ARTS_API_URL = `${API_BASE_URL}/api/arts`;
+
 const ShopDetailsSimilar = ({ onAddToCart, onQuickView }) => {
   const navigate = useNavigate();
   const { artName } = useParams();
